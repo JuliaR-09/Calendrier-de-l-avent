@@ -1,0 +1,776 @@
+
+/* =========================================
+   SCRAPBOOK - CALENDRIER DE L'AVENT
+========================================= */
+
+// Pour tester : mettre un nombre entre 1 et 24.
+// Pour le fonctionnement normal : laisser null.
+const jourTest = 24;
+
+
+// Récupérer les deux pages
+const pageGauche = document.getElementById("scrapbook-gauche");
+const pageDroite = document.getElementById("scrapbook-droite");
+
+
+if (pageGauche && pageDroite) {
+
+    /* =====================================
+       1. SAUVEGARDE
+    ===================================== */
+
+    const cleSauvegarde = "calendrierAvent2026";
+
+    function chargerJoursDecouverts() {
+
+        try {
+            const sauvegarde = localStorage.getItem(cleSauvegarde);
+
+            if (!sauvegarde) {
+                return [];
+            }
+
+            const donnees = JSON.parse(sauvegarde);
+
+            if (!Array.isArray(donnees)) {
+                return [];
+            }
+
+            return donnees.filter(
+                jour => Number.isInteger(jour) && jour >= 1 && jour <= 24
+            );
+
+        } catch (erreur) {
+
+            console.error("Impossible de charger la sauvegarde :", erreur);
+            return [];
+
+        }
+    }
+
+    let joursDecouverts = chargerJoursDecouverts();
+
+
+    function sauvegarderJoursDecouverts() {
+
+        try {
+            localStorage.setItem(
+                cleSauvegarde,
+                JSON.stringify(joursDecouverts)
+            );
+
+        } catch (erreur) {
+
+            console.error("Impossible de sauvegarder :", erreur);
+
+        }
+    }
+
+
+    function ajouterJourDecouvert(jour) {
+
+        if (!joursDecouverts.includes(jour)) {
+
+            joursDecouverts.push(jour);
+
+            joursDecouverts.sort((a, b) => a - b);
+
+            sauvegarderJoursDecouverts();
+
+        }
+
+    }
+
+
+    /* =====================================
+       2. DÉTERMINER LE JOUR ACTUEL
+    ===================================== */
+
+    function obtenirJourActuel() {
+
+        if (jourTest !== null) {
+            return jourTest;
+        }
+
+        const maintenant = new Date();
+        const annee = maintenant.getFullYear();
+        const mois = maintenant.getMonth();
+
+        if (annee < 2026 || (annee === 2026 && mois < 11)) {
+            return 0;
+        }
+
+        if (annee === 2026 && mois === 11) {
+            return Math.min(maintenant.getDate(), 24);
+        }
+
+        return 24;
+    }
+
+    const jourActuel = obtenirJourActuel();
+
+
+    /* =====================================
+       3. ORDRE DES CASES
+    ===================================== */
+
+    const joursGauche = [
+        7, 2, 14,
+        1, 19, 5,
+        11, 23, 3,
+        16, 9, 21
+    ];
+
+    const joursDroite = [
+        12, 4, 18,
+        6, 24, 10,
+        15, 8, 22,
+        13, 20, 17
+    ];
+
+
+    /* =====================================
+       4. DÉCORATIONS
+    ===================================== */
+
+    const styles = [
+        "papier",
+        "vert",
+        "rose",
+        "clair"
+    ];
+
+    const icones = [
+        "✉",
+        "♡",
+        "✧",
+        "❀",
+        "♫",
+        "☆"
+    ];
+
+
+    /* =====================================
+       5. DATE ACTUELLE
+    ===================================== */
+
+    const texteDate = document.getElementById("date-actuelle");
+
+    if (jourActuel === 0) {
+
+        texteDate.textContent =
+            "Rendez-vous le 1er décembre pour commencer ♡";
+
+    } else {
+
+        texteDate.textContent =
+            `Les surprises jusqu'au jour ${jourActuel} sont disponibles ♡`;
+
+    }
+
+
+    /* =====================================
+       6. FENÊTRE DES CADEAUX
+    ===================================== */
+
+    const fenetre = document.getElementById("fenetre-cadeau");
+    const boutonFermer = document.getElementById("fermer-cadeau");
+    const fondFlou = document.getElementById("fond-flou");
+
+
+    function ouvrirFenetre(jour) {
+
+        document.getElementById("jour-cadeau").textContent =
+            `${jour.toString().padStart(2, "0")} DÉCEMBRE`;
+
+        const titreCadeau = document.getElementById("titre-cadeau");
+        const contenuCadeau = document.getElementById("contenu-cadeau");
+
+        if (jour === 1) {
+            titreCadeau.textContent = "Pour ma femme ♡";
+
+            contenuCadeau.innerHTML = `
+                <p>Coucou mon amoureuse,</p>
+
+                <p>
+                    Petite surprise légèrement en retard, mais voici ton calendrier de l'Avent à toi ♥️
+                </p>
+
+                <p>
+                    Chaque jour, tu auras une petite case à ouvrir, avec quelque chose à faire, à lire ou à découvrir !
+                </p>
+
+                <p>
+                    Tu as aussi la possibilité de personnaliser ton calendrier
+                    en gagnant des flocons grâce aux mini-jeux. Chaque jeu est
+                    jouable une seule fois par jour et te rapporte entre 3 et
+                    5 flocons, selon la difficulté choisie.
+                </p>
+
+                <p>
+                    Tu pourras ensuite utiliser tes flocons pour débloquer de
+                    nouvelles personnalisations et rendre ce petit calendrier
+                    encore plus à ton goût !
+                </p>
+
+                <p>
+                    Profite bien de ce calendrier et hésite pas si tu as des
+                    questions !
+                </p>
+
+                <p class="lettre-signature">Je t'aime ♥️</p>
+            `;
+
+        } else if (jour === 2) {
+            titreCadeau.textContent = "Tout ce qui te représente pour moi ♡";
+            lancerMotsMeles();
+
+        } else {
+            titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;
+
+            contenuCadeau.textContent =
+                "Ton petit cadeau t'attend ici... J'espère qu'il te plaira ♡";
+        }
+
+        fenetre.classList.add("active");
+        fenetre.setAttribute("aria-hidden", "false");
+
+        boutonFermer.focus();
+
+    }
+
+
+    function fermerFenetre() {
+
+        fenetre.classList.remove("active");
+        fenetre.setAttribute("aria-hidden", "true");
+
+    }
+
+
+    boutonFermer.addEventListener("click", fermerFenetre);
+
+    fondFlou.addEventListener("click", fermerFenetre);
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Escape" &&
+            fenetre.classList.contains("active")
+        ) {
+            fermerFenetre();
+        }
+
+    });
+
+
+    /* =====================================
+       7. CRÉER UNE CASE
+    ===================================== */
+
+    function creerCase(jour, position) {
+
+        const bouton = document.createElement("button");
+
+        bouton.type = "button";
+        bouton.classList.add("case-jour");
+
+        const style = styles[position % styles.length];
+
+        bouton.classList.add(style);
+
+        if ([4, 11, 18, 23].includes(jour)) {
+            bouton.classList.add("large");
+        }
+
+        const numero = document.createElement("span");
+        numero.classList.add("numero-case");
+        numero.textContent = jour.toString().padStart(2, "0");
+
+        const icone = document.createElement("span");
+        icone.classList.add("icone-case");
+
+        const nom = document.createElement("span");
+        nom.classList.add("nom-case");
+
+        bouton.appendChild(numero);
+        bouton.appendChild(icone);
+        bouton.appendChild(nom);
+
+
+        /* =================================
+           CASE DISPONIBLE
+        ================================= */
+
+        if (jour <= jourActuel) {
+
+            bouton.classList.add("disponible");
+
+            const dejaDecouvert = joursDecouverts.includes(jour);
+
+            if (dejaDecouvert) {
+
+                bouton.classList.add("decouvert");
+
+                icone.textContent = "♡";
+                nom.textContent = "déjà découvert";
+
+            } else {
+
+                icone.textContent = icones[(jour - 1) % icones.length];
+                nom.textContent = "à découvrir";
+
+            }
+
+            bouton.setAttribute(
+                "aria-label",
+                `Ouvrir le souvenir du ${jour} décembre`
+            );
+
+            bouton.addEventListener("click", function () {
+
+                bouton.classList.remove("ouverture");
+
+                void bouton.offsetWidth;
+
+                bouton.classList.add("ouverture");
+
+                // Enregistrer le jour découvert
+                ajouterJourDecouvert(jour);
+                bouton.classList.add("decouvert");
+
+                // Actualiser l'apparence de la case
+                icone.textContent = "♡";
+                nom.textContent = "déjà découvert";
+
+                // Ouvrir le cadeau
+                ouvrirFenetre(jour);
+
+                // Actualiser le message
+                document.getElementById("message-calendrier").textContent =
+                    "Un petit souvenir de plus à garder ♡";
+
+            });
+
+        }
+
+
+        /* =================================
+           CASE VERROUILLÉE
+        ================================= */
+
+        else {
+
+            bouton.classList.add("verrouille");
+
+            bouton.disabled = true;
+
+            icone.textContent = "✦";
+            nom.textContent = "bientôt";
+
+            bouton.setAttribute(
+                "aria-label",
+                `Souvenir du ${jour} décembre, encore verrouillé`
+            );
+
+        }
+
+        return bouton;
+    }
+
+
+    /* =====================================
+       8. REMPLIR LES DEUX PAGES
+    ===================================== */
+
+    joursGauche.forEach(function (jour, position) {
+
+        const bouton = creerCase(jour, position);
+
+        pageGauche.appendChild(bouton);
+
+    });
+
+
+    joursDroite.forEach(function (jour, position) {
+
+        const bouton = creerCase(jour, position);
+
+        pageDroite.appendChild(bouton);
+
+    });
+
+}
+
+/* =====================================
+   CASE 2 : MOTS MÊLÉS
+===================================== */
+
+function lancerMotsMeles() {
+
+    const mots = [
+        "MAGNIFIQUE",
+        "INTELLIGENTE",
+        "ADORABLE",
+        "AIMANTE",
+        "ATTIRANTE",
+        "ATTENTIONNEE",
+        "FORMIDABLE",
+        "MOUNIQUE",
+        "NOUALA",
+        "KOALA",
+        "DROLE",
+        "COURAGEUSE",
+        "FORTE",
+        "ATTACHIANTE",
+        "RAYONNANTE",
+        "ETOILE",
+        "DOUCE",
+        "FOLLE",
+        "PRECIEUSE",
+        "HILARANTE",
+        "PARFAITE"
+    ];
+
+    const taille = 17;
+    const directions = [
+        [0, 1], [1, 0], [0, -1], [-1, 0],
+        [1, 1], [1, -1], [-1, 1], [-1, -1]
+    ];
+
+    let grille = Array.from(
+        { length: taille },
+        () => Array(taille).fill("")
+    );
+
+    let motsPlaces = [];
+    let motsTrouves = [];
+    let premiereCase = null;
+    let casesTrouvees = new Set();
+
+    // Placement des mots dans la grille
+    const melange = [...mots].sort(() => Math.random() - 0.5);
+
+    melange.forEach(mot => {
+
+        let place = false;
+        let essais = 0;
+
+        while (!place && essais < 2000) {
+
+            essais++;
+
+            const [dx, dy] =
+                directions[Math.floor(Math.random() * directions.length)];
+
+            const ligne = Math.floor(Math.random() * taille);
+            const colonne = Math.floor(Math.random() * taille);
+
+            const finLigne = ligne + (mot.length - 1) * dx;
+            const finColonne = colonne + (mot.length - 1) * dy;
+
+            if (
+                finLigne < 0 || finLigne >= taille ||
+                finColonne < 0 || finColonne >= taille
+            ) continue;
+
+            let possible = true;
+
+            for (let i = 0; i < mot.length; i++) {
+                const lettre = grille[ligne + i * dx][colonne + i * dy];
+
+                if (lettre !== "" && lettre !== mot[i]) {
+                    possible = false;
+                    break;
+                }
+            }
+
+            if (!possible) continue;
+
+            const chemin = [];
+
+            for (let i = 0; i < mot.length; i++) {
+                const r = ligne + i * dx;
+                const c = colonne + i * dy;
+
+                grille[r][c] = mot[i];
+                chemin.push(`${r}-${c}`);
+            }
+
+            motsPlaces.push({ mot, chemin });
+            place = true;
+        }
+    });
+
+    // Remplissage des cases vides
+    const lettres = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    for (let r = 0; r < taille; r++) {
+        for (let c = 0; c < taille; c++) {
+            if (!grille[r][c]) {
+                grille[r][c] =
+                    lettres[Math.floor(Math.random() * lettres.length)];
+            }
+        }
+    }
+
+    // Affichage du jeu
+    const contenu = document.getElementById("contenu-cadeau");
+
+    contenu.innerHTML = `
+        <style>
+            .mots-intro {
+                text-align: center;
+                font-family: Georgia, serif;
+                color: #5e5749;
+                line-height: 1.6;
+                margin-bottom: 18px;
+            }
+
+            .mots-progression {
+                text-align: center;
+                color: #52664e;
+                font-weight: bold;
+                margin-bottom: 12px;
+                font-size: 14px;
+            }
+
+            .grille-mots {
+                display: grid;
+                grid-template-columns: repeat(17, minmax(0, 1fr));
+                gap: 3px;
+                width: 100%;
+                max-width: 390px;
+                margin: auto;
+                touch-action: manipulation;
+            }
+
+            .lettre-mot {
+                aspect-ratio: 1;
+                min-width: 0;
+                padding: 0;
+                border: 1px solid #d5c6aa;
+                border-radius: 5px;
+                background: #fffaf0;
+                color: #485b46;
+                font-size: clamp(9px, 2.5vw, 14px);
+                font-weight: bold;
+                cursor: pointer;
+                transition: background .15s, color .15s;
+            }
+
+            .lettre-mot.selectionnee {
+                background: #d9c69f;
+                color: #fff;
+            }
+
+            .lettre-mot.trouvee {
+                background: #71866b;
+                border-color: #71866b;
+                color: white;
+            }
+
+            .liste-mots {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 7px 12px;
+                margin-top: 22px;
+                text-align: left;
+            }
+
+            .mot-a-trouver {
+                font-size: 11px;
+                color: #665e50;
+                transition: .2s;
+            }
+
+            .mot-a-trouver.trouve {
+                color: #829178;
+                text-decoration: line-through;
+                opacity: .7;
+            }
+
+            .mots-instruction {
+                text-align: center;
+                font-size: 12px;
+                color: #8c806c;
+                margin-top: 12px;
+            }
+
+            .mots-finale {
+                display: none;
+                margin-top: 22px;
+                padding: 18px;
+                background: #e9e2d2;
+                border: 1px solid #c9b797;
+                border-radius: 13px;
+                color: #52664e;
+                font-family: Georgia, serif;
+                line-height: 1.6;
+                text-align: center;
+            }
+        </style>
+
+        <div class="mots-intro">
+            <p>J'ai caché quelques mots qui me font penser à toi...</p>
+            <p>À toi de tous les retrouver ! ♥</p>
+        </div>
+
+        <div class="mots-progression" id="progression-mots">
+            0 / 21 mots trouvés
+        </div>
+
+        <div class="grille-mots" id="grille-mots"></div>
+
+        <p class="mots-instruction">
+            Clique sur la première lettre, puis sur la dernière lettre du mot.
+        </p>
+
+        <div class="liste-mots" id="liste-mots"></div>
+
+        <div class="mots-finale" id="mots-finale">
+            <p>Tu vois, j'ai trouvé au moins 21 raisons de te trouver merveilleuse...</p>
+            <p>Et encore, il en manque tellement. ♥</p>
+        </div>
+    `;
+
+    const grilleElement = document.getElementById("grille-mots");
+    const listeElement = document.getElementById("liste-mots");
+
+    // Création de la grille
+    for (let r = 0; r < taille; r++) {
+        for (let c = 0; c < taille; c++) {
+
+            const bouton = document.createElement("button");
+
+            bouton.type = "button";
+            bouton.className = "lettre-mot";
+            bouton.textContent = grille[r][c];
+            bouton.dataset.r = r;
+            bouton.dataset.c = c;
+            bouton.setAttribute("aria-label", `Ligne ${r + 1}, colonne ${c + 1}, ${grille[r][c]}`);
+
+            bouton.addEventListener("click", () => selectionnerCase(r, c));
+
+            grilleElement.appendChild(bouton);
+        }
+    }
+
+    // Création de la liste des mots
+    mots.forEach(mot => {
+        const element = document.createElement("div");
+
+        element.className = "mot-a-trouver";
+        element.id = `mot-${mot}`;
+        element.textContent = mot;
+
+        listeElement.appendChild(element);
+    });
+
+    function selectionnerCase(r, c) {
+
+        const cle = `${r}-${c}`;
+
+        if (casesTrouvees.has(cle)) return;
+
+        if (!premiereCase) {
+            premiereCase = { r, c };
+            actualiserSelection([cle]);
+            return;
+        }
+
+        const debut = premiereCase;
+        const dr = r - debut.r;
+        const dc = c - debut.c;
+
+        const longueur = Math.max(Math.abs(dr), Math.abs(dc)) + 1;
+
+        const ligneDroite =
+            dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc);
+
+        if (!ligneDroite) {
+            premiereCase = { r, c };
+            actualiserSelection([cle]);
+            return;
+        }
+
+        const pasR = dr === 0 ? 0 : dr / Math.abs(dr);
+        const pasC = dc === 0 ? 0 : dc / Math.abs(dc);
+
+        let chemin = [];
+        let mot = "";
+
+        for (let i = 0; i < longueur; i++) {
+            const nr = debut.r + i * pasR;
+            const nc = debut.c + i * pasC;
+
+            chemin.push(`${nr}-${nc}`);
+            mot += grille[nr][nc];
+        }
+
+        const motInverse = mot.split("").reverse().join("");
+
+        const motCorrespondant = mots.find(
+            m => m === mot || m === motInverse
+        );
+
+        if (motCorrespondant && !motsTrouves.includes(motCorrespondant)) {
+
+            motsTrouves.push(motCorrespondant);
+
+            chemin.forEach(cle => casesTrouvees.add(cle));
+
+            document.getElementById(`mot-${motCorrespondant}`)
+                .classList.add("trouve");
+
+            actualiserGrille();
+            actualiserProgression();
+
+            if (motsTrouves.length === mots.length) {
+                document.getElementById("mots-finale").style.display = "block";
+            }
+
+        } else {
+            actualiserSelection([]);
+        }
+
+        premiereCase = null;
+    }
+
+    function actualiserSelection(selection) {
+
+        document.querySelectorAll(".lettre-mot").forEach(bouton => {
+            bouton.classList.remove("selectionnee");
+        });
+
+        selection.forEach(cle => {
+            const [r, c] = cle.split("-").map(Number);
+
+            const bouton = grilleElement.querySelector(
+                `[data-r="${r}"][data-c="${c}"]`
+            );
+
+            if (bouton && !casesTrouvees.has(cle)) {
+                bouton.classList.add("selectionnee");
+            }
+        });
+    }
+
+    function actualiserGrille() {
+
+        grilleElement.querySelectorAll(".lettre-mot").forEach(bouton => {
+
+            const cle = `${bouton.dataset.r}-${bouton.dataset.c}`;
+
+            if (casesTrouvees.has(cle)) {
+                bouton.classList.add("trouvee");
+            }
+        });
+    }
+
+    function actualiserProgression() {
+
+        document.getElementById("progression-mots").textContent =
+            `${motsTrouves.length} / ${mots.length} mots trouvés`;
+    }
+}

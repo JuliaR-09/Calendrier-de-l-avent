@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notre album de décembre ♡</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page-scrapbook">
+
+    <header class="entete">
+        <p class="date">DÉCEMBRE 2026</p>
+        <h1>Notre petit album ♡</h1>
+        <p>24 petits morceaux de nous...</p>
+    </header>
+
+    <main>
+
+        <a href="index.html" class="retour">
+            ← Retour à l'accueil
+        </a>
+
+        <section class="introduction">
+            <p class="petit-titre">UN PETIT SOUVENIR CHAQUE JOUR</p>
+            <h2>À ouvrir au fil de décembre...</h2>
+
+            <p id="date-actuelle">
+                Chaque jour cache une petite surprise.
+            </p>
+        </section>
+
+        <!-- LIVRE OUVERT -->
+
+        <section class="page-album">
+
+            <div class="livre">
+
+                <!-- PAGE GAUCHE -->
+
+                <div class="page-livre page-gauche">
+
+                    <p class="titre-page">little moments ♡</p>
+
+                    <div class="decor decor-gauche">✳</div>
+                    <div class="decor decor-fleur">❀</div>
+
+                    <div id="scrapbook-gauche" class="scrapbook">
+                    </div>
+
+                    <p class="petite-note note-gauche">
+                        a collection of us...
+                    </p>
+
+                    <p class="numero-page">01</p>
+
+                </div>
+
+                <!-- RELIURE -->
+
+                <div class="reliure"></div>
+
+                <!-- PAGE DROITE -->
+
+                <div class="page-livre page-droite">
+
+                    <p class="titre-page">and a little magic...</p>
+
+                    <div class="decor decor-droite">♡</div>
+                    <div class="decor decor-etoile">✧</div>
+
+                    <div id="scrapbook-droite" class="scrapbook">
+                    </div>
+
+                    <p class="petite-note note-droite">
+                        made with love ♡
+                    </p>
+
+                    <p class="numero-page">02</p>
+
+                </div>
+
+            </div>
+
+            <p class="note-album">
+                Collecting little moments with you...
+            </p>
+
+        </section>
+
+        <p id="message-calendrier" class="message-calendrier">
+            Chaque petite case a son histoire ♡
+        </p>
+
+    </main>
+
+    <!-- FENÊTRE DES CADEAUX -->
+
+    <div id="fenetre-cadeau" class="fenetre-cadeau" aria-hidden="true">
+
+        <div class="fond-flou" id="fond-flou"></div>
+
+        <div class="carte-cadeau"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="titre-cadeau">
+
+            <button type="button"
+                    class="fermer-cadeau"
+                    id="fermer-cadeau"
+                    aria-label="Fermer">
+                ×
+            </button>
+
+            <p class="jour-cadeau" id="jour-cadeau">
+                03 DÉCEMBRE
+            </p>
+
+            <div class="separateur-cadeau">
+                ✧ ♡ ✧
+            </div>
+
+            <h2 id="titre-cadeau">
+                Une petite surprise...
+            </h2>
+
+            <div class="contenu-cadeau" id="contenu-cadeau">
+                Ton petit cadeau t'attend ici ♡
+            </div>
+
+            <p class="signature-cadeau">
+                Avec tout mon amour ♡
+            </p>
+
+        </div>
+
+    </div>
+
+    <footer>
+        Fait avec amour ♡
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
