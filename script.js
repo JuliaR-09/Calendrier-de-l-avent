@@ -256,7 +256,6 @@ if (pageGauche && pageDroite) {
                      Je t'aime ❤️
                  </p>
              `;
-        }
          
 
         } else {
