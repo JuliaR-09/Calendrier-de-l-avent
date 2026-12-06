@@ -408,31 +408,20 @@ if (pageGauche && pageDroite) {
 
 function lancerMotsMeles() {
 
-    const mots = [
-        "MAGNIFIQUE",
-        "INTELLIGENTE",
-        "ADORABLE",
-        "AIMANTE",
-        "ATTIRANTE",
-        "ATTENTIONNEE",
-        "FORMIDABLE",
-        "MOUNIQUE",
-        "NOUALA",
-        "KOALA",
-        "DROLE",
-        "COURAGEUSE",
-        "FORTE",
-        "ATTACHIANTE",
-        "RAYONNANTE",
-        "ETOILE",
-        "DOUCE",
-        "FOLLE",
-        "PRECIEUSE",
-        "HILARANTE",
-        "PARFAITE"
-    ];
+   const mots = [
+       "MAGNIFIQUE",
+       "INTELLIGENTE",
+       "DROLE",
+       "FORTE",
+       "MIGNONNE",
+       "ADORABLE",
+       "ATTACHIANTE",
+       "MOUNIQUE",
+       "NOUALA",
+       "KOALA"
+   ];
 
-    const taille = 17;
+    const taille = 13;
     const directions = [
         [0, 1], [1, 0], [0, -1], [-1, 0],
         [1, 1], [1, -1], [-1, 1], [-1, -1]
@@ -617,7 +606,7 @@ function lancerMotsMeles() {
         </div>
 
         <div class="mots-progression" id="progression-mots">
-            0 / 21 mots trouvés
+            0 / 10 mots trouvés
         </div>
 
         <div class="grille-mots" id="grille-mots"></div>
@@ -774,3 +763,4 @@ function lancerMotsMeles() {
             `${motsTrouves.length} / ${mots.length} mots trouvés`;
     }
 }
+
