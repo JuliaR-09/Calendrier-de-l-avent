@@ -225,9 +225,9 @@ if (pageGauche && pageDroite) {
             lancerMotsMeles();
 
         } else if (jour === 3) {
-             titre.textContent = "Quelques mots pour toi...";
+             titreCadeau.textContent = "Quelques mots pour toi...";
 
-             contenu.innerHTML = `
+             contenuCadeau.innerHTML = `
                  <p>
                      Mon amour, je sais que je t'écris trop peu de déclarations et j'en suis désolée, mais ce calendrier va être l'occasion de te montrer tout ce que je ressens pour toi.
                  </p>
