@@ -1472,3 +1472,6 @@ button:focus-visible, a:focus-visible {
     }
 }
 
+.carte-cadeau::before {
+    display: none;
+}
