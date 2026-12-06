@@ -327,14 +327,14 @@ if (pageGauche && pageDroite) {
         const cartes = [
             {
                 nom: "ROXY",
-                description: "Roxy contre le monde",
+                description: "Roxy contre le monde 👑",
                 rarete: "RARE ✦",
                 classe: "rare",
                 image: "images/roxy-rare-1.jpg"
             },
             {
                 nom: "ROXY",
-                description: "Roxy in Shape",
+                description: "Roxy in Shape 🏋🏻‍♂️",
                 rarete: "RARE ✦",
                 classe: "rare",
                 image: "images/roxy-rare-2.jpg"
@@ -348,14 +348,14 @@ if (pageGauche && pageDroite) {
             },
             {
                 nom: "JULIA",
-                description: "La puissance incarnée",
+                description: "La puissance incarnée 😎",
                 rarete: "ÉPIQUE ★★",
                 classe: "epique",
                 image: "images/julia-epique.jpg"
             },
             {
                 nom: "JULIA — ULTIMATE",
-                description: "La légende des biscottos",
+                description: "La légende des biscottos 💪🏻",
                 rarete: "LÉGENDAIRE ★★★",
                 classe: "legendaire",
                 image: "images/julia-legendaire.jpg"
