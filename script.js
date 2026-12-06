@@ -257,90 +257,197 @@ if (pageGauche && pageDroite) {
                  </p>
              `;
 
-        } else if (jour === 4) {
-             titreCadeau.textContent = "BISCOTTOS TCG — Édition limitée";
+    } else if (jour === 4) {
+        titreCadeau.textContent = "BISCOTTOS TCG — Édition limitée";
 
-             contenuCadeau.innerHTML = `
-                 <div class="booster-container">
+        contenuCadeau.innerHTML = `
+            <div class="booster-container">
 
-                     <p class="booster-intro">
-                         Une collection exceptionnelle vient d'être découverte...
-                         <br>
-                         5 cartes, 3 niveaux de rareté, une seule collection.
-                     </p>
+                <p class="booster-intro">
+                    Une collection exceptionnelle vient d'être découverte...
+                    <br>
+                    5 cartes. 3 niveaux de rareté.
+                    <br>
+                    À toi de les découvrir ! ♥
+                </p>
 
-                     <div class="booster-pack" id="booster-pack">
-                         <div class="booster-logo">BISCOTTOS<br><span>TCG</span></div>
-                         <div class="booster-decoration">✦ ★ ✦</div>
-                         <p>ÉDITION LIMITÉE</p>
-                         <button id="ouvrir-booster" class="bouton-booster">
-                             OUVRIR LE BOOSTER
-                         </button>
-                     </div>
+                <div class="booster-pack" id="booster-pack">
+                    <div class="booster-logo">BISCOTTOS<br><span>TCG</span></div>
+                    <div class="booster-decoration">✦ ★ ✦</div>
+                    <p>ÉDITION LIMITÉE</p>
+                    <button id="ouvrir-booster" class="bouton-booster">
+                        OUVRIR LE BOOSTER
+                    </button>
+                </div>
 
-                     <div id="collection-biscottos" class="collection-biscottos">
-                         <h3>Ta collection ♡</h3>
+                <div id="ouverture-cartes" class="ouverture-cartes">
 
-                         <div class="cartes-biscottos">
+                    <p id="numero-carte" class="numero-carte"></p>
 
-                             <div class="carte-tcg rare">
-                                 <span class="rarete">RARE ✦</span>
-                                 <img src="images/roxy-rare-1.jpg" alt="Roxy musclée">
-                                 <h4>ROXY</h4>
-                                 <p>La force féline</p>
-                             </div>
+                    <div id="carte-revelation" class="carte-revelation">
+                        <div class="carte-revelation-interieur">
 
-                             <div class="carte-tcg rare">
-                                 <span class="rarete">RARE ✦</span>
-                                 <img src="images/roxy-rare-2.jpg" alt="Roxy musclée">
-                                 <h4>ROXY</h4>
-                                 <p>La boule de muscles</p>
-                             </div>
+                            <div class="carte-dos">
+                                <div class="dos-logo">BISCOTTOS</div>
+                                <div class="dos-etoiles">✦ ★ ✦</div>
+                                <span>TCG</span>
+                                <small>ÉDITION LIMITÉE</small>
+                            </div>
 
-                             <div class="carte-tcg rare">
-                                 <span class="rarete">RARE ✦</span>
-                                 <img src="images/roxy-rare-3.jpg" alt="Roxy musclée">
-                                 <h4>ROXY</h4>
-                                 <p>Le prédateur ultime</p>
-                             </div>
+                            <div class="carte-face" id="carte-face"></div>
 
-                             <div class="carte-tcg epique">
-                                 <span class="rarete">ÉPIQUE ★★</span>
-                                 <img src="images/julia-epique.jpg" alt="Carte épique">
-                                 <h4>JULIA</h4>
-                                 <p>La puissance incarnée</p>
-                             </div>
+                        </div>
+                    </div>
 
-                             <div class="carte-tcg legendaire">
-                                 <span class="rarete">LÉGENDAIRE ★★★</span>
-                                 <img src="images/julia-legendaire.jpg" alt="Carte légendaire">
-                                 <h4>JULIA — ULTIMATE</h4>
-                                 <p>La légende des biscottos</p>
-                             </div>
+                    <p id="instruction-carte" class="instruction-carte">
+                        Clique sur la carte pour la révéler !
+                    </p>
 
-                         </div>
+                    <button id="carte-suivante" class="bouton-booster" style="display:none;">
+                        CARTE SUIVANTE →
+                    </button>
 
-                         <p class="collection-fin">
-                             Collection complète !<br>
-                             Mais attention, les cartes légendaires sont introuvables...
-                             ❤️
-                         </p>
-                     </div>
+                </div>
 
-                 </div>
-             `;
+                <div id="collection-biscottos" class="collection-biscottos">
+                    <h3>Ta collection ♡</h3>
 
-             const boutonBooster = document.getElementById("ouvrir-booster");
-             const paquet = document.getElementById("booster-pack");
-             const collection = document.getElementById("collection-biscottos");
+                    <div id="cartes-collection" class="cartes-biscottos"></div>
 
-             boutonBooster.addEventListener("click", () => {
-                 paquet.classList.add("booster-ouvert");
+                    <p id="collection-fin" class="collection-fin" style="display:none;">
+                        Collection complète !<br>
+                        Tu as réussi à obtenir les 5 cartes...
+                        même la légendaire ! ❤️
+                    </p>
+                </div>
 
-                 setTimeout(() => {
-                     collection.classList.add("collection-visible");
-                 }, 700);
-             });
+            </div>
+        `;
+
+        const cartes = [
+            {
+                nom: "ROXY",
+                description: "La force féline",
+                rarete: "RARE ✦",
+                classe: "rare",
+                image: "images/roxy-rare-1.jpg"
+            },
+            {
+                nom: "ROXY",
+                description: "La boule de muscles",
+                rarete: "RARE ✦",
+                classe: "rare",
+                image: "images/roxy-rare-2.jpg"
+            },
+            {
+                nom: "ROXY",
+                description: "Le prédateur ultime",
+                rarete: "RARE ✦",
+                classe: "rare",
+                image: "images/roxy-rare-3.jpg"
+            },
+            {
+                nom: "JULIA",
+                description: "La puissance incarnée",
+                rarete: "ÉPIQUE ★★",
+                classe: "epique",
+                image: "images/julia-epique.jpg"
+            },
+            {
+                nom: "JULIA — ULTIMATE",
+                description: "La légende des biscottos",
+                rarete: "LÉGENDAIRE ★★★",
+                classe: "legendaire",
+                image: "images/julia-legendaire.jpg"
+            }
+        ];
+
+        const paquet = document.getElementById("booster-pack");
+        const boutonOuvrir = document.getElementById("ouvrir-booster");
+        const ouverture = document.getElementById("ouverture-cartes");
+        const carteRevelation = document.getElementById("carte-revelation");
+        const carteFace = document.getElementById("carte-face");
+        const instruction = document.getElementById("instruction-carte");
+        const boutonSuivant = document.getElementById("carte-suivante");
+        const numeroCarte = document.getElementById("numero-carte");
+        const collection = document.getElementById("collection-biscottos");
+        const cartesCollection = document.getElementById("cartes-collection");
+        const collectionFin = document.getElementById("collection-fin");
+
+        let indexCarte = 0;
+        let carteRetournee = false;
+
+        function afficherCarte() {
+            const carte = cartes[indexCarte];
+
+            numeroCarte.textContent = `CARTE ${indexCarte + 1} / 5`;
+
+            carteFace.innerHTML = `
+                <div class="carte-face-contenu ${carte.classe}">
+                    <span class="rarete">${carte.rarete}</span>
+                    <img src="${carte.image}" alt="${carte.nom}">
+                    <h4>${carte.nom}</h4>
+                    <p>${carte.description}</p>
+                </div>
+            `;
+
+            carteRevelation.classList.remove("retournee");
+            boutonSuivant.style.display = "none";
+            instruction.textContent = "Clique sur la carte pour la révéler !";
+            carteRetournee = false;
+        }
+
+        boutonOuvrir.addEventListener("click", () => {
+            paquet.classList.add("booster-ouvert");
+
+            setTimeout(() => {
+                paquet.style.display = "none";
+                ouverture.classList.add("ouverture-visible");
+                afficherCarte();
+            }, 650);
+        });
+
+        carteRevelation.addEventListener("click", () => {
+            if (carteRetournee) return;
+
+            carteRetournee = true;
+            carteRevelation.classList.add("retournee");
+
+            instruction.textContent = "Une nouvelle carte rejoint ta collection !";
+
+            const carte = cartes[indexCarte];
+
+            const nouvelleCarte = document.createElement("div");
+            nouvelleCarte.className = `carte-tcg ${carte.classe}`;
+
+            nouvelleCarte.innerHTML = `
+                <span class="rarete">${carte.rarete}</span>
+                <img src="${carte.image}" alt="${carte.nom}">
+                <h4>${carte.nom}</h4>
+                <p>${carte.description}</p>
+            `;
+
+            cartesCollection.appendChild(nouvelleCarte);
+            collection.classList.add("collection-visible");
+
+            if (indexCarte === 4) {
+                instruction.textContent = "Tu as découvert toutes les cartes !";
+                collectionFin.style.display = "block";
+                boutonSuivant.textContent = "COLLECTION COMPLÈTE ♥";
+                boutonSuivant.style.display = "inline-block";
+                boutonSuivant.disabled = true;
+            } else {
+                boutonSuivant.style.display = "inline-block";
+            }
+        });
+
+        boutonSuivant.addEventListener("click", () => {
+            if (!carteRetournee || indexCarte >= 4) return;
+
+            indexCarte++;
+            afficherCarte();
+        });
+
 
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;
