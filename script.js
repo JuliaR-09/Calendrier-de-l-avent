@@ -327,21 +327,21 @@ if (pageGauche && pageDroite) {
         const cartes = [
             {
                 nom: "ROXY",
-                description: "La force féline",
+                description: "Roxy contre le monde",
                 rarete: "RARE ✦",
                 classe: "rare",
                 image: "images/roxy-rare-1.jpg"
             },
             {
                 nom: "ROXY",
-                description: "La boule de muscles",
+                description: "Roxy in Shape",
                 rarete: "RARE ✦",
                 classe: "rare",
                 image: "images/roxy-rare-2.jpg"
             },
             {
                 nom: "ROXY",
-                description: "Le prédateur ultime",
+                description: "Roxy, la prédatrice ultime 👹 ",
                 rarete: "RARE ✦",
                 classe: "rare",
                 image: "images/roxy-rare-3.jpg"
