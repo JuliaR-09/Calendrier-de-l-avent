@@ -1795,9 +1795,11 @@ button:focus-visible, a:focus-visible {
 
 .carte-face-contenu img {
     width: 100%;
+    height: auto;
+    max-height: 100%;
     flex: 1;
     min-height: 0;
-    object-fit: cover;
+    object-fit: contain;
     border-radius: 5px;
 }
 
