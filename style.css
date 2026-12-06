@@ -1492,3 +1492,199 @@ button:focus-visible, a:focus-visible {
 .fenetre-cadeau.active .carte-cadeau {
     padding-top: 32px;
 }
+
+
+/* =========================================
+   BISCOTTOS TCG — BOOSTER
+========================================= */
+
+.booster-container {
+    text-align: center;
+    padding: 10px 0;
+}
+
+.booster-intro {
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.booster-pack {
+    width: 210px;
+    min-height: 290px;
+    margin: 20px auto;
+    padding: 25px 15px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #173b2b, #0b2119);
+    border: 3px solid #c9a75b;
+    box-shadow: 0 8px 25px #0004;
+    color: #f8e9bd;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    transition: transform 0.6s, opacity 0.6s;
+}
+
+.booster-logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    line-height: 1;
+}
+
+.booster-logo span {
+    color: #e3bd69;
+    font-size: 42px;
+}
+
+.booster-decoration {
+    font-size: 32px;
+    color: #e3bd69;
+}
+
+.booster-pack p {
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.bouton-booster {
+    border: 1px solid #e3bd69;
+    background: #e3bd69;
+    color: #173b2b;
+    padding: 12px 17px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.booster-ouvert {
+    transform: scale(0.7) rotate(8deg);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.collection-biscottos {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.collection-visible {
+    display: block;
+    animation: apparition-cartes 0.8s forwards;
+}
+
+@keyframes apparition-cartes {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.collection-biscottos h3 {
+    color: #a78a4e;
+    margin: 25px 0;
+}
+
+.cartes-biscottos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.carte-tcg {
+    position: relative;
+    padding: 8px;
+    border-radius: 10px;
+    background: #f4eddd;
+    color: #29251e;
+    box-shadow: 0 4px 12px #0002;
+    overflow: hidden;
+    animation: apparition-carte 0.5s backwards;
+}
+
+.carte-tcg:nth-child(2) { animation-delay: 0.15s; }
+.carte-tcg:nth-child(3) { animation-delay: 0.3s; }
+.carte-tcg:nth-child(4) { animation-delay: 0.45s; }
+.carte-tcg:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes apparition-carte {
+    from {
+        opacity: 0;
+        transform: scale(0.7) rotateY(90deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotateY(0);
+    }
+}
+
+.carte-tcg img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 5px;
+    display: block;
+}
+
+.carte-tcg h4 {
+    margin: 9px 0 3px;
+    font-size: 14px;
+}
+
+.carte-tcg p {
+    font-size: 11px;
+    margin: 0 0 5px;
+}
+
+.rare {
+    border: 2px solid #9a8b70;
+}
+
+.epique {
+    border: 3px solid #9255bd;
+    box-shadow: 0 0 12px #9255bd66;
+}
+
+.legendaire {
+    border: 3px solid #d5a82f;
+    background: linear-gradient(145deg, #fff5cf, #e8c76d);
+    box-shadow: 0 0 16px #d5a82f88;
+}
+
+.rarete {
+    display: block;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.rare .rarete {
+    color: #817052;
+}
+
+.epique .rarete {
+    color: #8542a9;
+}
+
+.legendaire .rarete {
+    color: #9c7010;
+}
+
+.collection-fin {
+    margin-top: 25px;
+    line-height: 1.8;
+    font-style: italic;
+}
+
+@media (max-width: 400px) {
+    .cartes-biscottos {
+        gap: 9px;
+    }
+
+    .carte-tcg {
+        padding: 6px;
+    }
+}
