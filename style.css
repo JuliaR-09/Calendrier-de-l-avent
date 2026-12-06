@@ -1905,10 +1905,6 @@ button:focus-visible, a:focus-visible {
     filter: drop-shadow(0 0 15px #e6bd4e);
 }
 
-.carte-face-contenu.legendaire img {
-    border: 2px solid #d5a82f;
-}
-
 .collection-fin {
     line-height: 1.8;
     font-style: italic;
