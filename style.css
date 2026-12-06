@@ -1055,3 +1055,224 @@ body:not(.page-scrapbook) footer {
         font-size: 22px;
     }
 }
+
+/* ==========================================
+   RESPONSIVE GLOBAL - PRIORITÉ TÉLÉPHONE
+========================================== */
+
+/* Évite les débordements */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    margin: 0;
+}
+
+/* Images et médias */
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+/* Les éléments ne doivent pas dépasser leur parent */
+main,
+section,
+header,
+footer,
+.container,
+.conteneur {
+    max-width: 100%;
+}
+
+/* ==========================================
+   FENÊTRES DES CADEAUX
+========================================== */
+
+.fenetre-cadeau {
+    padding: 12px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.carte-cadeau {
+    width: min(100%, 430px);
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    flex-shrink: 0;
+}
+
+.contenu-cadeau {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   BOUTONS ET INTERACTIONS
+========================================== */
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #a48b65;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   CALENDRIER
+========================================== */
+
+.livre,
+.livre-calendrier,
+.pages-livre {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.page-livre {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* ==========================================
+   MINI-JEUX
+========================================== */
+
+.grille-mots {
+    width: 100%;
+    max-width: 390px;
+    margin-inline: auto;
+}
+
+.lettre-mot {
+    min-width: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ==========================================
+   ADAPTATION TÉLÉPHONE
+========================================== */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    /* Le livre passe en une colonne */
+    .livre,
+    .livre-calendrier {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .page-livre {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Cases du calendrier */
+    .grille-calendrier {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Carte cadeau */
+    .fenetre-cadeau {
+        padding: 12px;
+        align-items: center;
+    }
+
+    .carte-cadeau {
+        width: 100%;
+        max-width: 430px;
+        max-height: 88vh;
+        max-height: 88dvh;
+        padding: 38px 22px 28px;
+        border-radius: 20px;
+    }
+
+    .contenu-cadeau {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    /* Grille de mots mêlés */
+    .grille-mots {
+        width: 100%;
+        max-width: 360px;
+        gap: 2px;
+    }
+
+    .lettre-mot {
+        border-radius: 3px;
+        font-size: clamp(9px, 3vw, 13px);
+    }
+
+    /* Évite les éléments trop larges */
+    .liste-mots {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================
+   PETITS TÉLÉPHONES
+========================================== */
+
+@media screen and (max-width: 380px) {
+
+    .carte-cadeau {
+        padding: 35px 17px 24px;
+    }
+
+    .grille-mots {
+        gap: 1px;
+    }
+
+    .lettre-mot {
+        font-size: 9px;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITÉ : ANIMATIONS
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
