@@ -1475,3 +1475,20 @@ button:focus-visible, a:focus-visible {
 .carte-cadeau::before {
     display: none;
 }
+
+/* Position de la croix et espace supérieur */
+.carte-cadeau .fermer-cadeau {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    z-index: 5;
+}
+
+/* Réduit l'espace vide au-dessus du texte */
+.carte-cadeau {
+    padding-top: 32px;
+}
+
+.fenetre-cadeau.active .carte-cadeau {
+    padding-top: 32px;
+}
