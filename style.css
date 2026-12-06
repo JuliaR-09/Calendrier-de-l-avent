@@ -1276,3 +1276,37 @@ a:focus-visible {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Bloquer le calendrier derrière la fenêtre */
+body:has(.fenetre-cadeau.active) {
+    overflow: hidden;
+}
+
+/* La fenêtre prend toute la hauteur disponible */
+.fenetre-cadeau.active {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+/* Seule la carte peut défiler */
+.fenetre-cadeau.active .carte-cadeau {
+    width: 100%;
+    max-width: 430px;
+    max-height: 88vh;
+    max-height: 88dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Le fond reste fixe */
+.fenetre-cadeau.active .fond-flou {
+    position: fixed;
+    inset: 0;
+}
