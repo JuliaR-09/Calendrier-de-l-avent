@@ -145,7 +145,6 @@ if (pageGauche && pageDroite) {
         "♡",
         "✧",
         "❀",
-        "♫",
         "☆"
     ];
 
@@ -224,6 +223,40 @@ if (pageGauche && pageDroite) {
         } else if (jour === 2) {
             titreCadeau.textContent = "Tout ce qui te représente pour moi ♡";
             lancerMotsMeles();
+
+        } else if (jour === 3) {
+             titre.textContent = "Quelques mots pour toi...";
+
+             contenu.innerHTML = `
+                 <p>
+                     Mon amour, je sais que je t'écris trop peu de déclarations et j'en suis désolée, mais ce calendrier va être l'occasion de te montrer tout ce que je ressens pour toi.
+                 </p>
+
+                 <p>
+                     J'aimerais que tu saches que je t'aime vraiment très fort et que, bien que je ne sois pas aussi démonstrative que toi, je n'en suis pas moins sincère. Je te le montre plus dans les regards, moins dans les mots, mais je sais que tu en as besoin alors je le ferai plus souvent. Parce que pour toi, je ferais tout, et crois-moi, ce n'est pas une contrainte pour moi que de t'écrire ce que je ressens.
+                 </p>
+
+                 <p>
+                     Je t'aime d'un amour fort et sincère et je ne te remercierai jamais assez d'être restée malgré mes doutes et le mal que j'ai pu te faire pendant cette période.
+                 </p>
+
+                 <p>
+                     J'aimerais aussi que tu saches que je suis fière de toi, de la femme que tu es, du courage et de la force que tu as, même si tu n'en as pas forcément conscience...
+                 </p>
+
+                 <p>
+                     Je sais que tu me dis souvent que je suis talentueuse, mais tu oublies que tu l'es tout autant. Rien que le calendrier de l'Avent que tu m'as fait en est la preuve. Tu fais des trésors avec tes mains et je le pense sincèrement : tu es douée, mon chat, et ça ne se limite pas au scrapbooking.
+                 </p>
+
+                 <p>
+                     Je vais m'arrêter là parce que je ne veux pas courir le risque de te faire pleurer (😉), mais sache que je suis très très très amoureuse de toi Jade et je ne te le répéterai jamais assez.
+                 </p>
+
+                 <p class="lettre-signature">
+                     Je t'aime ❤️
+                 </p>
+             `;
+         
 
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;
