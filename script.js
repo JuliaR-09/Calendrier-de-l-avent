@@ -256,7 +256,91 @@ if (pageGauche && pageDroite) {
                      Je t'aime ❤️
                  </p>
              `;
-         
+
+        } else if (jour === 4) {
+             titreCadeau.textContent = "BISCOTTOS TCG — Édition limitée";
+
+             contenuCadeau.innerHTML = `
+                 <div class="booster-container">
+
+                     <p class="booster-intro">
+                         Une collection exceptionnelle vient d'être découverte...
+                         <br>
+                         5 cartes, 3 niveaux de rareté, une seule collection.
+                     </p>
+
+                     <div class="booster-pack" id="booster-pack">
+                         <div class="booster-logo">BISCOTTOS<br><span>TCG</span></div>
+                         <div class="booster-decoration">✦ ★ ✦</div>
+                         <p>ÉDITION LIMITÉE</p>
+                         <button id="ouvrir-booster" class="bouton-booster">
+                             OUVRIR LE BOOSTER
+                         </button>
+                     </div>
+
+                     <div id="collection-biscottos" class="collection-biscottos">
+                         <h3>Ta collection ♡</h3>
+
+                         <div class="cartes-biscottos">
+
+                             <div class="carte-tcg rare">
+                                 <span class="rarete">RARE ✦</span>
+                                 <img src="images/roxy-rare-1.jpg" alt="Roxy musclée">
+                                 <h4>ROXY</h4>
+                                 <p>La force féline</p>
+                             </div>
+
+                             <div class="carte-tcg rare">
+                                 <span class="rarete">RARE ✦</span>
+                                 <img src="images/roxy-rare-2.jpg" alt="Roxy musclée">
+                                 <h4>ROXY</h4>
+                                 <p>La boule de muscles</p>
+                             </div>
+
+                             <div class="carte-tcg rare">
+                                 <span class="rarete">RARE ✦</span>
+                                 <img src="images/roxy-rare-3.jpg" alt="Roxy musclée">
+                                 <h4>ROXY</h4>
+                                 <p>Le prédateur ultime</p>
+                             </div>
+
+                             <div class="carte-tcg epique">
+                                 <span class="rarete">ÉPIQUE ★★</span>
+                                 <img src="images/julia-epique.jpg" alt="Carte épique">
+                                 <h4>JULIA</h4>
+                                 <p>La puissance incarnée</p>
+                             </div>
+
+                             <div class="carte-tcg legendaire">
+                                 <span class="rarete">LÉGENDAIRE ★★★</span>
+                                 <img src="images/julia-legendaire.jpg" alt="Carte légendaire">
+                                 <h4>JULIA — ULTIMATE</h4>
+                                 <p>La légende des biscottos</p>
+                             </div>
+
+                         </div>
+
+                         <p class="collection-fin">
+                             Collection complète !<br>
+                             Mais attention, les cartes légendaires sont introuvables...
+                             ❤️
+                         </p>
+                     </div>
+
+                 </div>
+             `;
+
+             const boutonBooster = document.getElementById("ouvrir-booster");
+             const paquet = document.getElementById("booster-pack");
+             const collection = document.getElementById("collection-biscottos");
+
+             boutonBooster.addEventListener("click", () => {
+                 paquet.classList.add("booster-ouvert");
+
+                 setTimeout(() => {
+                     collection.classList.add("collection-visible");
+                 }, 700);
+             });
 
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;
