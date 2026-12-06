@@ -1357,15 +1357,7 @@ body:has(.fenetre-cadeau.active) {
         inset 0 0 0 6px #d5c5a9;
 }
 
-.carte-cadeau::before {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset: 12px;
-    border: 1px solid rgba(173, 145, 105, 0.55);
-    border-radius: 14px;
-    pointer-events: none;
-}
+
 
 .carte-cadeau > * {
     position: relative;
