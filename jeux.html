@@ -27,9 +27,95 @@
             ← Retour à l'accueil
         </a>
 
-        <section class="introduction">
-            <h2>Cette page arrive bientôt...</h2>
-            <p>Encore un peu de patience ♡</p>
+        <section class="arcade-intro">
+            <p class="arcade-surtitre">PETITE SALLE D'ARCADE</p>
+            <h2>Le démineur ♡</h2>
+            <p>
+                Quelques mines se sont cachées dans la grille...
+                À toi de retrouver toutes les cases sans exploser !
+            </p>
+        </section>
+
+        <section class="demineur">
+
+            <div class="choix-difficulte">
+                <p>Choisis ta difficulté</p>
+
+                <div class="boutons-difficulte">
+                    <button class="bouton-difficulte actif" data-difficulte="facile">
+                        Facile
+                        <small>+3 ❄</small>
+                    </button>
+
+                    <button class="bouton-difficulte" data-difficulte="normal">
+                        Normal
+                        <small>+4 ❄</small>
+                    </button>
+
+                    <button class="bouton-difficulte" data-difficulte="difficile">
+                        Difficile
+                        <small>+5 ❄</small>
+                    </button>
+                </div>
+            </div>
+
+            <div class="infos-demineur">
+
+                <div class="info-demineur">
+                    <span>MINES</span>
+                    <strong id="mines-restantes">10</strong>
+                </div>
+
+                <div class="info-demineur">
+                    <span>TEMPS</span>
+                    <strong id="chronometre">00:00</strong>
+                </div>
+
+            </div>
+
+            <div class="commandes-demineur">
+
+                <button id="mode-drapeau" class="bouton-mode">
+                    ⚑ Mode drapeau : désactivé
+                </button>
+
+                <button id="nouvelle-partie" class="bouton-recommencer">
+                    ↻ Nouvelle partie
+                </button>
+
+            </div>
+
+            <div id="grille-demineur" class="grille-demineur"></div>
+
+            <p id="message-demineur" class="message-demineur">
+                Trouve les cases sûres !
+            </p>
+
+            <div id="recompense-demineur" class="recompense-demineur"></div>
+
+        </section>
+
+        <section class="regles-demineur">
+            <h3>Comment jouer ?</h3>
+
+            <p>
+                <strong>1.</strong> Appuie sur une case pour la découvrir.
+            </p>
+
+            <p>
+                <strong>2.</strong> Les chiffres indiquent combien de mines
+                se trouvent autour de la case.
+            </p>
+
+            <p>
+                <strong>3.</strong> Active le mode drapeau pour marquer
+                les cases où tu penses qu'une mine est cachée.
+            </p>
+
+            <p>
+                <strong>4.</strong> Découvre toutes les cases sans mine
+                pour remporter tes flocons !
+            </p>
         </section>
 
     </main>
@@ -39,6 +125,536 @@
     </footer>
 
     <script src="script.js"></script>
+
+    <script>
+        /* =========================================
+           CONFIGURATION DU DÉMINEUR
+        ========================================= */
+
+        const niveauxDemineur = {
+            facile: {
+                lignes: 8,
+                colonnes: 8,
+                mines: 10,
+                recompense: 3
+            },
+
+            normal: {
+                lignes: 12,
+                colonnes: 12,
+                mines: 25,
+                recompense: 4
+            },
+
+            difficile: {
+                lignes: 16,
+                colonnes: 16,
+                mines: 40,
+                recompense: 5
+            }
+        };
+
+        const cleFlocons = "floconsAvent2026";
+        const cleRecompenses = "demineurRecompenses2026";
+
+        let difficulteActuelle = "facile";
+        let plateau = [];
+
+        let partieTerminee = false;
+        let premiereCase = true;
+        let modeDrapeau = false;
+
+        let minesPlacees = 0;
+        let casesDecouvertes = 0;
+        let nombreDrapeaux = 0;
+
+        let temps = 0;
+        let intervalleTemps = null;
+
+        const grille = document.getElementById("grille-demineur");
+        const minesRestantes = document.getElementById("mines-restantes");
+        const chronometre = document.getElementById("chronometre");
+        const message = document.getElementById("message-demineur");
+        const recompense = document.getElementById("recompense-demineur");
+
+        const boutonMode = document.getElementById("mode-drapeau");
+        const boutonNouvellePartie = document.getElementById("nouvelle-partie");
+
+        /* =========================================
+           SAUVEGARDE DES FLOCONS
+        ========================================= */
+
+        function lireFlocons() {
+            return Number(localStorage.getItem(cleFlocons)) || 0;
+        }
+
+        function ajouterFlocons(nombre) {
+            const total = lireFlocons() + nombre;
+
+            localStorage.setItem(cleFlocons, total);
+
+            return total;
+        }
+
+        function lireRecompenses() {
+            try {
+                return JSON.parse(
+                    localStorage.getItem(cleRecompenses)
+                ) || [];
+            } catch (erreur) {
+                return [];
+            }
+        }
+
+        function sauvegarderRecompenses(recompenses) {
+            localStorage.setItem(
+                cleRecompenses,
+                JSON.stringify(recompenses)
+            );
+        }
+
+        /* =========================================
+           INITIALISATION
+        ========================================= */
+
+        function nouvellePartie() {
+            const niveau = niveauxDemineur[difficulteActuelle];
+
+            clearInterval(intervalleTemps);
+
+            plateau = [];
+
+            partieTerminee = false;
+            premiereCase = true;
+            modeDrapeau = false;
+
+            minesPlacees = 0;
+            casesDecouvertes = 0;
+            nombreDrapeaux = 0;
+
+            temps = 0;
+
+            chronometre.textContent = "00:00";
+            minesRestantes.textContent = niveau.mines;
+
+            message.textContent = "Trouve les cases sûres !";
+            recompense.innerHTML = "";
+
+            boutonMode.classList.remove("mode-actif");
+            boutonMode.textContent = "⚑ Mode drapeau : désactivé";
+
+            grille.innerHTML = "";
+
+            grille.style.gridTemplateColumns =
+                `repeat(${niveau.colonnes}, minmax(0, 1fr))`;
+
+            for (let ligne = 0; ligne < niveau.lignes; ligne++) {
+                plateau[ligne] = [];
+
+                for (let colonne = 0; colonne < niveau.colonnes; colonne++) {
+                    plateau[ligne][colonne] = {
+                        mine: false,
+                        nombre: 0,
+                        revelee: false,
+                        drapeau: false
+                    };
+                }
+            }
+
+            afficherGrille();
+        }
+
+        /* =========================================
+           CRÉATION DES CASES
+        ========================================= */
+
+        function afficherGrille() {
+            const niveau = niveauxDemineur[difficulteActuelle];
+
+            grille.innerHTML = "";
+
+            for (let ligne = 0; ligne < niveau.lignes; ligne++) {
+                for (let colonne = 0; colonne < niveau.colonnes; colonne++) {
+                    const bouton = document.createElement("button");
+
+                    bouton.className = "case-demineur";
+                    bouton.type = "button";
+
+                    bouton.dataset.ligne = ligne;
+                    bouton.dataset.colonne = colonne;
+
+                    bouton.setAttribute(
+                        "aria-label",
+                        "Case cachée"
+                    );
+
+                    bouton.addEventListener("click", () => {
+                        cliquerCase(ligne, colonne);
+                    });
+
+                    bouton.addEventListener("contextmenu", (event) => {
+                        event.preventDefault();
+                        placerDrapeau(ligne, colonne);
+                    });
+
+                    grille.appendChild(bouton);
+                }
+            }
+        }
+
+        /* =========================================
+           PLACEMENT DES MINES
+        ========================================= */
+
+        function placerMines(ligneSecurisee, colonneSecurisee) {
+            const niveau = niveauxDemineur[difficulteActuelle];
+
+            let mines = 0;
+
+            while (mines < niveau.mines) {
+                const ligne = Math.floor(Math.random() * niveau.lignes);
+                const colonne = Math.floor(Math.random() * niveau.colonnes);
+
+                if (
+                    ligne === ligneSecurisee &&
+                    colonne === colonneSecurisee
+                ) {
+                    continue;
+                }
+
+                if (!plateau[ligne][colonne].mine) {
+                    plateau[ligne][colonne].mine = true;
+                    mines++;
+                }
+            }
+
+            minesPlacees = mines;
+
+            for (let ligne = 0; ligne < niveau.lignes; ligne++) {
+                for (let colonne = 0; colonne < niveau.colonnes; colonne++) {
+                    if (!plateau[ligne][colonne].mine) {
+                        plateau[ligne][colonne].nombre =
+                            compterMinesAutour(ligne, colonne);
+                    }
+                }
+            }
+        }
+
+        /* =========================================
+           COMPTER LES MINES AUTOUR
+        ========================================= */
+
+        function compterMinesAutour(ligne, colonne) {
+            const niveau = niveauxDemineur[difficulteActuelle];
+
+            let total = 0;
+
+            for (let decalageLigne = -1; decalageLigne <= 1; decalageLigne++) {
+                for (let decalageColonne = -1; decalageColonne <= 1; decalageColonne++) {
+
+                    const nouvelleLigne = ligne + decalageLigne;
+                    const nouvelleColonne = colonne + decalageColonne;
+
+                    if (
+                        nouvelleLigne >= 0 &&
+                        nouvelleLigne < niveau.lignes &&
+                        nouvelleColonne >= 0 &&
+                        nouvelleColonne < niveau.colonnes
+                    ) {
+                        if (plateau[nouvelleLigne][nouvelleColonne].mine) {
+                            total++;
+                        }
+                    }
+                }
+            }
+
+            return total;
+        }
+
+        /* =========================================
+           CHRONOMÈTRE
+        ========================================= */
+
+        function lancerChronometre() {
+            if (intervalleTemps !== null) {
+                return;
+            }
+
+            intervalleTemps = setInterval(() => {
+                temps++;
+
+                const minutes = Math.floor(temps / 60);
+                const secondes = temps % 60;
+
+                chronometre.textContent =
+                    String(minutes).padStart(2, "0") + ":" +
+                    String(secondes).padStart(2, "0");
+
+            }, 1000);
+        }
+
+        /* =========================================
+           CLIQUER SUR UNE CASE
+        ========================================= */
+
+        function cliquerCase(ligne, colonne) {
+            if (partieTerminee) return;
+
+            if (modeDrapeau) {
+                placerDrapeau(ligne, colonne);
+                return;
+            }
+
+            const caseActuelle = plateau[ligne][colonne];
+
+            if (caseActuelle.revelee || caseActuelle.drapeau) {
+                return;
+            }
+
+            if (premiereCase) {
+                premiereCase = false;
+
+                placerMines(ligne, colonne);
+                lancerChronometre();
+            }
+
+            if (caseActuelle.mine) {
+                perdrePartie(ligne, colonne);
+                return;
+            }
+
+            decouvrirCase(ligne, colonne);
+            verifierVictoire();
+        }
+
+        /* =========================================
+           DÉCOUVRIR UNE CASE
+        ========================================= */
+
+        function decouvrirCase(ligne, colonne) {
+            const niveau = niveauxDemineur[difficulteActuelle];
+
+            if (
+                ligne < 0 ||
+                ligne >= niveau.lignes ||
+                colonne < 0 ||
+                colonne >= niveau.colonnes
+            ) {
+                return;
+            }
+
+            const caseActuelle = plateau[ligne][colonne];
+
+            if (caseActuelle.revelee || caseActuelle.drapeau) {
+                return;
+            }
+
+            caseActuelle.revelee = true;
+            casesDecouvertes++;
+
+            const bouton = grille.querySelector(
+                `[data-ligne="${ligne}"][data-colonne="${colonne}"]`
+            );
+
+            bouton.classList.add("case-decouverte");
+            bouton.disabled = true;
+
+            if (caseActuelle.nombre > 0) {
+                bouton.textContent = caseActuelle.nombre;
+                bouton.classList.add(`nombre-${caseActuelle.nombre}`);
+            } else {
+                bouton.classList.add("case-vide");
+
+                for (let decalageLigne = -1; decalageLigne <= 1; decalageLigne++) {
+                    for (let decalageColonne = -1; decalageColonne <= 1; decalageColonne++) {
+
+                        if (
+                            decalageLigne !== 0 ||
+                            decalageColonne !== 0
+                        ) {
+                            decouvrirCase(
+                                ligne + decalageLigne,
+                                colonne + decalageColonne
+                            );
+                        }
+                    }
+                }
+            }
+        }
+
+        /* =========================================
+           MODE DRAPEAU
+        ========================================= */
+
+        function placerDrapeau(ligne, colonne) {
+            if (partieTerminee) return;
+
+            const caseActuelle = plateau[ligne][colonne];
+
+            if (caseActuelle.revelee) return;
+
+            caseActuelle.drapeau = !caseActuelle.drapeau;
+
+            if (caseActuelle.drapeau) {
+                nombreDrapeaux++;
+            } else {
+                nombreDrapeaux--;
+            }
+
+            const bouton = grille.querySelector(
+                `[data-ligne="${ligne}"][data-colonne="${colonne}"]`
+            );
+
+            bouton.textContent = caseActuelle.drapeau ? "⚑" : "";
+            bouton.classList.toggle(
+                "case-drapeau",
+                caseActuelle.drapeau
+            );
+
+            bouton.setAttribute(
+                "aria-label",
+                caseActuelle.drapeau ? "Drapeau posé" : "Case cachée"
+            );
+
+            const niveau = niveauxDemineur[difficulteActuelle];
+
+            minesRestantes.textContent =
+                niveau.mines - nombreDrapeaux;
+        }
+
+        boutonMode.addEventListener("click", () => {
+            modeDrapeau = !modeDrapeau;
+
+            boutonMode.classList.toggle("mode-actif", modeDrapeau);
+
+            boutonMode.textContent = modeDrapeau
+                ? "⚑ Mode drapeau : activé"
+                : "⚑ Mode drapeau : désactivé";
+        });
+
+        /* =========================================
+           DÉFAITE
+        ========================================= */
+
+        function perdrePartie(lignePerdue, colonnePerdue) {
+            partieTerminee = true;
+
+            clearInterval(intervalleTemps);
+
+            const niveau = niveauxDemineur[difficulteActuelle];
+
+            for (let ligne = 0; ligne < niveau.lignes; ligne++) {
+                for (let colonne = 0; colonne < niveau.colonnes; colonne++) {
+
+                    const caseActuelle = plateau[ligne][colonne];
+
+                    const bouton = grille.querySelector(
+                        `[data-ligne="${ligne}"][data-colonne="${colonne}"]`
+                    );
+
+                    if (caseActuelle.mine) {
+                        bouton.textContent = "✹";
+                        bouton.classList.add("case-mine");
+                    }
+
+                    bouton.disabled = true;
+                }
+            }
+
+            const casePerdue = grille.querySelector(
+                `[data-ligne="${lignePerdue}"][data-colonne="${colonnePerdue}"]`
+            );
+
+            casePerdue.classList.add("mine-explosee");
+
+            message.textContent = "Oups... Une mine ! Partie terminée.";
+
+            recompense.innerHTML = `
+                <p>Pas de flocons cette fois-ci...</p>
+                <button onclick="nouvellePartie()">Réessayer ♡</button>
+            `;
+        }
+
+        /* =========================================
+           VICTOIRE ET RÉCOMPENSE
+        ========================================= */
+
+        function verifierVictoire() {
+            const niveau = niveauxDemineur[difficulteActuelle];
+
+            const totalCases = niveau.lignes * niveau.colonnes;
+            const casesSansMine = totalCases - niveau.mines;
+
+            if (casesDecouvertes !== casesSansMine) {
+                return;
+            }
+
+            partieTerminee = true;
+
+            clearInterval(intervalleTemps);
+
+            const recompensesObtenues = lireRecompenses();
+
+            if (recompensesObtenues.includes(difficulteActuelle)) {
+                message.textContent = "Bravo, tu as gagné ! ♡";
+
+                recompense.innerHTML = `
+                    <p>Tu as déjà reçu les flocons de cette difficulté.</p>
+                    <p>Mais tu peux toujours rejouer pour battre ton record !</p>
+                    <button onclick="nouvellePartie()">Rejouer ♡</button>
+                `;
+
+                return;
+            }
+
+            const gain = niveau.recompense;
+            const nouveauTotal = ajouterFlocons(gain);
+
+            recompensesObtenues.push(difficulteActuelle);
+            sauvegarderRecompenses(recompensesObtenues);
+
+            message.textContent = "BRAVO ! Tu as trouvé toutes les cases sûres !";
+
+            recompense.innerHTML = `
+                <div class="victoire-demineur">
+                    <span class="etoiles-victoire">✦ ❄ ✦</span>
+                    <h3>Mission réussie !</h3>
+                    <p>Tu remportes <strong>${gain} flocons</strong> !</p>
+                    <p class="total-flocons">
+                        Ton solde : ${nouveauTotal} ❄
+                    </p>
+                    <button onclick="nouvellePartie()">Rejouer ♡</button>
+                </div>
+            `;
+        }
+
+        /* =========================================
+           CHOIX DE LA DIFFICULTÉ
+        ========================================= */
+
+        document.querySelectorAll(".bouton-difficulte").forEach((bouton) => {
+            bouton.addEventListener("click", () => {
+                difficulteActuelle = bouton.dataset.difficulte;
+
+                document.querySelectorAll(".bouton-difficulte").forEach((element) => {
+                    element.classList.remove("actif");
+                });
+
+                bouton.classList.add("actif");
+
+                nouvellePartie();
+            });
+        });
+
+        boutonNouvellePartie.addEventListener("click", nouvellePartie);
+
+        /* =========================================
+           LANCEMENT
+        ========================================= */
+
+        nouvellePartie();
+
+    </script>
 
 </body>
 </html>
