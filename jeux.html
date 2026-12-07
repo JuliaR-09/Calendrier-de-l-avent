@@ -737,6 +737,7 @@
            VICTOIRE ET RÉCOMPENSE
         ========================================= */
 
+
         function verifierVictoire() {
             const niveau = niveauxDemineur[difficulteActuelle];
 
@@ -750,7 +751,7 @@
             partieTerminee = true;
 
             clearInterval(intervalleTemps);
-    
+
             document.querySelectorAll(".case-demineur").forEach((bouton) => {
                 bouton.disabled = true;
             });
@@ -773,26 +774,6 @@
             `;
         }
 
-            const gain = niveau.recompense;
-            const nouveauTotal = ajouterFlocons(gain);
-
-            recompensesObtenues.push(difficulteActuelle);
-            sauvegarderRecompenses(recompensesObtenues);
-
-            message.textContent = "BRAVO ! Tu as trouvé toutes les cases sûres !";
-
-            recompense.innerHTML = `
-                <div class="victoire-demineur">
-                    <span class="etoiles-victoire">✦ ❄ ✦</span>
-                    <h3>Mission réussie !</h3>
-                    <p>Tu remportes <strong>${gain} flocons</strong> !</p>
-                    <p class="total-flocons">
-                        Ton solde : ${nouveauTotal} ❄
-                    </p>
-                    <button onclick="nouvellePartie()">Rejouer ♡</button>
-                </div>
-            `;
-        }
 
         /* =========================================
            CHOIX DE LA DIFFICULTÉ
