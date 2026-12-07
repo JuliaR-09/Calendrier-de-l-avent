@@ -175,6 +175,13 @@
         let temps = 0;
         let intervalleTemps = null;
 
+        let partieCommencee = false;
+        let aidesRestantes = 3;
+
+        const cleDateDemineur = "demineurDatePartie2026";
+
+        const boutonAide = document.getElementById("aide-demineur");
+
         const grille = document.getElementById("grille-demineur");
         const minesRestantes = document.getElementById("mines-restantes");
         const chronometre = document.getElementById("chronometre");
@@ -218,10 +225,75 @@
         }
 
         /* =========================================
+           LIMITE : UNE PARTIE PAR JOUR
+        ========================================= */
+
+        function dateAujourdhui() {
+            const date = new Date();
+
+            const annee = date.getFullYear();
+            const mois = String(date.getMonth() + 1).padStart(2, "0");
+            const jour = String(date.getDate()).padStart(2, "0");
+
+            return `${annee}-${mois}-${jour}`;
+        }
+
+        function partieDejaJouee() {
+            return localStorage.getItem(cleDateDemineur) === dateAujourdhui();
+        }
+
+        function commencerPartie() {
+            if (partieCommencee) return true;
+
+            if (partieDejaJouee()) {
+                verrouillerJour();
+                return false;
+            }
+
+            partieCommencee = true;
+
+            localStorage.setItem(cleDateDemineur, dateAujourdhui());
+
+            document.querySelectorAll(".bouton-difficulte").forEach((bouton) => {
+                bouton.disabled = true;
+            });
+
+            boutonNouvellePartie.disabled = true;
+
+            return true;
+        }
+
+        function verrouillerJour() {
+            partieTerminee = true;
+            partieCommencee = true;
+
+            clearInterval(intervalleTemps);
+
+            document.querySelectorAll(".bouton-difficulte").forEach((bouton) => {
+                bouton.disabled = true;
+            });
+
+            boutonNouvellePartie.disabled = true;
+            boutonMode.disabled = true;
+            boutonAide.disabled = true;
+
+            document.querySelectorAll(".case-demineur").forEach((bouton) => {
+                bouton.disabled = true;
+            });
+
+            message.textContent = "Tu as déjà joué aujourd'hui ! Reviens demain ♡";
+
+            recompense.innerHTML = `
+                <p>Une nouvelle partie t'attendra demain. ❄</p>
+            `;
+        }
+
+        /* =========================================
            INITIALISATION
         ========================================= */
 
         function nouvellePartie() {
+            if (partieCommencee) return;
             const niveau = niveauxDemineur[difficulteActuelle];
 
             clearInterval(intervalleTemps);
@@ -237,6 +309,17 @@
             nombreDrapeaux = 0;
 
             temps = 0;
+
+            aidesRestantes = 3;
+
+            boutonAide.textContent = "✦ Utiliser une aide (3 restantes)";
+            boutonAide.style.display =
+                difficulteActuelle === "facile" ? "block" : "none";
+
+            boutonAide.disabled = false;
+
+            boutonNouvellePartie.disabled = false;
+            boutonMode.disabled = false;
 
             chronometre.textContent = "00:00";
             minesRestantes.textContent = niveau.mines;
@@ -266,6 +349,9 @@
             }
 
             afficherGrille();
+            if (partieDejaJouee()) {
+                verrouillerJour();
+            }
         }
 
         /* =========================================
@@ -416,6 +502,8 @@
             }
 
             if (premiereCase) {
+                if (!commencerPartie()) return;
+
                 premiereCase = false;
 
                 placerMines(ligne, colonne);
@@ -486,6 +574,72 @@
             }
         }
 
+        /* =========================================
+           AIDES DU MODE FACILE
+        ========================================= */
+
+        function utiliserAide() {
+            if (
+                partieTerminee ||
+                difficulteActuelle !== "facile" ||
+                aidesRestantes <= 0
+            ) {
+                return;
+            }
+
+            if (premiereCase) {
+                const ligne = Math.floor(Math.random() * 8);
+                const colonne = Math.floor(Math.random() * 8);
+
+                if (!commencerPartie()) return;
+
+                premiereCase = false;
+
+                placerMines(ligne, colonne);
+                lancerChronometre();
+            }
+
+            const casesPossibles = [];
+
+            for (let ligne = 0; ligne < 8; ligne++) {
+                for (let colonne = 0; colonne < 8; colonne++) {
+
+                    const cellule = plateau[ligne][colonne];
+
+                    if (
+                        !cellule.mine &&
+                        !cellule.revelee &&
+                        !cellule.drapeau
+                    ) {
+                        casesPossibles.push({ ligne, colonne });
+                    }
+                }
+            }
+
+            if (casesPossibles.length === 0) return;
+
+            const choix = casesPossibles[
+                Math.floor(Math.random() * casesPossibles.length)
+            ];
+
+            aidesRestantes--;
+
+            boutonAide.textContent =
+                `✦ Utiliser une aide (${aidesRestantes} restantes)`;
+
+            if (aidesRestantes === 0) {
+                boutonAide.disabled = true;
+            }
+
+            message.textContent = "Petit coup de pouce... cette case est sûre !";
+
+            decouvrirCase(choix.ligne, choix.colonne);
+
+            verifierVictoire();
+        }
+
+        boutonAide.addEventListener("click", utiliserAide);
+        
         /* =========================================
            MODE DRAPEAU
         ========================================= */
@@ -596,20 +750,28 @@
             partieTerminee = true;
 
             clearInterval(intervalleTemps);
+    
+            document.querySelectorAll(".case-demineur").forEach((bouton) => {
+                bouton.disabled = true;
+            });
 
-            const recompensesObtenues = lireRecompenses();
+            const gain = niveau.recompense;
+            const nouveauTotal = ajouterFlocons(gain);
 
-            if (recompensesObtenues.includes(difficulteActuelle)) {
-                message.textContent = "Bravo, tu as gagné ! ♡";
+            message.textContent = "BRAVO ! Tu as trouvé toutes les cases sûres !";
 
-                recompense.innerHTML = `
-                    <p>Tu as déjà reçu les flocons de cette difficulté.</p>
-                    <p>Mais tu peux toujours rejouer pour battre ton record !</p>
-                    <button onclick="nouvellePartie()">Rejouer ♡</button>
-                `;
-
-                return;
-            }
+            recompense.innerHTML = `
+                <div class="victoire-demineur">
+                    <span class="etoiles-victoire">✦ ❄ ✦</span>
+                    <h3>Mission réussie !</h3>
+                    <p>Tu remportes <strong>${gain} flocons</strong> !</p>
+                    <p class="total-flocons">
+                        Ton solde : ${nouveauTotal} ❄
+                    </p>
+                    <p>Reviens demain pour une nouvelle partie ! ♡</p>
+                </div>
+            `;
+        }
 
             const gain = niveau.recompense;
             const nouveauTotal = ajouterFlocons(gain);
@@ -638,6 +800,7 @@
 
         document.querySelectorAll(".bouton-difficulte").forEach((bouton) => {
             bouton.addEventListener("click", () => {
+                if (partieCommencee || partieDejaJouee()) return;
                 difficulteActuelle = bouton.dataset.difficulte;
 
                 document.querySelectorAll(".bouton-difficulte").forEach((element) => {
