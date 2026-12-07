@@ -480,6 +480,56 @@ if (pageGauche && pageDroite) {
         `;
 
 
+    } else if (jour === 6) {
+        titreCadeau.textContent = "A little Christmas soundtrack ♡";
+
+        contenuCadeau.innerHTML = `
+            <div class="cadeau-vinyle">
+
+                <p class="vinyle-intro">
+                    J'ai préparé une petite playlist pour accompagner
+                    ton mois de décembre...
+                </p>
+
+                <p class="vinyle-message">
+                    Quelques chansons, un peu de magie de Noël,
+                    et surtout beaucoup d'amour. ♡
+                </p>
+
+                <a
+                    href="https://open.spotify.com/playlist/7i4bjuhAXqmipC9KRfYNa6"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="vinyle-lien"
+                    aria-label="Écouter la playlist sur Spotify"
+                >
+                    <div class="vinyle-pochette">
+                        <span class="vinyle-pochette-haut">DECEMBER 2026</span>
+
+                        <div class="vinyle-disque">
+                            <div class="vinyle-centre">
+                                <span>♡</span>
+                            </div>
+                        </div>
+
+                        <span class="vinyle-pochette-bas">
+                            A LITTLE CHRISTMAS PLAYLIST
+                        </span>
+                    </div>
+                </a>
+
+                <p class="vinyle-instruction">
+                    ✦ Clique sur le vinyle pour écouter la playlist ✦
+                </p>
+
+                <p class="vinyle-signature">
+                    Made with love, just for you ♥
+                </p>
+
+            </div>
+        `;
+
+
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;
 
