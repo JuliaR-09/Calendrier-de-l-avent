@@ -2301,3 +2301,146 @@ button:focus-visible, a:focus-visible {
     opacity: 0.55;
     cursor: not-allowed;
 }
+
+
+/* =========================================
+   CASE 6 — VINYLE DE NOËL
+========================================= */
+
+.cadeau-vinyle {
+    text-align: center;
+    padding: 10px 5px;
+    color: #435443;
+}
+
+.vinyle-intro {
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.vinyle-message {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #786f60;
+    margin-bottom: 25px;
+}
+
+.vinyle-lien {
+    display: block;
+    width: min(100%, 290px);
+    margin: 20px auto;
+    text-decoration: none;
+    color: inherit;
+}
+
+.vinyle-pochette {
+    position: relative;
+    aspect-ratio: 1;
+    background: linear-gradient(145deg, #f1e8d5, #d9c9a9);
+    border: 1px solid #bca77e;
+    border-radius: 5px;
+    box-shadow: 5px 7px 15px #00000025;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.vinyle-lien:hover .vinyle-pochette {
+    transform: translateY(-4px) rotate(-1deg);
+}
+
+.vinyle-pochette::before {
+    content: "✦";
+    position: absolute;
+    top: 45px;
+    left: 28px;
+    font-size: 20px;
+    color: #b69a5e;
+}
+
+.vinyle-pochette::after {
+    content: "✧";
+    position: absolute;
+    bottom: 45px;
+    right: 28px;
+    font-size: 25px;
+    color: #b69a5e;
+}
+
+.vinyle-pochette-haut,
+.vinyle-pochette-bas {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    color: #52634d;
+    font-family: Georgia, serif;
+    letter-spacing: 3px;
+    font-size: 10px;
+}
+
+.vinyle-pochette-haut {
+    top: 22px;
+}
+
+.vinyle-pochette-bas {
+    bottom: 22px;
+    font-size: 9px;
+}
+
+.vinyle-disque {
+    width: 68%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        repeating-radial-gradient(
+            circle,
+            #252522 0px,
+            #252522 2px,
+            #383832 3px,
+            #252522 4px
+        );
+    box-shadow: 2px 4px 10px #00000040;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: tourner-vinyle 5s linear infinite;
+}
+
+.vinyle-centre {
+    width: 27%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #a64f48;
+    border: 5px solid #d5bd8d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff3d8;
+    font-size: 23px;
+}
+
+.vinyle-instruction {
+    color: #7d765f;
+    font-size: 0.85rem;
+    margin-top: 20px;
+}
+
+.vinyle-signature {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #9a655e;
+    margin-top: 18px;
+}
+
+@keyframes tourner-vinyle {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
