@@ -449,6 +449,37 @@ if (pageGauche && pageDroite) {
         });
 
 
+    } else if (jour === 5) {
+        titreCadeau.textContent = "Les mini-jeux sont débloqués !";
+
+        contenuCadeau.innerHTML = `
+            <p>Félicitations ! ♡</p>
+
+            <p>
+                Tu viens de débloquer les mini-jeux et, avec eux,
+                une nouvelle façon de récolter des flocons pour
+                bientôt débloquer les personnalisations !
+            </p>
+
+            <p>
+                Tu peux choisir ton niveau de difficulté, avec une
+                récompense adaptée à chaque niveau. Tu disposes
+                également d'aides pour te donner un petit coup de
+                pouce si besoin.
+            </p>
+
+            <p>
+                Attention : tu n'as droit qu'à une partie de chaque
+                mini-jeu par jour, alors choisis bien ta difficulté !
+            </p>
+
+            <p>
+                Bon courage, amuse-toi bien et surtout,
+                n'oublie pas que je t'aime ! ♡
+            </p>
+        `;
+
+
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;
 
