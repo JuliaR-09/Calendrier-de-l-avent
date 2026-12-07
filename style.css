@@ -2217,3 +2217,87 @@ button:focus-visible, a:focus-visible {
         font-size: 12px;
     }
 }
+
+
+/* =========================================
+   DÉMINEUR — CASES PLUS LISIBLES
+========================================= */
+
+/* Cases encore cachées */
+.case-demineur {
+    background: linear-gradient(145deg, #52735a, #365443);
+    border: 1px solid #294735;
+    border-radius: 4px;
+    box-shadow:
+        inset 1px 1px 2px #ffffff30,
+        0 2px 3px #0002;
+    color: #f5eedf;
+    transition: background 0.15s, transform 0.15s;
+}
+
+/* Petit effet au toucher */
+.case-demineur:not(:disabled):active {
+    background: #294735;
+    transform: scale(0.94);
+}
+
+/* Cases découvertes */
+.case-demineur.case-decouverte {
+    background: #fffaf0;
+    border: 1px solid #e0d4be;
+    box-shadow: inset 0 1px 3px #0000000c;
+    color: #365443;
+}
+
+/* Cases vides */
+.case-demineur.case-vide {
+    background: #e8dfce;
+    border: 1px solid #d8cbb5;
+    box-shadow: none;
+}
+
+/* Drapeaux */
+.case-demineur.case-drapeau {
+    background: #ddc5bc;
+    border: 1px solid #c99e92;
+    color: #8d403c;
+}
+
+/* Mines */
+.case-demineur.case-mine {
+    background: #d7b6a8;
+    color: #8e302b;
+}
+
+/* Mine qui a provoqué la défaite */
+.case-demineur.mine-explosee {
+    background: #a34f4f;
+    color: white;
+    border-color: #853b3b;
+}
+
+/* Bouton d'aide */
+.bouton-aide {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #b49a6c;
+    border-radius: 4px;
+    background: #eee2c9;
+    color: #80643d;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.bouton-aide:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+/* Boutons indisponibles */
+.bouton-difficulte:disabled,
+.bouton-recommencer:disabled,
+.bouton-mode:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
