@@ -1038,7 +1038,7 @@ function lancerMotsMeles() {
         <div class="liste-mots" id="liste-mots"></div>
 
         <div class="mots-finale" id="mots-finale">
-            <p>Tu vois, j'ai trouvé au moins 21 raisons de te trouver merveilleuse...</p>
+            <p>Tu vois, j'ai trouvé au moins 10 raisons de te trouver merveilleuse...</p>
             <p>Et encore, il en manque tellement. ♥</p>
         </div>
     `;
