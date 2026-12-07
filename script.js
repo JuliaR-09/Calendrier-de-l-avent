@@ -530,6 +530,121 @@ if (pageGauche && pageDroite) {
         `;
 
 
+        } else if (jour === 7) {
+            titreCadeau.textContent = "10 petites choses que j'aime chez toi ♡";
+
+            contenuCadeau.innerHTML = `
+                <div class="dix-choses">
+
+                    <p class="dix-choses-intro">
+                        Même si la liste pourrait être beaucoup plus longue...
+                        voici 10 petites choses que j'aime chez toi. ♥
+                    </p>
+
+                    <p class="dix-choses-instruction">
+                        Clique sur chaque carte pour découvrir ce qu'elle cache !
+                    </p>
+
+                    <div class="grille-dix-choses">
+
+                        <button class="carte-chose" type="button">
+                            <span class="carte-chose-numero">01</span>
+                            <span class="carte-chose-cache">♡</span>
+                            <span class="carte-chose-texte">Tes yeux</span>
+                        </button>
+
+                        <button class="carte-chose" type="button">
+                            <span class="carte-chose-numero">02</span>
+                            <span class="carte-chose-cache">♡</span>
+                            <span class="carte-chose-texte">Ta force</span>
+                        </button>
+
+                        <button class="carte-chose" type="button">
+                            <span class="carte-chose-numero">03</span>
+                            <span class="carte-chose-cache">♡</span>
+                            <span class="carte-chose-texte">Ta taille</span>
+                        </button>
+
+                        <button class="carte-chose" type="button">
+                            <span class="carte-chose-numero">04</span>
+                            <span class="carte-chose-cache">♡</span>
+                            <span class="carte-chose-texte">Ta persévérance</span>
+                        </button>
+
+                        <button class="carte-chose" type="button">
+                            <span class="carte-chose-numero">05</span>
+                            <span class="carte-chose-cache">♡</span>
+                            <span class="carte-chose-texte">Ta beauté</span>
+                        </button>
+
+                        <button class="carte-chose" type="button">
+                            <span class="carte-chose-numero">06</span>
+                            <span class="carte-chose-cache">♡</span>
+                            <span class="carte-chose-texte">Tes cheveux</span>
+                        </button>
+
+                        <button class="carte-chose" type="button">
+                            <span class="carte-chose-numero">07</span>
+                            <span class="carte-chose-cache">♡</span>
+                            <span class="carte-chose-texte">Ton rire</span>
+                        </button>
+
+                        <button class="carte-chose" type="button">
+                            <span class="carte-chose-numero">08</span>
+                            <span class="carte-chose-cache">♡</span>
+                            <span class="carte-chose-texte">Ton regard</span>
+                        </button>
+
+                        <button class="carte-chose" type="button">
+                            <span class="carte-chose-numero">09</span>
+                            <span class="carte-chose-cache">♡</span>
+                            <span class="carte-chose-texte">Ta personnalité</span>
+                        </button>
+
+                        <button class="carte-chose" type="button">
+                            <span class="carte-chose-numero">10</span>
+                            <span class="carte-chose-cache">♡</span>
+                            <span class="carte-chose-texte">Ton sourire</span>
+                        </button>
+
+                    </div>
+
+                    <p id="progression-choses" class="progression-choses">
+                        0 / 10 découvertes
+                    </p>
+
+                    <div id="fin-dix-choses" class="fin-dix-choses">
+                        <p>Et encore, ce n'est qu'un tout petit aperçu...</p>
+                        <p>Parce qu'en réalité, j'aime tellement de choses chez toi. ♥</p>
+                        <span>Je t'aime ♡</span>
+                    </div>
+
+                </div>
+            `;
+
+            const cartesChoses = document.querySelectorAll(".carte-chose");
+            const progressionChoses = document.getElementById("progression-choses");
+            const finDixChoses = document.getElementById("fin-dix-choses");
+
+            let chosesDecouvertes = 0;
+
+            cartesChoses.forEach((carte) => {
+                carte.addEventListener("click", () => {
+                    if (carte.classList.contains("revelee")) return;
+
+                    carte.classList.add("revelee");
+                    chosesDecouvertes++;
+
+                    progressionChoses.textContent =
+                        `${chosesDecouvertes} / 10 découvertes`;
+
+                    if (chosesDecouvertes === 10) {
+                        finDixChoses.classList.add("visible");
+                    }
+                });
+            });
+
+
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;
 
