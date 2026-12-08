@@ -5,7 +5,7 @@
 
 // Pour tester : mettre un nombre entre 1 et 24.
 // Pour le fonctionnement normal : laisser null.
-const jourTest = 24;
+const jourTest = null;
 
 
 // Récupérer les deux pages
