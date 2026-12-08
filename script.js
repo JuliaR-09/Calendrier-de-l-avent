@@ -783,6 +783,167 @@ if (pageGauche && pageDroite) {
             melangerPuzzle();
             afficherPuzzle();
 
+
+        } else if (jour === 9) {
+            titreCadeau.textContent = "Un petit memory de nous ♡";
+
+            contenuCadeau.innerHTML = `
+                <div class="memory-container">
+
+                    <p class="memory-intro">
+                        À toi de retrouver les 4 paires !
+                        Mais attention, il va falloir avoir de la mémoire... ♥
+                    </p>
+
+                    <p class="memory-instruction" id="memory-instruction">
+                        Retourne deux cartes pour trouver les paires.
+                    </p>
+
+                    <div class="memory-grille" id="memory-grille"></div>
+
+                    <p class="memory-compteur" id="memory-compteur">
+                        0 / 4 paires trouvées
+                    </p>
+
+                    <div class="memory-victoire" id="memory-victoire">
+                        <h3>Bravo, tu as tout retrouvé ! ♡</h3>
+                        <p>
+                            Finalement, le plus important à retenir,
+                            c'est tous les petits moments qu'on partage.
+                        </p>
+                        <span>Je t'aime ♥</span>
+                    </div>
+
+                </div>
+            `;
+
+            const grilleMemory = document.getElementById("memory-grille");
+            const compteurMemory = document.getElementById("memory-compteur");
+            const instructionMemory = document.getElementById("memory-instruction");
+            const victoireMemory = document.getElementById("memory-victoire");
+
+            const imagesMemory = [
+                "oeil_1",
+                "oeil_2",
+                "muscle_1",
+                "muscle_2",
+                "pied_1",
+                "pied_2",
+                "q_1",
+                "q_2"
+            ];
+
+            let cartesMemory = [];
+            let premiereCarte = null;
+            let deuxiemeCarte = null;
+            let verrouillageMemory = false;
+            let pairesTrouvees = 0;
+
+            function melangerMemory(tableau) {
+                for (let i = tableau.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [tableau[i], tableau[j]] = [tableau[j], tableau[i]];
+                }
+
+                return tableau;
+            }
+
+            function creerMemory() {
+                cartesMemory = melangerMemory(
+                    imagesMemory.map((image, index) => ({
+                        image: image,
+                        paire: image.split("_")[0],
+                        id: index,
+                        retournee: false,
+                        trouvee: false
+                    }))
+                );
+
+                grilleMemory.innerHTML = "";
+
+                cartesMemory.forEach((carte, index) => {
+                    const bouton = document.createElement("button");
+                    bouton.type = "button";
+                    bouton.className = "memory-carte";
+                    bouton.setAttribute("aria-label", "Carte cachée");
+
+                    bouton.innerHTML = `
+                        <span class="memory-dos">♡</span>
+                        <img src="images/${carte.image}.jpg" alt="Carte memory">
+                    `;
+
+                    bouton.addEventListener("click", () => retournerCarte(index));
+
+                    grilleMemory.appendChild(bouton);
+                });
+            }
+
+            function retournerCarte(index) {
+                if (verrouillageMemory) return;
+
+                const carte = cartesMemory[index];
+
+                if (carte.retournee || carte.trouvee) return;
+
+                carte.retournee = true;
+
+                const element = grilleMemory.children[index];
+                element.classList.add("memory-retournee");
+
+                if (premiereCarte === null) {
+                    premiereCarte = index;
+                    instructionMemory.textContent = "Choisis une deuxième carte !";
+                    return;
+                }
+
+                deuxiemeCarte = index;
+                verrouillageMemory = true;
+
+                const premiere = cartesMemory[premiereCarte];
+                const deuxieme = cartesMemory[deuxiemeCarte];
+
+                if (premiere.paire === deuxieme.paire) {
+                    premiere.trouvee = true;
+                    deuxieme.trouvee = true;
+
+                    grilleMemory.children[premiereCarte].classList.add("memory-trouvee");
+                    grilleMemory.children[deuxiemeCarte].classList.add("memory-trouvee");
+
+                    pairesTrouvees++;
+                    compteurMemory.textContent = `${pairesTrouvees} / 4 paires trouvées`;
+
+                    premiereCarte = null;
+                    deuxiemeCarte = null;
+                    verrouillageMemory = false;
+
+                    instructionMemory.textContent = "Bien joué ! Tu as trouvé une paire ♡";
+
+                    if (pairesTrouvees === 4) {
+                        instructionMemory.textContent = "Toutes les paires sont retrouvées !";
+                        victoireMemory.classList.add("memory-victoire-visible");
+                    }
+
+                } else {
+                    instructionMemory.textContent = "Ce n'est pas la bonne paire... Réessaie !";
+
+                    setTimeout(() => {
+                        premiere.retournee = false;
+                        deuxieme.retournee = false;
+
+                        grilleMemory.children[premiereCarte].classList.remove("memory-retournee");
+                        grilleMemory.children[deuxiemeCarte].classList.remove("memory-retournee");
+
+                        premiereCarte = null;
+                        deuxiemeCarte = null;
+                        verrouillageMemory = false;
+
+                        instructionMemory.textContent = "Retourne deux cartes pour trouver les paires.";
+                    }, 900);
+                }
+            }
+
+            creerMemory();
+
            
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;
