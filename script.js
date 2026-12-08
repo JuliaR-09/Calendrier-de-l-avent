@@ -646,14 +646,14 @@ if (pageGauche && pageDroite) {
 
 
         } else if (jour === 8) {
-            titreCadeau.textContent = "Un petit bout de nous ♡";
+            titreCadeau.textContent = "Un puzzle de nous ♡";
 
             contenuCadeau.innerHTML = `
                 <div class="puzzle-container">
 
                     <p class="puzzle-intro">
                         Une petite photo de nous, mais pas dans le bon ordre...
-                        À toi de remettre toutes les pièces à leur place ! ♥
+                        À toi de remettre toutes les pièces à leur place, bon courage ! ♥
                     </p>
 
                     <p class="puzzle-instruction" id="puzzle-instruction">
@@ -670,8 +670,7 @@ if (pageGauche && pageDroite) {
                         <h3>Et voilà notre petit puzzle ! ♡</h3>
                         <img src="images/Photo_puzzle.jpg" alt="Notre photo">
                         <p>
-                            Peu importe les pièces, j'aime toujours autant
-                            l'image qu'elles forment quand elles sont réunies.
+                            Peu importe les pièces, l'image qu'elles forment est toujours magnifique.
                         </p>
                         <span>Je t'aime ♥</span>
                     </div>
