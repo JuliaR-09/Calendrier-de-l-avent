@@ -2595,3 +2595,119 @@ button:focus-visible, a:focus-visible {
         transform: translateY(0);
     }
 }
+
+
+/* =========================================
+   CASE 8 — PUZZLE PHOTO
+========================================= */
+
+.puzzle-container {
+    text-align: center;
+    color: #52634d;
+    padding: 8px 0;
+}
+
+.puzzle-intro {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.puzzle-instruction {
+    font-size: 12px;
+    color: #8c806c;
+    margin-bottom: 12px;
+}
+
+.puzzle-grille {
+    width: 100%;
+    max-width: 390px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+    padding: 4px;
+    background: #d3c4a8;
+    border: 2px solid #b9a887;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px #00000018;
+}
+
+.puzzle-piece {
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid #ffffff80;
+    border-radius: 2px;
+    background-repeat: no-repeat;
+    background-size: 600% 600%;
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.2s;
+}
+
+.puzzle-piece.piece-correcte {
+    border: 1px solid #d5c6a5;
+}
+
+.puzzle-piece.piece-selectionnee {
+    outline: 3px solid #a66c65;
+    outline-offset: -3px;
+    filter: brightness(1.2);
+    transform: scale(0.94);
+    z-index: 1;
+}
+
+.puzzle-progression {
+    margin-top: 14px;
+    font-size: 12px;
+    color: #8c806c;
+    font-weight: bold;
+}
+
+.puzzle-victoire {
+    display: none;
+    margin-top: 22px;
+    padding: 16px;
+    background: #e9e2d2;
+    border: 1px solid #c9b797;
+    border-radius: 12px;
+    font-family: Georgia, serif;
+    line-height: 1.6;
+    animation: apparition-choses 0.6s ease;
+}
+
+.puzzle-victoire-visible {
+    display: block;
+}
+
+.puzzle-victoire h3 {
+    font-size: 17px;
+    font-weight: normal;
+    margin: 0 0 12px;
+}
+
+.puzzle-victoire img {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    margin: 0 auto 12px;
+    border: 5px solid #f8f2e7;
+    border-radius: 5px;
+    box-shadow: 0 3px 8px #00000020;
+}
+
+.puzzle-victoire p {
+    font-size: 13px;
+}
+
+.puzzle-victoire span {
+    display: block;
+    color: #a66c65;
+    font-style: italic;
+    margin-top: 10px;
+}
