@@ -645,6 +645,146 @@ if (pageGauche && pageDroite) {
             });
 
 
+        } else if (jour === 8) {
+            titreCadeau.textContent = "Un petit bout de nous ♡";
+
+            contenuCadeau.innerHTML = `
+                <div class="puzzle-container">
+
+                    <p class="puzzle-intro">
+                        Une petite photo de nous, mais pas dans le bon ordre...
+                        À toi de remettre toutes les pièces à leur place ! ♥
+                    </p>
+
+                    <p class="puzzle-instruction" id="puzzle-instruction">
+                        Touche une pièce, puis celle avec laquelle tu veux l'échanger.
+                    </p>
+
+                    <div class="puzzle-grille" id="puzzle-grille"></div>
+
+                    <p class="puzzle-progression" id="puzzle-progression">
+                        0 / 36 pièces bien placées
+                    </p>
+
+                    <div class="puzzle-victoire" id="puzzle-victoire">
+                        <h3>Et voilà notre petit puzzle ! ♡</h3>
+                        <img src="images/Photo_puzzle.jpg" alt="Notre photo">
+                        <p>
+                            Peu importe les pièces, j'aime toujours autant
+                            l'image qu'elles forment quand elles sont réunies.
+                        </p>
+                        <span>Je t'aime ♥</span>
+                    </div>
+
+                </div>
+            `;
+
+            const grillePuzzle = document.getElementById("puzzle-grille");
+            const instructionPuzzle = document.getElementById("puzzle-instruction");
+            const progressionPuzzle = document.getElementById("puzzle-progression");
+            const victoirePuzzle = document.getElementById("puzzle-victoire");
+
+            const taillePuzzle = 6;
+            const nombrePieces = taillePuzzle * taillePuzzle;
+
+            let ordrePuzzle = Array.from(
+                { length: nombrePieces },
+                (_, index) => index
+            );
+
+            let premierePiece = null;
+            let puzzleTermine = false;
+
+            function melangerPuzzle() {
+                do {
+                    ordrePuzzle.sort(() => Math.random() - 0.5);
+                } while (ordrePuzzle.every((piece, index) => piece === index));
+            }
+
+            function afficherPuzzle() {
+                grillePuzzle.innerHTML = "";
+
+                ordrePuzzle.forEach((piece, position) => {
+                    const colonne = piece % taillePuzzle;
+                    const ligne = Math.floor(piece / taillePuzzle);
+
+                    const bouton = document.createElement("button");
+                    bouton.type = "button";
+                    bouton.className = "puzzle-piece";
+
+                    bouton.style.backgroundImage = "url('images/Photo_puzzle.jpg')";
+                    bouton.style.backgroundPosition =
+                        `${colonne * 20}% ${ligne * 20}%`;
+
+                    bouton.setAttribute("aria-label", `Pièce ${position + 1}`);
+
+                    if (piece === position) {
+                        bouton.classList.add("piece-correcte");
+                    }
+
+                    if (position === premierePiece) {
+                        bouton.classList.add("piece-selectionnee");
+                    }
+
+                    bouton.addEventListener("click", () => selectionnerPiece(position));
+
+                    grillePuzzle.appendChild(bouton);
+                });
+
+                const bienPlacees = ordrePuzzle.filter(
+                    (piece, index) => piece === index
+                ).length;
+
+                progressionPuzzle.textContent =
+                    `${bienPlacees} / ${nombrePieces} pièces bien placées`;
+            }
+
+            function selectionnerPiece(position) {
+                if (puzzleTermine) return;
+
+                if (premierePiece === null) {
+                    premierePiece = position;
+                    instructionPuzzle.textContent =
+                        "Maintenant, choisis la deuxième pièce !";
+                } else if (premierePiece === position) {
+                    premierePiece = null;
+                    instructionPuzzle.textContent =
+                        "Choisis une pièce pour commencer.";
+                } else {
+                    const pieceTemporaire = ordrePuzzle[premierePiece];
+
+                    ordrePuzzle[premierePiece] = ordrePuzzle[position];
+                    ordrePuzzle[position] = pieceTemporaire;
+
+                    premierePiece = null;
+
+                    const gagne = ordrePuzzle.every(
+                        (piece, index) => piece === index
+                    );
+
+                    afficherPuzzle();
+
+                    if (gagne) {
+                        puzzleTermine = true;
+                        instructionPuzzle.textContent =
+                            "Tu as réussi à reconstituer notre photo ! ♥";
+                        grillePuzzle.classList.add("puzzle-complete");
+                        victoirePuzzle.classList.add("puzzle-victoire-visible");
+                    } else {
+                        instructionPuzzle.textContent =
+                            "Bien joué ! Continue à assembler notre photo ♡";
+                    }
+
+                    return;
+                }
+
+                afficherPuzzle();
+            }
+
+            melangerPuzzle();
+            afficherPuzzle();
+
+           
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;
 
