@@ -2711,3 +2711,137 @@ button:focus-visible, a:focus-visible {
     font-style: italic;
     margin-top: 10px;
 }
+
+
+/* =========================================
+   CASE 9 — MEMORY
+========================================= */
+
+.memory-container {
+    text-align: center;
+    color: #52634d;
+    padding: 8px 0;
+}
+
+.memory-intro {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+.memory-instruction {
+    font-size: 12px;
+    color: #8c806c;
+    margin-bottom: 14px;
+}
+
+.memory-grille {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.memory-carte {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border: 2px solid #c9b797;
+    border-radius: 9px;
+    background: #e9e2d2;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 2px 3px 6px #00000015;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.memory-carte:active {
+    transform: scale(0.95);
+}
+
+.memory-dos {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    color: #a98d65;
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #eee6d7,
+            #eee6d7 8px,
+            #e8decb 8px,
+            #e8decb 16px
+        );
+    transition: opacity 0.2s;
+}
+
+.memory-carte img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.memory-carte.memory-retournee .memory-dos {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.memory-carte.memory-retournee img {
+    opacity: 1;
+}
+
+.memory-carte.memory-trouvee {
+    border-color: #8b9b78;
+    box-shadow: 0 0 0 2px #8b9b7840;
+    cursor: default;
+}
+
+.memory-compteur {
+    margin-top: 16px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #8c806c;
+}
+
+.memory-victoire {
+    display: none;
+    margin-top: 20px;
+    padding: 18px;
+    background: #e9e2d2;
+    border: 1px solid #c9b797;
+    border-radius: 12px;
+    font-family: Georgia, serif;
+    line-height: 1.6;
+}
+
+.memory-victoire-visible {
+    display: block;
+    animation: apparition-choses 0.6s ease;
+}
+
+.memory-victoire h3 {
+    font-size: 17px;
+    font-weight: normal;
+}
+
+.memory-victoire p {
+    font-size: 13px;
+}
+
+.memory-victoire span {
+    display: block;
+    color: #a66c65;
+    font-style: italic;
+    margin-top: 10px;
+}
