@@ -785,14 +785,14 @@ if (pageGauche && pageDroite) {
 
 
         } else if (jour === 9) {
-            titreCadeau.textContent = "Un petit memory de nous ♡";
+            titreCadeau.textContent = "Un petit memory de moi :p";
 
             contenuCadeau.innerHTML = `
                 <div class="memory-container">
 
                     <p class="memory-intro">
-                        À toi de retrouver les 4 paires !
-                        Mais attention, il va falloir avoir de la mémoire... ♥
+                        À toi de retrouver les 5 paires !
+                        Mais attention, il va falloir avoir de la mémoire... et je sais que c'est pas ton fort 😉
                     </p>
 
                     <p class="memory-instruction" id="memory-instruction">
@@ -802,14 +802,14 @@ if (pageGauche && pageDroite) {
                     <div class="memory-grille" id="memory-grille"></div>
 
                     <p class="memory-compteur" id="memory-compteur">
-                        0 / 4 paires trouvées
+                        0 / 5 paires trouvées
                     </p>
 
                     <div class="memory-victoire" id="memory-victoire">
                         <h3>Bravo, tu as tout retrouvé ! ♡</h3>
                         <p>
                             Finalement, le plus important à retenir,
-                            c'est tous les petits moments qu'on partage.
+                            c'est que j'ai mis des photos de mon cul (nan en vrai c'est que t'es pas aussi nulle que je pensais et que je t'aime très fort).
                         </p>
                         <span>Je t'aime ♥</span>
                     </div>
@@ -830,7 +830,9 @@ if (pageGauche && pageDroite) {
                 "pied_1",
                 "pied_2",
                 "q_1",
-                "q_2"
+                "q_2",
+                "doigt_1",
+                "doigt_2"
             ];
 
             let cartesMemory = [];
@@ -910,7 +912,7 @@ if (pageGauche && pageDroite) {
                     grilleMemory.children[deuxiemeCarte].classList.add("memory-trouvee");
 
                     pairesTrouvees++;
-                    compteurMemory.textContent = `${pairesTrouvees} / 4 paires trouvées`;
+                    compteurMemory.textContent = `${pairesTrouvees} / 5 paires trouvées`;
 
                     premiereCarte = null;
                     deuxiemeCarte = null;
@@ -918,7 +920,7 @@ if (pageGauche && pageDroite) {
 
                     instructionMemory.textContent = "Bien joué ! Tu as trouvé une paire ♡";
 
-                    if (pairesTrouvees === 4) {
+                    if (pairesTrouvees === 5) {
                         instructionMemory.textContent = "Toutes les paires sont retrouvées !";
                         victoireMemory.classList.add("memory-victoire-visible");
                     }
