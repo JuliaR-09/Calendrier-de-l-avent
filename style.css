@@ -2845,3 +2845,530 @@ button:focus-visible, a:focus-visible {
     font-style: italic;
     margin-top: 10px;
 }
+
+
+/* =========================================
+   BOUTIQUE DE PERSONNALISATION
+========================================= */
+
+.boutique {
+    width: min(92%, 850px);
+    margin: 0 auto 50px;
+}
+
+.boutique-verrouillee {
+    max-width: 500px;
+    margin: 45px auto;
+    padding: 35px 25px;
+    text-align: center;
+    background: #f5eedf;
+    border: 1px solid #d5c6aa;
+    border-radius: 15px;
+    color: #52664e;
+    line-height: 1.7;
+}
+
+.boutique-verrouillee > span {
+    font-size: 40px;
+}
+
+.boutique-verrouillee h2 {
+    font-weight: normal;
+    font-style: italic;
+}
+
+.solde-flocons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 30px 0;
+    padding: 22px 25px;
+    background: #365443;
+    border: 1px solid #294735;
+    border-radius: 12px;
+    color: #fffaf0;
+}
+
+.boutique-surtitre {
+    color: #b49a6c;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.solde-flocons h2 {
+    margin: 7px 0 0;
+    font-size: 20px;
+    font-weight: normal;
+    font-style: italic;
+}
+
+.solde-valeur {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #f1dfb8;
+}
+
+.solde-valeur strong {
+    font-size: 32px;
+}
+
+.solde-valeur span {
+    font-size: 25px;
+}
+
+.boutique-intro {
+    text-align: center;
+    margin: 45px auto;
+    max-width: 550px;
+}
+
+.boutique-intro h2 {
+    color: #365443;
+    font-size: 27px;
+    font-weight: normal;
+    font-style: italic;
+}
+
+.boutique-intro > p:last-child {
+    color: #81765f;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.boutique-section {
+    margin: 45px 0;
+}
+
+.titre-section-boutique {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.titre-section-boutique > span {
+    color: #b49a6c;
+    font-size: 24px;
+    font-style: italic;
+}
+
+.titre-section-boutique h2 {
+    margin: 0 0 5px;
+    color: #365443;
+    font-size: 21px;
+    font-weight: normal;
+    font-style: italic;
+}
+
+.titre-section-boutique p {
+    margin: 0;
+    color: #8d806b;
+    font-size: 12px;
+}
+
+.liste-fonds {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.carte-fond,
+.carte-palette {
+    overflow: hidden;
+    background: #f5eedf;
+    border: 1px solid #d5c6aa;
+    border-radius: 12px;
+    box-shadow: 2px 4px 10px rgba(55, 42, 27, 0.08);
+}
+
+.apercu-fond {
+    min-height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    font-size: 28px;
+}
+
+.fond-defaut {
+    background-color: #e8dfce;
+    background-image: radial-gradient(#c9baa1 0.8px, transparent 0.8px);
+    background-size: 9px 9px;
+    color: #526b50;
+}
+
+.fond-neige {
+    background-color: #eaf0ef;
+    background-image:
+        radial-gradient(#fff 1.5px, transparent 1.5px),
+        linear-gradient(135deg, #dce8e9, #f8f8f2);
+    background-size: 22px 22px, auto;
+    color: #7893a0;
+}
+
+.fond-foret {
+    background:
+        radial-gradient(circle at 20% 20%, #82967a 0 2px, transparent 3px),
+        linear-gradient(135deg, #294735, #526b50);
+    color: #e8dfce;
+}
+
+.fond-nuit {
+    background:
+        radial-gradient(#f3e5b9 1px, transparent 1.5px),
+        linear-gradient(135deg, #1d2b43, #435875);
+    background-size: 24px 24px, auto;
+    color: #f3e5b9;
+}
+
+.fond-cannelle {
+    background:
+        radial-gradient(#d5b68f 1px, transparent 1.5px),
+        linear-gradient(135deg, #e8d2b5, #b78e72);
+    background-size: 22px 22px, auto;
+    color: #765443;
+}
+
+.infos-fond,
+.infos-palette {
+    padding: 15px;
+}
+
+.infos-fond h3,
+.infos-palette h3 {
+    margin: 0 0 7px;
+    color: #405542;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.infos-fond p,
+.infos-palette p {
+    min-height: 32px;
+    margin: 0 0 13px;
+    color: #8d806b;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.boutique-bouton {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #c9b797;
+    border-radius: 20px;
+    background: #e9e2d2;
+    color: #52664e;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.boutique-bouton:hover {
+    background: #dce0d1;
+    transform: translateY(-2px);
+}
+
+.liste-palettes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.apercu-palette {
+    display: flex;
+    height: 85px;
+}
+
+.apercu-palette span {
+    flex: 1;
+}
+
+.decorations-boutique {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.choix-decoration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    padding: 18px 10px;
+    background: #f5eedf;
+    border: 1px solid #d5c6aa;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.choix-decoration input {
+    accent-color: #526b50;
+}
+
+.apercu-decoration {
+    color: #b49a6c;
+    font-size: 30px;
+}
+
+.choix-decoration strong {
+    display: block;
+    color: #52664e;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.choix-decoration small {
+    display: block;
+    margin-top: 5px;
+    color: #94856c;
+    font-size: 10px;
+}
+
+.choix-position {
+    margin: 25px 0 15px;
+    padding: 18px;
+    background: #f5eedf;
+    border: 1px solid #d5c6aa;
+    border-radius: 12px;
+}
+
+.choix-position label {
+    display: block;
+    margin-bottom: 10px;
+    color: #52664e;
+    font-size: 13px;
+}
+
+.choix-position select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #c9b797;
+    border-radius: 8px;
+    background: #fffaf0;
+    color: #52664e;
+    font-family: Georgia, serif;
+}
+
+.choix-position p {
+    margin: 10px 0 0;
+    color: #94856c;
+    font-size: 11px;
+}
+
+.message-boutique {
+    min-height: 20px;
+    color: #52664e;
+    font-size: 13px;
+    text-align: center;
+}
+
+.boutique-fin {
+    margin: 55px auto 20px;
+    text-align: center;
+    color: #8d806b;
+}
+
+.boutique-fin > span {
+    color: #b49a6c;
+    font-size: 25px;
+}
+
+.boutique-fin h2 {
+    color: #365443;
+    font-size: 22px;
+    font-weight: normal;
+    font-style: italic;
+}
+
+.boutique-fin p {
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* =========================================
+   RESPONSIVE BOUTIQUE
+========================================= */
+
+@media (max-width: 550px) {
+
+    .boutique {
+        width: 92%;
+    }
+
+    .liste-fonds,
+    .liste-palettes {
+        grid-template-columns: 1fr;
+    }
+
+    .apercu-fond {
+        min-height: 105px;
+    }
+
+    .decorations-boutique {
+        grid-template-columns: 1fr;
+    }
+
+    .choix-decoration {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        padding: 12px 15px;
+    }
+
+    .choix-decoration input {
+        margin-right: 5px;
+    }
+
+    .apercu-decoration {
+        width: 35px;
+        text-align: center;
+    }
+
+    .solde-flocons {
+        padding: 18px;
+    }
+}
+
+/* =========================================
+   PERSONNALISATION DU SCRAPBOOK
+========================================= */
+
+.page-scrapbook {
+    --couleur-principale: #365443;
+    --couleur-papier: #f5eedf;
+    --couleur-decoration: #b49a6c;
+}
+
+.page-scrapbook.palette-glace {
+    --couleur-principale: #58758b;
+    --couleur-papier: #edf3f4;
+    --couleur-decoration: #a9bac5;
+}
+
+.page-scrapbook.palette-rose {
+    --couleur-principale: #9b6e70;
+    --couleur-papier: #f5e9e3;
+    --couleur-decoration: #c79c9b;
+}
+
+.page-scrapbook.palette-nuit {
+    --couleur-principale: #263b58;
+    --couleur-papier: #eee9dc;
+    --couleur-decoration: #c5a96c;
+}
+
+.page-scrapbook.palette-classique .titre-page,
+.page-scrapbook.palette-classique .message-calendrier {
+    color: var(--couleur-principale);
+}
+
+.page-scrapbook[class*="palette-"] .titre-page,
+.page-scrapbook[class*="palette-"] .message-calendrier {
+    color: var(--couleur-principale);
+}
+
+.page-scrapbook[class*="palette-"] .page-livre {
+    background-color: var(--couleur-papier);
+}
+
+.page-scrapbook[class*="palette-"] .decor {
+    color: var(--couleur-decoration);
+}
+
+/* Fonds du livre */
+
+.page-scrapbook.fond-neige {
+    background-color: #eaf0ef;
+    background-image:
+        radial-gradient(#fff 1px, transparent 1px),
+        linear-gradient(135deg, #eaf0ef, #dce8e9);
+    background-size: 20px 20px, auto;
+}
+
+.page-scrapbook.fond-neige .livre {
+    background: #cbd9dc;
+}
+
+.page-scrapbook.fond-neige .page-livre {
+    background-color: #f4f7f5;
+    background-image: radial-gradient(#d4e0e1 0.6px, transparent 0.6px);
+}
+
+.page-scrapbook.fond-foret {
+    background: #294735;
+    background-image: radial-gradient(#71866b 0.8px, transparent 0.8px);
+    background-size: 15px 15px;
+}
+
+.page-scrapbook.fond-foret .livre {
+    background: #213b2d;
+}
+
+.page-scrapbook.fond-foret .page-livre {
+    background-color: #e8eadf;
+    background-image: radial-gradient(#c5cfbd 0.6px, transparent 0.6px);
+}
+
+.page-scrapbook.fond-nuit {
+    background: #26354d;
+    background-image: radial-gradient(#d5c18b 1px, transparent 1px);
+    background-size: 19px 19px;
+}
+
+.page-scrapbook.fond-nuit .livre {
+    background: #1d2b43;
+}
+
+.page-scrapbook.fond-nuit .page-livre {
+    background-color: #e9e7df;
+    background-image: radial-gradient(#c9c4b5 0.6px, transparent 0.6px);
+}
+
+.page-scrapbook.fond-cannelle {
+    background: #c7a58a;
+    background-image: radial-gradient(#ead6bd 1px, transparent 1px);
+    background-size: 17px 17px;
+}
+
+.page-scrapbook.fond-cannelle .livre {
+    background: #9d725b;
+}
+
+.page-scrapbook.fond-cannelle .page-livre {
+    background-color: #f2e5d3;
+    background-image: radial-gradient(#ddc6a9 0.6px, transparent 0.6px);
+}
+
+/* Décorations ajoutées par la boutique */
+
+.decoration-personnalisee {
+    position: absolute;
+    z-index: 4;
+    color: var(--couleur-decoration, #b49a6c);
+    font-size: 25px;
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+.decoration-personnalisee.haut-gauche {
+    top: 24px;
+    left: 22px;
+}
+
+.decoration-personnalisee.haut-droite {
+    top: 24px;
+    right: 22px;
+}
+
+.decoration-personnalisee.bas-gauche {
+    bottom: 60px;
+    left: 22px;
+}
+
+.decoration-personnalisee.bas-droite {
+    bottom: 60px;
+    right: 22px;
+}
