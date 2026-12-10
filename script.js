@@ -1484,5 +1484,133 @@ function lancerMotsMeles() {
         document.getElementById("progression-mots").textContent =
             `${motsTrouves.length} / ${mots.length} mots trouvés`;
     }
+
+   
+/* =========================================
+   PERSONNALISATION DU CALENDRIER
+========================================= */
+
+(function appliquerPersonnalisation() {
+
+    const clePersonnalisation = "calendrierPersonnalisation2026";
+
+    const pageScrapbook = document.querySelector(".page-scrapbook");
+
+    // Ne rien faire si on n'est pas sur la page du calendrier
+    if (!pageScrapbook) return;
+
+    let personnalisation;
+
+    try {
+
+        personnalisation = JSON.parse(
+            localStorage.getItem(clePersonnalisation)
+        );
+
+    } catch (erreur) {
+
+        personnalisation = null;
+
+    }
+
+    if (!personnalisation) return;
+
+    /* =====================================
+       APPLIQUER LE FOND
+    ===================================== */
+
+    const fondsAutorises = [
+        "defaut",
+        "neige",
+        "foret",
+        "nuit",
+        "cannelle",
+        "village"
+    ];
+
+    const fond = fondsAutorises.includes(personnalisation.fondActuel)
+        ? personnalisation.fondActuel
+        : "defaut";
+
+    fondsAutorises.forEach(nom => {
+        pageScrapbook.classList.remove(`fond-${nom}`);
+    });
+
+    pageScrapbook.classList.add(`fond-${fond}`);
+
+    /* =====================================
+       APPLIQUER LA PALETTE
+    ===================================== */
+
+    const palettesAutorisees = [
+        "classique",
+        "glace",
+        "rose",
+        "nuit"
+    ];
+
+    const palette = palettesAutorisees.includes(
+        personnalisation.paletteActuelle
+    )
+        ? personnalisation.paletteActuelle
+        : "classique";
+
+    palettesAutorisees.forEach(nom => {
+        pageScrapbook.classList.remove(`palette-${nom}`);
+    });
+
+    pageScrapbook.classList.add(`palette-${palette}`);
+
+    /* =====================================
+       APPLIQUER LES DÉCORATIONS
+    ===================================== */
+
+    const symbolesDecorations = {
+        etoiles: "✦",
+        flocons: "❄",
+        coeurs: "♡"
+    };
+
+    const decorations = Array.isArray(personnalisation.decorations)
+        ? personnalisation.decorations.filter(nom =>
+            Object.prototype.hasOwnProperty.call(
+                symbolesDecorations,
+                nom
+            )
+        )
+        : [];
+
+    const positionsAutorisees = [
+        "haut-gauche",
+        "haut-droite",
+        "bas-gauche",
+        "bas-droite"
+    ];
+
+    const position = positionsAutorisees.includes(
+        personnalisation.position
+    )
+        ? personnalisation.position
+        : "haut-gauche";
+
+    document.querySelectorAll(".page-livre").forEach(page => {
+
+        decorations.forEach(nom => {
+
+            const decoration = document.createElement("span");
+
+            decoration.className =
+                `decoration-personnalisee ${position}`;
+
+            decoration.textContent = symbolesDecorations[nom];
+
+            page.appendChild(decoration);
+
+        });
+
+    });
+
+})();
+
 }
 
