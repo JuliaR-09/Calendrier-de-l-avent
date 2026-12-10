@@ -1070,9 +1070,6 @@ if (pageGauche && pageDroite) {
                     </p>
                 </div>
 
-                <a href="flocons.html" class="bouton-personnalisation">
-                    Personnaliser mon calendrier ♡
-                </a>
             `;
 
             const cleTicket = "ticketCase10Gratte2026";
