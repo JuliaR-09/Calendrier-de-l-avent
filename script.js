@@ -946,6 +946,25 @@ if (pageGauche && pageDroite) {
 
             creerMemory();
 
+        } else if (jour === 10) {
+
+            titreCadeau.textContent = "Ton petit univers de Noël ♡";
+
+            contenuCadeau.innerHTML = `
+                <p>
+                    Aujourd'hui, tu débloques ton espace de personnalisation !
+                </p>
+
+                <p>
+                    Utilise les flocons gagnés dans les mini-jeux
+                    pour modifier ton calendrier et le rendre unique.
+                </p>
+
+                <a href="flocons.html" class="bouton-personnalisation">
+                    Personnaliser mon calendrier ♡
+                </a>
+            `;
+
            
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;
