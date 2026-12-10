@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Mon espace de Noël ♡</title>
+    <title>Ma petite boutique de Noël ♡</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -16,21 +16,152 @@
     <header class="entete">
         <p class="date">DÉCEMBRE 2026</p>
 
-        <h1>Notre petit univers ♡</h1>
+        <h1>Ma petite boutique ♡</h1>
 
-        <p>Une petite aventure rien qu'à toi</p>
+        <p>Un calendrier à ton image</p>
     </header>
 
-    <main>
+    <main class="boutique">
 
         <a href="index.html" class="retour">
             ← Retour à l'accueil
         </a>
 
-        <section class="introduction">
-            <h2>Cette page arrive bientôt...</h2>
-            <p>Encore un peu de patience ♡</p>
+        <section id="boutique-verrouillee" class="boutique-verrouillee">
+            <span>❄</span>
+            <h2>Encore un peu de patience...</h2>
+            <p>
+                Cette petite boutique sera disponible après avoir découvert
+                la case 10 de ton calendrier. ♡
+            </p>
         </section>
+
+        <div id="boutique-contenu" style="display:none;">
+
+            <section class="solde-flocons">
+                <div>
+                    <p class="boutique-surtitre">TON PETIT TRÉSOR</p>
+                    <h2>Ton porte-flocons</h2>
+                </div>
+
+                <div class="solde-valeur">
+                    <strong id="solde-flocons">0</strong>
+                    <span>❄</span>
+                </div>
+            </section>
+
+            <section class="boutique-intro">
+                <p class="boutique-surtitre">PERSONNALISATION</p>
+                <h2>Un calendrier rien qu'à toi ♡</h2>
+                <p>
+                    Utilise les flocons gagnés dans les mini-jeux
+                    pour décorer ton petit livre de Noël.
+                </p>
+            </section>
+
+            <section class="boutique-section">
+
+                <div class="titre-section-boutique">
+                    <span>01</span>
+                    <div>
+                        <h2>Les fonds du calendrier</h2>
+                        <p>Change l'ambiance de ton petit livre.</p>
+                    </div>
+                </div>
+
+                <div id="liste-fonds" class="liste-fonds"></div>
+
+            </section>
+
+            <section class="boutique-section">
+
+                <div class="titre-section-boutique">
+                    <span>02</span>
+                    <div>
+                        <h2>Les palettes de couleurs</h2>
+                        <p>Choisis les couleurs de ton scrapbook.</p>
+                    </div>
+                </div>
+
+                <div id="liste-palettes" class="liste-palettes"></div>
+
+            </section>
+
+            <section class="boutique-section">
+
+                <div class="titre-section-boutique">
+                    <span>03</span>
+                    <div>
+                        <h2>Les petites décorations</h2>
+                        <p>Ajoute quelques détails à ton calendrier.</p>
+                    </div>
+                </div>
+
+                <div class="decorations-boutique">
+
+                    <label class="choix-decoration">
+                        <input type="checkbox" value="etoiles">
+                        <span class="apercu-decoration">✦</span>
+                        <span>
+                            <strong>Petites étoiles</strong>
+                            <small>Des étoiles dorées</small>
+                        </span>
+                    </label>
+
+                    <label class="choix-decoration">
+                        <input type="checkbox" value="flocons">
+                        <span class="apercu-decoration">❄</span>
+                        <span>
+                            <strong>Flocons de neige</strong>
+                            <small>Une ambiance hivernale</small>
+                        </span>
+                    </label>
+
+                    <label class="choix-decoration">
+                        <input type="checkbox" value="coeurs">
+                        <span class="apercu-decoration">♡</span>
+                        <span>
+                            <strong>Petits cœurs</strong>
+                            <small>Une touche romantique</small>
+                        </span>
+                    </label>
+
+                </div>
+
+                <div class="choix-position">
+
+                    <label for="position-decoration">
+                        Où placer les décorations ?
+                    </label>
+
+                    <select id="position-decoration">
+                        <option value="haut-gauche">En haut à gauche</option>
+                        <option value="haut-droite">En haut à droite</option>
+                        <option value="bas-gauche">En bas à gauche</option>
+                        <option value="bas-droite">En bas à droite</option>
+                    </select>
+
+                    <p>
+                        Les décorations choisies apparaîtront sur les deux pages du livre.
+                    </p>
+
+                </div>
+
+                <button id="sauvegarder-decorations" class="boutique-bouton">
+                    Enregistrer mes décorations ♡
+                </button>
+
+                <p id="message-decorations" class="message-boutique"></p>
+
+            </section>
+
+            <section class="boutique-fin">
+                <span>✧ ❄ ✧</span>
+                <h2>Un petit calendrier à ton image</h2>
+                <p>Et surtout, rempli de plein de petits souvenirs. ♡</p>
+            </section>
+
+        </div>
 
     </main>
 
@@ -39,6 +170,372 @@
     </footer>
 
     <script src="script.js"></script>
+
+    <script>
+        /* =========================================
+           CONFIGURATION DE LA BOUTIQUE
+        ========================================= */
+
+        const cleFloconsBoutique = "floconsAvent2026";
+        const clePersonnalisation = "calendrierPersonnalisation2026";
+
+        const fondsDisponibles = [
+            {
+                id: "defaut",
+                nom: "Papier scrapbook",
+                description: "Le fond original du calendrier",
+                prix: 0,
+                classe: "fond-defaut"
+            },
+            {
+                id: "neige",
+                nom: "Matin enneigé",
+                description: "Un paysage blanc et doux",
+                prix: 10,
+                classe: "fond-neige"
+            },
+            {
+                id: "foret",
+                nom: "Forêt de sapins",
+                description: "Un vert profond et hivernal",
+                prix: 15,
+                classe: "fond-foret"
+            },
+            {
+                id: "nuit",
+                nom: "Nuit étoilée",
+                description: "Un ciel bleu nuit et ses étoiles",
+                prix: 20,
+                classe: "fond-nuit"
+            },
+            {
+                id: "cannelle",
+                nom: "Noël à la cannelle",
+                description: "Des tons chauds et réconfortants",
+                prix: 25,
+                classe: "fond-cannelle"
+            }
+        ];
+
+        const palettesDisponibles = [
+            {
+                id: "classique",
+                nom: "Noël traditionnel",
+                description: "Vert sapin, crème et doré",
+                prix: 0,
+                couleurs: ["#365443", "#f5eedf", "#b49a6c"]
+            },
+            {
+                id: "glace",
+                nom: "Douceur glacée",
+                description: "Bleu doux, blanc et argent",
+                prix: 8,
+                couleurs: ["#58758b", "#edf3f4", "#a9bac5"]
+            },
+            {
+                id: "rose",
+                nom: "Noël poudré",
+                description: "Rose ancien, crème et vieux rose",
+                prix: 10,
+                couleurs: ["#9b6e70", "#f5e9e3", "#c79c9b"]
+            },
+            {
+                id: "nuit",
+                nom: "Nuit de Noël",
+                description: "Bleu profond, ivoire et or",
+                prix: 12,
+                couleurs: ["#263b58", "#eee9dc", "#c5a96c"]
+            }
+        ];
+
+        /* =========================================
+           SAUVEGARDE
+        ========================================= */
+
+        function chargerPersonnalisation() {
+
+            try {
+                const sauvegarde = JSON.parse(
+                    localStorage.getItem(clePersonnalisation)
+                );
+
+                if (!sauvegarde || typeof sauvegarde !== "object") {
+                    throw new Error("Sauvegarde absente");
+                }
+
+                return {
+                    fondsPossedes: Array.isArray(sauvegarde.fondsPossedes)
+                        ? sauvegarde.fondsPossedes
+                        : ["defaut"],
+
+                    fondActuel: sauvegarde.fondActuel || "defaut",
+
+                    palettesPossedees: Array.isArray(sauvegarde.palettesPossedees)
+                        ? sauvegarde.palettesPossedees
+                        : ["classique"],
+
+                    paletteActuelle: sauvegarde.paletteActuelle || "classique",
+
+                    decorations: Array.isArray(sauvegarde.decorations)
+                        ? sauvegarde.decorations
+                        : [],
+
+                    position: sauvegarde.position || "haut-gauche"
+                };
+
+            } catch (erreur) {
+
+                return {
+                    fondsPossedes: ["defaut"],
+                    fondActuel: "defaut",
+                    palettesPossedees: ["classique"],
+                    paletteActuelle: "classique",
+                    decorations: [],
+                    position: "haut-gauche"
+                };
+
+            }
+        }
+
+        let personnalisation = chargerPersonnalisation();
+
+        function sauvegarderPersonnalisation() {
+
+            localStorage.setItem(
+                clePersonnalisation,
+                JSON.stringify(personnalisation)
+            );
+
+        }
+
+        function lireSoldeFlocons() {
+            return Number(localStorage.getItem(cleFloconsBoutique)) || 0;
+        }
+
+        function actualiserSolde() {
+            document.getElementById("solde-flocons").textContent =
+                lireSoldeFlocons();
+        }
+
+        /* =========================================
+           VÉRIFIER LE DÉBLOCAGE
+        ========================================= */
+
+        const joursDecouverts = JSON.parse(
+            localStorage.getItem("calendrierAvent2026") || "[]"
+        );
+
+        const boutiqueDebloquee = joursDecouverts.includes(10);
+
+        const boutiqueVerrouillee =
+            document.getElementById("boutique-verrouillee");
+
+        const boutiqueContenu =
+            document.getElementById("boutique-contenu");
+
+        if (boutiqueDebloquee) {
+
+            boutiqueVerrouillee.style.display = "none";
+            boutiqueContenu.style.display = "block";
+
+            afficherFonds();
+            afficherPalettes();
+            initialiserDecorations();
+            actualiserSolde();
+
+        } else {
+
+            boutiqueVerrouillee.style.display = "block";
+            boutiqueContenu.style.display = "none";
+
+        }
+
+        /* =========================================
+           ACHETER UN FOND
+        ========================================= */
+
+        function afficherFonds() {
+
+            const liste = document.getElementById("liste-fonds");
+
+            liste.innerHTML = "";
+
+            fondsDisponibles.forEach(fond => {
+
+                const possede = personnalisation.fondsPossedes.includes(fond.id);
+                const actif = personnalisation.fondActuel === fond.id;
+
+                const carte = document.createElement("article");
+
+                carte.className = "carte-fond";
+
+                carte.innerHTML = `
+                    <div class="apercu-fond ${fond.classe}">
+                        <span>✧</span>
+                        <span>♡</span>
+                        <span>❄</span>
+                    </div>
+
+                    <div class="infos-fond">
+                        <h3>${fond.nom}</h3>
+                        <p>${fond.description}</p>
+
+                        <button class="boutique-bouton">
+                            ${actif
+                                ? "Fond actuel ✓"
+                                : possede
+                                    ? "Utiliser ce fond"
+                                    : fond.prix + " ❄"}
+                        </button>
+                    </div>
+                `;
+
+                carte.querySelector("button").addEventListener("click", () => {
+
+                    if (actif) return;
+
+                    if (!possede) {
+
+                        if (lireSoldeFlocons() < fond.prix) {
+                            alert("Tu n'as pas assez de flocons pour ce fond ! ♡");
+                            return;
+                        }
+
+                        localStorage.setItem(
+                            cleFloconsBoutique,
+                            lireSoldeFlocons() - fond.prix
+                        );
+
+                        personnalisation.fondsPossedes.push(fond.id);
+
+                    }
+
+                    personnalisation.fondActuel = fond.id;
+
+                    sauvegarderPersonnalisation();
+                    actualiserSolde();
+                    afficherFonds();
+
+                });
+
+                liste.appendChild(carte);
+
+            });
+
+        }
+
+        /* =========================================
+           ACHETER UNE PALETTE
+        ========================================= */
+
+        function afficherPalettes() {
+
+            const liste = document.getElementById("liste-palettes");
+
+            liste.innerHTML = "";
+
+            palettesDisponibles.forEach(palette => {
+
+                const possede =
+                    personnalisation.palettesPossedees.includes(palette.id);
+
+                const active =
+                    personnalisation.paletteActuelle === palette.id;
+
+                const carte = document.createElement("article");
+
+                carte.className = "carte-palette";
+
+                carte.innerHTML = `
+                    <div class="apercu-palette">
+                        ${palette.couleurs.map(couleur =>
+                            `<span style="background:${couleur}"></span>`
+                        ).join("")}
+                    </div>
+
+                    <div class="infos-palette">
+                        <h3>${palette.nom}</h3>
+                        <p>${palette.description}</p>
+
+                        <button class="boutique-bouton">
+                            ${active
+                                ? "Palette actuelle ✓"
+                                : possede
+                                    ? "Utiliser cette palette"
+                                    : palette.prix + " ❄"}
+                        </button>
+                    </div>
+                `;
+
+                carte.querySelector("button").addEventListener("click", () => {
+
+                    if (active) return;
+
+                    if (!possede) {
+
+                        if (lireSoldeFlocons() < palette.prix) {
+                            alert("Tu n'as pas assez de flocons pour cette palette ! ♡");
+                            return;
+                        }
+
+                        localStorage.setItem(
+                            cleFloconsBoutique,
+                            lireSoldeFlocons() - palette.prix
+                        );
+
+                        personnalisation.palettesPossedees.push(palette.id);
+
+                    }
+
+                    personnalisation.paletteActuelle = palette.id;
+
+                    sauvegarderPersonnalisation();
+                    actualiserSolde();
+                    afficherPalettes();
+
+                });
+
+                liste.appendChild(carte);
+
+            });
+
+        }
+
+        /* =========================================
+           DÉCORATIONS
+        ========================================= */
+
+        function initialiserDecorations() {
+
+            document.querySelectorAll(".choix-decoration input").forEach(input => {
+
+                input.checked =
+                    personnalisation.decorations.includes(input.value);
+
+            });
+
+            document.getElementById("position-decoration").value =
+                personnalisation.position;
+
+        }
+
+        document.getElementById("sauvegarder-decorations")
+            .addEventListener("click", () => {
+
+                personnalisation.decorations = Array.from(
+                    document.querySelectorAll(".choix-decoration input:checked")
+                ).map(input => input.value);
+
+                personnalisation.position =
+                    document.getElementById("position-decoration").value;
+
+                sauvegarderPersonnalisation();
+
+                document.getElementById("message-decorations").textContent =
+                    "Tes petites décorations ont bien été enregistrées ! ♡";
+
+            });
+    </script>
 
 </body>
 </html>
