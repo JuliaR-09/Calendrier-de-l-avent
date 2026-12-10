@@ -3398,3 +3398,21 @@ button:focus-visible, a:focus-visible {
     background-color: #f3f5ef;
     background-image: radial-gradient(#d0deda 0.6px, transparent 0.6px);
 }
+
+.bouton-personnalisation {
+    display: block;
+    width: fit-content;
+    margin: 22px auto 5px;
+    padding: 13px 20px;
+    background: #52664e;
+    color: #fffaf0;
+    text-decoration: none;
+    border-radius: 10px;
+    font-family: Georgia, serif;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.bouton-personnalisation:hover {
+    background: #3e503b;
+    transform: translateY(-2px);
+}
