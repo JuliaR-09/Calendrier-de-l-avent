@@ -1504,6 +1504,34 @@ function lancerMotsMeles() {
             `${motsTrouves.length} / ${mots.length} mots trouvés`;
     }
 
+   /* =========================================
+   PERSONNALISATION DU CALENDRIER
+========================================= */
+
+(function appliquerPersonnalisation() {
+
+    const clePersonnalisation = "calendrierPersonnalisation2026";
+
+    const pageScrapbook = document.querySelector(".page-scrapbook");
+
+    // Ne rien faire si on n'est pas sur la page du calendrier
+    if (!pageScrapbook) return;
+
+    let personnalisation;
+
+    try {
+
+        personnalisation = JSON.parse(
+            localStorage.getItem(clePersonnalisation)
+        );
+
+    } catch (erreur) {
+
+        personnalisation = null;
+
+    }
+
+    if (!personnalisation) return;
 
     /* =====================================
        APPLIQUER LE FOND
