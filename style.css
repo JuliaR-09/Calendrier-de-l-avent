@@ -3372,3 +3372,29 @@ button:focus-visible, a:focus-visible {
     bottom: 60px;
     right: 22px;
 }
+
+
+.fond-village {
+    background:
+        radial-gradient(#fff 1.5px, transparent 2px),
+        linear-gradient(135deg, #b8cbd0, #e8e1d5);
+    background-size: 23px 23px, auto;
+    color: #526b70;
+}
+
+.page-scrapbook.fond-village {
+    background-color: #dce8e9;
+    background-image:
+        radial-gradient(#fff 1.5px, transparent 2px),
+        linear-gradient(135deg, #dce8e9, #b8cbd0);
+    background-size: 23px 23px, auto;
+}
+
+.page-scrapbook.fond-village .livre {
+    background: #a9c0c5;
+}
+
+.page-scrapbook.fond-village .page-livre {
+    background-color: #f3f5ef;
+    background-image: radial-gradient(#d0deda 0.6px, transparent 0.6px);
+}
