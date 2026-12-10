@@ -946,24 +946,262 @@ if (pageGauche && pageDroite) {
 
             creerMemory();
 
+
         } else if (jour === 10) {
 
-            titreCadeau.textContent = "Ton petit univers de Noël ♡";
+            titreCadeau.textContent = "Une petite surprise à gratter ♡";
+
+            const messageTicket = `
+                <div class="ticket-message">
+                    <p>Coucou mon amoureuseeee,</p>
+
+                    <p>
+                        Félicitations tu viens de gagner un bon pour un
+                        p'tit date de ton choix à valoir quand tu veux,
+                        tu recevras bien évidemment des bisous et des
+                        câlins à volonté (et de la nourriture vu que
+                        t'adores ça 🙃)
+                    </p>
+
+                    <p>Bisous mon amour, je t'aime ❤️</p>
+                </div>
+            `;
 
             contenuCadeau.innerHTML = `
-                <p>
-                    Aujourd'hui, tu débloques ton espace de personnalisation !
+                <style>
+                    .ticket-intro {
+                        text-align: center;
+                        line-height: 1.6;
+                        color: #665e50;
+                    }
+
+                    .ticket-zone {
+                        position: relative;
+                        width: 100%;
+                        max-width: 340px;
+                        margin: 22px auto;
+                        padding: 18px;
+                        border: 1px solid #c9b797;
+                        border-radius: 15px;
+                        background: #f5eedf;
+                        text-align: center;
+                    }
+
+                    .ticket-titre {
+                        color: #52664e;
+                        font-size: 19px;
+                        margin-bottom: 12px;
+                    }
+
+                    .ticket-message {
+                        padding: 16px;
+                        border: 1px dashed #b49a6c;
+                        border-radius: 10px;
+                        background: #fffaf0;
+                        color: #52604b;
+                        font-family: Georgia, serif;
+                        line-height: 1.7;
+                        text-align: center;
+                    }
+
+                    .ticket-message p:last-child {
+                        color: #8b6c3e;
+                        font-style: italic;
+                    }
+
+                    .ticket-canvas {
+                        position: absolute;
+                        inset: 0;
+                        width: 100%;
+                        height: 100%;
+                        border-radius: 10px;
+                        touch-action: none;
+                        cursor: crosshair;
+                    }
+
+                    .ticket-cache {
+                        position: relative;
+                        height: 230px;
+                        margin-top: 12px;
+                    }
+
+                    .ticket-cache .ticket-message {
+                        height: 100%;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                    }
+
+                    .ticket-instruction {
+                        margin-top: 12px;
+                        color: #8c806c;
+                        font-size: 12px;
+                    }
+
+                    .ticket-deja-gratte {
+                        color: #71866b;
+                        font-weight: bold;
+                        text-align: center;
+                        margin-top: 12px;
+                    }
+                </style>
+
+                <p class="ticket-intro">
+                    Tu as gagné quelque chose...
+                    <br>
+                    Mais pour le découvrir, il va falloir gratter ! ♡
                 </p>
 
-                <p>
-                    Utilise les flocons gagnés dans les mini-jeux
-                    pour modifier ton calendrier et le rendre unique.
-                </p>
+                <div class="ticket-zone">
+                    <div class="ticket-titre">
+                        ✧ TON TICKET SURPRISE ✧
+                    </div>
+
+                    <div class="ticket-cache" id="ticket-cache">
+                        ${messageTicket}
+                        <canvas
+                            id="ticket-canvas"
+                            class="ticket-canvas"
+                        ></canvas>
+                    </div>
+
+                    <p class="ticket-instruction" id="ticket-instruction">
+                        Gratte avec ton doigt ou ta souris pour découvrir ton cadeau !
+                    </p>
+                </div>
 
                 <a href="flocons.html" class="bouton-personnalisation">
                     Personnaliser mon calendrier ♡
                 </a>
             `;
+
+            const cleTicket = "ticketCase10Gratte2026";
+            const canvasTicket = document.getElementById("ticket-canvas");
+            const zoneTicket = document.getElementById("ticket-cache");
+            const instructionTicket = document.getElementById("ticket-instruction");
+
+            let ticketDevoile = localStorage.getItem(cleTicket) === "oui";
+
+            function afficherTicketDevoile() {
+                canvasTicket.style.display = "none";
+                instructionTicket.textContent =
+                    "Ton petit cadeau est dévoilé ! ♡";
+                instructionTicket.classList.add("ticket-deja-gratte");
+            }
+
+            if (ticketDevoile) {
+
+                afficherTicketDevoile();
+
+            } else {
+
+                const contexte = canvasTicket.getContext("2d");
+
+                function dessinerTicket() {
+                    const largeur = zoneTicket.clientWidth;
+                    const hauteur = zoneTicket.clientHeight;
+                    const ratio = window.devicePixelRatio || 1;
+
+                    canvasTicket.width = largeur * ratio;
+                    canvasTicket.height = hauteur * ratio;
+
+                    contexte.setTransform(ratio, 0, 0, ratio, 0, 0);
+                    contexte.globalCompositeOperation = "source-over";
+
+                    const degrade = contexte.createLinearGradient(
+                        0, 0, largeur, hauteur
+                    );
+
+                    degrade.addColorStop(0, "#c8b58c");
+                    degrade.addColorStop(0.5, "#eee0bd");
+                    degrade.addColorStop(1, "#b49a6c");
+
+                    contexte.fillStyle = degrade;
+                    contexte.fillRect(0, 0, largeur, hauteur);
+
+                    contexte.fillStyle = "#806d4d";
+                    contexte.font = "bold 18px Georgia";
+                    contexte.textAlign = "center";
+                    contexte.fillText(
+                        "GRATTE ICI ♡",
+                        largeur / 2,
+                        hauteur / 2
+                    );
+
+                    contexte.font = "12px Georgia";
+                    contexte.fillText(
+                        "Une surprise t'attend...",
+                        largeur / 2,
+                        hauteur / 2 + 25
+                    );
+
+                    contexte.globalCompositeOperation = "destination-out";
+                }
+
+                dessinerTicket();
+
+                let grattageEnCours = false;
+
+                function gratter(event) {
+                    if (!grattageEnCours || ticketDevoile) return;
+
+                    const rectangle = canvasTicket.getBoundingClientRect();
+
+                    const x = event.clientX - rectangle.left;
+                    const y = event.clientY - rectangle.top;
+
+                    contexte.beginPath();
+                    contexte.arc(x, y, 19, 0, Math.PI * 2);
+                    contexte.fill();
+
+                    verifierGrattage();
+                }
+
+                function verifierGrattage() {
+                    const largeur = canvasTicket.width;
+                    const hauteur = canvasTicket.height;
+
+                    const pixels = contexte.getImageData(
+                        0, 0, largeur, hauteur
+                    ).data;
+
+                    let transparents = 0;
+                    let total = 0;
+
+                    for (let i = 3; i < pixels.length; i += 4 * 12) {
+                        total++;
+
+                        if (pixels[i] < 128) {
+                            transparents++;
+                        }
+                    }
+
+                    const pourcentage = transparents / total;
+
+                    if (pourcentage >= 0.45) {
+                        ticketDevoile = true;
+                        localStorage.setItem(cleTicket, "oui");
+                        afficherTicketDevoile();
+                    }
+                }
+
+                canvasTicket.addEventListener("pointerdown", (event) => {
+                    grattageEnCours = true;
+                    canvasTicket.setPointerCapture(event.pointerId);
+                    gratter(event);
+                });
+
+                canvasTicket.addEventListener("pointermove", gratter);
+
+                canvasTicket.addEventListener("pointerup", () => {
+                    grattageEnCours = false;
+                });
+
+                canvasTicket.addEventListener("pointercancel", () => {
+                    grattageEnCours = false;
+                });
+            }
+
 
            
         } else {
