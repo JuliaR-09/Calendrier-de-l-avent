@@ -721,8 +721,19 @@ document.addEventListener("click", evenement => {
 /* =========================================
    DÉMARRAGE
 ========================================= */
-
 document.addEventListener("DOMContentLoaded", () => {
     appliquerPersonnalisationCalendrier();
     initialiserBoutique();
+
+    const retirerFond = document.getElementById("retirer-fond");
+
+    if (retirerFond) {
+        retirerFond.addEventListener("click", () => {
+            personnalisation.fondActuel = "aucun";
+
+            sauvegarderPersonnalisation();
+            afficherFonds();
+        });
+    }
+});
 });
