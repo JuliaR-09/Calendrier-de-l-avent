@@ -9,6 +9,7 @@
     <title>Mon espace de Noël ♡</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="fonds.css">
 </head>
 
 <body>
@@ -16,7 +17,7 @@
     <header class="entete">
         <p class="date">DÉCEMBRE 2026</p>
 
-        <h1>Mon petit univers ♡</h1>
+        <h1>Notre petit univers ♡</h1>
 
         <p>Une petite aventure rien qu'à toi</p>
     </header>
@@ -28,8 +29,81 @@
         </a>
 
         <section class="introduction">
-            <h2>Cette page arrive bientôt...</h2>
-            <p>Encore un peu de patience ♡</p>
+            <p class="petit-titre">TON PETIT ESPACE PERSONNEL</p>
+
+            <h2>Personnalise ton univers ♡</h2>
+
+            <p>
+                Choisis le décor qui accompagnera tes petites
+                surprises de décembre.
+            </p>
+        </section>
+
+        <section class="boutique-fonds">
+
+            <div class="solde-fonds">
+                <span class="solde-icone">❄</span>
+
+                <div>
+                    <p class="solde-label">Ton solde</p>
+                    <p class="solde-valeur">
+                        <span id="solde-flocons">0</span> flocons
+                    </p>
+                </div>
+            </div>
+
+            <div class="boutique-intro">
+                <h2>Les fonds d'écran</h2>
+
+                <p>
+                    Débloque tes fonds préférés avec les flocons
+                    gagnés dans les mini-jeux.
+                </p>
+            </div>
+
+            <div id="grille-fonds" class="grille-fonds"></div>
+
+            <div class="boutique-intro">
+                <h2>Les petits autocollants ♡</h2>
+                <p>
+                    Débloque des petites décorations pour ton album.
+                </p>
+            </div>
+
+            <div id="grille-autocollants" class="grille-fonds"></div>
+
+            <div class="boutique-intro">
+                <h2>Mon inventaire ♡</h2>
+                <p>
+                    Choisis sur quelle page placer tes autocollants.
+                    Tu peux ensuite les déplacer directement sur le livre.
+                </p>
+            </div>
+
+            <div id="inventaire-autocollants"></div>
+
+            <p
+                id="message-boutique"
+                class="message-boutique"
+                aria-live="polite"
+            ></p>
+            
+
+        </section>
+        <div class="boutique-intro">
+            <h2>Les petits autocollants ♡</h2>
+           <p>
+               Ajoute quelques décorations à ton album
+               pour le rendre encore plus personnel.
+           </p>
+        </div>
+
+        <div id="grille-autocollants" class="grille-fonds"></div>
+
+        <section id="placement-autocollants" class="placement-autocollants">
+            <h3>Mes décorations</h3>
+            <p>Choisis où placer tes autocollants dans ton album.</p>
+            <div id="inventaire-autocollants"></div>
         </section>
 
     </main>
@@ -38,7 +112,7 @@
         Fait avec amour ♡
     </footer>
 
-    <script src="script.js"></script>
+    <script src="fonds.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,465 @@
+
+/* =========================================
+   BOUTIQUE DES FONDS
+========================================= */
+
+.boutique-fonds {
+    width: min(100% - 32px, 1050px);
+    margin: 35px auto 70px;
+}
+
+.solde-fonds {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: fit-content;
+    margin: 0 auto 38px;
+    padding: 13px 25px;
+    background: #f5eedf;
+    border: 1px solid #d5c6aa;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px #0000000c;
+}
+
+.solde-icone {
+    font-size: 30px;
+    color: #9c895f;
+}
+
+.solde-label {
+    margin: 0;
+    font-size: 12px;
+    color: #8c806c;
+}
+
+.solde-valeur {
+    margin: 3px 0 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: #52664e;
+}
+
+.boutique-intro {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.boutique-intro h2 {
+    color: #52664e;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: normal;
+}
+
+.boutique-intro p {
+    color: #827966;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.grille-fonds {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.carte-fond {
+    overflow: hidden;
+    background: #f8f2e7;
+    border: 1px solid #d9cbb2;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #0000000b;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.carte-fond:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #00000012;
+}
+
+.apercu-fond {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #e9e2d2;
+}
+
+.apercu-fond img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.apercu-fond-original {
+    background:
+        radial-gradient(
+            circle at top,
+            #fffaf0,
+            #e8dfce
+        );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #52664e;
+    font-family: Georgia, serif;
+    font-size: 17px;
+}
+
+.apercu-etiquette {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #fffaf0e8;
+    color: #52664e;
+    font-size: 10px;
+}
+
+.infos-fond {
+    padding: 15px;
+}
+
+.infos-fond h3 {
+    margin: 0 0 7px;
+    color: #52664e;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: normal;
+}
+
+.infos-fond p {
+    min-height: 38px;
+    margin: 0 0 13px;
+    color: #827966;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.prix-fond {
+    margin-bottom: 12px;
+    color: #9a8050;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.bouton-fond {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #a9a083;
+    border-radius: 9px;
+    background: #53694f;
+    color: #fffaf0;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.bouton-fond:hover {
+    background: #405640;
+}
+
+.bouton-fond:disabled {
+    background: #d9d1c1;
+    border-color: #d9d1c1;
+    color: #77705f;
+    cursor: default;
+}
+
+.bouton-fond.fond-selectionne {
+    background: #e8dfce;
+    border-color: #c9b797;
+    color: #52664e;
+}
+
+.message-boutique {
+    min-height: 25px;
+    margin-top: 22px;
+    text-align: center;
+    color: #52664e;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .boutique-fonds {
+        width: min(100% - 24px, 430px);
+        margin-top: 25px;
+    }
+
+    .grille-fonds {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .infos-fond p {
+        min-height: 0;
+    }
+
+    .boutique-intro h2 {
+        font-size: 22px;
+    }
+
+}
+
+
+/* =========================================
+   APERÇUS DES FONDS
+========================================= */
+
+.image-apercu-fond {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background: #e9dfca;
+}
+
+.image-manquante {
+    object-fit: contain;
+    padding: 20px;
+    color: #8b5147;
+}
+
+.apercu-fond-original {
+    display: grid;
+    place-items: center;
+    color: #52664e;
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
+    background: radial-gradient(circle, #fffaf0, #e9dfca);
+}
+
+/* =========================================
+   BOUTIQUE DES AUTOCOLLANTS
+========================================= */
+
+.carte-autocollant {
+    padding: 18px;
+    text-align: center;
+    background: #fffaf0;
+    border: 1px solid #d9cbb2;
+    border-radius: 16px;
+}
+
+.symbole-autocollant {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.carte-autocollant h3 {
+    color: #40503e;
+    font-size: 1rem;
+    margin: 8px 0 14px;
+}
+
+.ligne-inventaire {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    margin: 8px 0;
+    background: #fffaf0;
+    border: 1px solid #d9cbb2;
+    border-radius: 12px;
+}
+
+.ligne-inventaire span {
+    flex: 1;
+    color: #40503e;
+}
+
+.ligne-inventaire button {
+    border: 1px solid #b9aa8d;
+    border-radius: 20px;
+    padding: 7px 12px;
+    background: #52664e;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* =========================================
+   AUTOCOLLANTS SUR LE LIVRE
+========================================= */
+
+.couche-autocollants {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.autocollant-place {
+    position: absolute;
+    z-index: 21;
+    font-size: clamp(25px, 4vw, 42px);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    pointer-events: auto;
+    filter: drop-shadow(1px 3px 2px #00000030);
+}
+
+.autocollant-place:active {
+    cursor: grabbing;
+}
+
+
+/* =========================================
+   PETITS FONDS DERRIÈRE LES TEXTES
+========================================= */
+
+/* On conserve le centrage des textes de l'en-tête */
+.entete {
+    text-align: center;
+}
+
+.entete h1,
+.entete p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Les titres et textes des pages restent centrés */
+.introduction {
+    text-align: center;
+}
+
+.titre-page,
+.numero-page,
+.petite-note,
+.note-album {
+    text-align: center;
+}
+
+/* =========================================
+   IMAGES DES AUTOCOLLANTS
+========================================= */
+
+.image-autocollant {
+    display: block;
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    margin: 0 auto 12px;
+}
+
+.image-inventaire {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.carte-autocollant {
+    padding: 18px;
+    text-align: center;
+    background: rgba(255, 250, 240, 0.92);
+    border: 1px solid #d9cbb2;
+    border-radius: 16px;
+}
+
+.ligne-inventaire {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    margin: 8px 0;
+    background: rgba(255, 250, 240, 0.92);
+    border: 1px solid #d9cbb2;
+    border-radius: 12px;
+}
+
+.ligne-inventaire span {
+    flex: 1;
+}
+
+/* =========================================
+   AUTOCOLLANTS SUR LES PAGES DU LIVRE
+========================================= */
+
+.couche-autocollants {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.autocollant-place {
+    position: absolute;
+    width: clamp(35px, 7vw, 75px);
+    height: auto;
+    object-fit: contain;
+    z-index: 21;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    pointer-events: auto;
+    filter: drop-shadow(1px 3px 3px rgba(0, 0, 0, 0.2));
+}
+
+.autocollant-place:active {
+    cursor: grabbing;
+}
+
+/* Aperçu des fonds */
+.image-apercu-fond {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+/* =========================================
+   LISIBILITÉ DES TEXTES
+========================================= */
+
+/* Titres */
+h1, h2, h3, h4 {
+    color: #40503e;
+    text-shadow: 0 1px 2px rgba(255, 250, 240, 0.9);
+}
+
+/* Paragraphes */
+p {
+    color: #514d40;
+    text-shadow: 0 1px 3px rgba(255, 250, 240, 0.95);
+    line-height: 1.6;
+}
+
+/* Petites étiquettes papier */
+.date,
+.petit-titre,
+.message-calendrier,
+.message-boutique {
+    background: rgba(255, 250, 240, 0.72);
+    padding: 7px 13px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(50, 40, 25, 0.06);
+}
+
+/* Textes des pages du scrapbook */
+.titre-page,
+.numero-page,
+.petite-note {
+    color: #52664e;
+    text-shadow: 0 1px 2px #fffaf0;
+}
+
+/* Liens */
+a {
+    text-shadow: 0 1px 2px rgba(255, 250, 240, 0.9);
+}
