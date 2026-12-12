@@ -16,23 +16,18 @@
 
     <header class="entete">
         <p class="date">DÉCEMBRE 2026</p>
-
         <h1>Notre petit univers ♡</h1>
-
         <p>Une petite aventure rien qu'à toi</p>
     </header>
 
     <main>
-
         <a href="index.html" class="retour">
             ← Retour à l'accueil
         </a>
 
         <section class="introduction">
             <p class="petit-titre">TON PETIT ESPACE PERSONNEL</p>
-
             <h2>Personnalise ton univers ♡</h2>
-
             <p>
                 Choisis le décor qui accompagnera tes petites
                 surprises de décembre.
@@ -43,7 +38,6 @@
 
             <div class="solde-fonds">
                 <span class="solde-icone">❄</span>
-
                 <div>
                     <p class="solde-label">Ton solde</p>
                     <p class="solde-valeur">
@@ -54,7 +48,6 @@
 
             <div class="boutique-intro">
                 <h2>Les fonds d'écran</h2>
-
                 <p>
                     Débloque tes fonds préférés avec les flocons
                     gagnés dans les mini-jeux.
@@ -82,29 +75,43 @@
 
             <div id="inventaire-autocollants"></div>
 
-            <p
-                id="message-boutique"
-                class="message-boutique"
-                aria-live="polite"
-            ></p>
-            
+            <p id="message-boutique"
+               class="message-boutique"
+               aria-live="polite"></p>
 
         </section>
-        <div class="boutique-intro">
-            <h2>Les petits autocollants ♡</h2>
-           <p>
-               Ajoute quelques décorations à ton album
-               pour le rendre encore plus personnel.
-           </p>
-        </div>
-
-        <div id="grille-autocollants" class="grille-fonds"></div>
-
     </main>
 
     <footer>
         Fait avec amour ♡
     </footer>
+
+    <!-- Vérification du déblocage de la case 11 -->
+    <script>
+        const joursDecouverts =
+            JSON.parse(localStorage.getItem("calendrierAvent2026") || "[]");
+
+        if (!joursDecouverts.includes(11)) {
+            document.body.innerHTML = `
+                <header class="entete">
+                    <p class="date">DÉCEMBRE 2026</p>
+                    <h1>Un peu de patience ♡</h1>
+                    <p>Cette surprise n'est pas encore disponible...</p>
+                </header>
+
+                <main style="text-align:center; padding:30px 20px;">
+                    <h2>Une nouvelle surprise t'attend !</h2>
+                    <p>
+                        Ouvre la case 11 de ton calendrier
+                        pour débloquer ton espace de personnalisation.
+                    </p>
+                    <a href="calendrier.html" class="retour">
+                        ← Retour au calendrier
+                    </a>
+                </main>
+            `;
+        }
+    </script>
 
     <script src="fonds.js"></script>
 
