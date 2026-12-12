@@ -22,12 +22,20 @@ const fondsDisponibles = [
         prix: 10
     },
     {
-        id: "foret",
-        nom: "Forêt enneigée",
-        description: "Une forêt enneigée et paisible.",
-        image: "images/fonds/foret.jpg",
+        id: "chalet",
+        nom: "Petit chalet",
+        description: "Un chalet douillet au milieu de la neige.",
+        image: "images/fonds/chalet.jpg",
         prix: 15
     },
+    {
+        id: "village",
+        nom: "Village enneigé",
+        description: "Un joli village illuminé recouvert de neige ✨.",
+        image: "images/fonds/village.jpg",
+        prix: 15
+    },
+
     {
         id: "nuit",
         nom: "Paysage de nuit",
@@ -36,18 +44,11 @@ const fondsDisponibles = [
         prix: 20
     },
     {
-        id: "chalet",
-        nom: "Petit chalet",
-        description: "Un chalet douillet au milieu de la neige.",
-        image: "images/fonds/chalet.jpg",
+        id: "foret",
+        nom: "Forêt enneigée",
+        description: "Une forêt enneigée et paisible.",
+        image: "images/fonds/foret.jpg",
         prix: 25
-    },
-    {
-        id: "village",
-        nom: "Village enneigé",
-        description: "Un joli village illuminé recouvert de neige ✨.",
-        image: "images/fonds/village.jpg",
-        prix: 30
     }
 ];
 
