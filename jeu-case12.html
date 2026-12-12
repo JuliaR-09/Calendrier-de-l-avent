@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le cadeau disparu ♡</title>
+    <link rel="stylesheet" href="jeu-case12.css">
+</head>
+
+<body>
+    <main class="jeu">
+
+        <header class="jeu-entete">
+            <a href="calendrier.html" class="retour">← Retour au calendrier</a>
+            <p class="surtitre">UNE AVENTURE DE NOËL</p>
+            <h1>Le cadeau disparu <span>♡</span></h1>
+            <p class="sous-titre">Une petite enquête t'attend...</p>
+        </header>
+
+        <div class="decorations" aria-hidden="true">✦ ❄ ✧ ❄ ✦</div>
+
+        <section id="accueil" class="panneau accueil">
+            <div class="illustration-salon">🎄</div>
+            <p class="etiquette">12 DÉCEMBRE 2026</p>
+            <h2>Une drôle de disparition...</h2>
+
+            <p>
+                Ce matin, en arrivant dans le salon, tu découvres
+                quelque chose d'étrange…
+            </p>
+            <p>
+                Le cadeau qui t'était destiné a disparu !
+                À sa place, une petite lettre a été déposée sur la table.
+            </p>
+
+            <blockquote>
+                « Si tu veux retrouver ton cadeau, il va falloir résoudre
+                mes quatre énigmes. J'ai laissé des indices un peu partout…
+                Mais attention, certaines réponses ne sont pas aussi
+                évidentes qu'elles en ont l'air !
+
+                Bonne chance, petite détective. ♡ »
+                <span>— Le mystérieux Père Noël</span>
+            </blockquote>
+
+            <button id="commencer" class="bouton-principal">
+                Commencer l'enquête
+            </button>
+        </section>
+
+        <section id="jeu" hidden>
+            <div class="progression">
+                <div class="progression-texte">
+                    <span id="progression-label">Énigme 1 sur 4</span>
+                    <span id="progression-pourcentage">0 %</span>
+                </div>
+                <div class="progression-fond">
+                    <div id="progression-barre"></div>
+                </div>
+            </div>
+
+            <!-- ÉNIGME 1 -->
+            <section id="enigme1" class="panneau enigme" hidden>
+                <p class="etiquette">PREMIÈRE ÉNIGME</p>
+                <h2>La lettre mystérieuse</h2>
+                <p>
+                    Une lettre est posée sur la table. À l'intérieur,
+                    tu trouves une étrange suite de lettres...
+                </p>
+
+                <div class="lettre">
+                    <p class="lettres-code">
+                        U – O – N – U – A – O – K – O – N – U – A –
+                        R – A – L – L – S – A – N – O
+                    </p>
+                    <p>
+                        « Remets ces lettres dans le bon ordre pour
+                        retrouver trois choses qui te font penser à nous. »
+                    </p>
+                </div>
+
+                <p class="consigne">
+                    Retrouve les trois mots. Tu peux les écrire dans
+                    n'importe quel ordre.
+                </p>
+
+                <div class="champs-mots">
+                    <input id="mot1" type="text" placeholder="Premier mot" autocomplete="off">
+                    <input id="mot2" type="text" placeholder="Deuxième mot" autocomplete="off">
+                    <input id="mot3" type="text" placeholder="Troisième mot" autocomplete="off">
+                </div>
+
+                <button id="verifier1" class="bouton-principal">Vérifier</button>
+                <button class="bouton-indice" data-hint="1">Besoin d'un indice ?</button>
+                <p id="indice1" class="indice" hidden></p>
+                <p id="message1" class="message" aria-live="polite"></p>
+
+                <div id="suite1" class="suite" hidden>
+                    <p>
+                        Bien joué ! Tu as retrouvé les trois mots. ♡
+                    </p>
+                    <p>
+                        Regarde autour de toi… Le prochain indice se trouve
+                        là où les petites lumières de Noël scintillent.
+                    </p>
+                    <button id="sapin" class="objet-cache" aria-label="Cliquer sur le sapin">
+                        🎄
+                        <span>Toucher le sapin</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ÉNIGME 2 -->
+            <section id="enigme2" class="panneau enigme" hidden>
+                <p class="etiquette">DEUXIÈME ÉNIGME</p>
+                <h2>Cinq souvenirs, une histoire</h2>
+                <p>
+                    Cinq dates et cinq souvenirs ont été mélangés.
+                    Retrouve les bonnes associations !
+                </p>
+
+                <div class="souvenirs">
+                    <div class="souvenir-ligne">
+                        <label for="souvenir1">Tu deviens ma petite amie ✧</label>
+                        <select id="souvenir1">
+                            <option value="">Choisir une date...</option>
+                            <option value="30-05">30/05/2026</option>
+                            <option value="16-10">16/10/2026</option>
+                            <option value="21-05">21/05/2026</option>
+                            <option value="12-12">12/12/2025</option>
+                            <option value="13-02">13/02/2026</option>
+                        </select>
+                    </div>
+
+                    <div class="souvenir-ligne">
+                        <label for="souvenir2">Tu m'avoues tes sentiments</label>
+                        <select id="souvenir2">
+                            <option value="">Choisir une date...</option>
+                            <option value="30-05">30/05/2026</option>
+                            <option value="16-10">16/10/2026</option>
+                            <option value="21-05">21/05/2026</option>
+                            <option value="12-12">12/12/2025</option>
+                            <option value="13-02">13/02/2026</option>
+                        </select>
+                    </div>
+
+                    <div class="souvenir-ligne">
+                        <label for="souvenir3">Je rencontre ta famille</label>
+                        <select id="souvenir3">
+                            <option value="">Choisir une date...</option>
+                            <option value="30-05">30/05/2026</option>
+                            <option value="16-10">16/10/2026</option>
+                            <option value="21-05">21/05/2026</option>
+                            <option value="12-12">12/12/2025</option>
+                            <option value="13-02">13/02/2026</option>
+                        </select>
+                    </div>
+
+                    <div class="souvenir-ligne">
+                        <label for="souvenir4">Tu m'offres deux roses</label>
+                        <select id="souvenir4">
+                            <option value="">Choisir une date...</option>
+                            <option value="30-05">30/05/2026</option>
+                            <option value="16-10">16/10/2026</option>
+                            <option value="21-05">21/05/2026</option>
+                            <option value="12-12">12/12/2025</option>
+                            <option value="13-02">13/02/2026</option>
+                        </select>
+                    </div>
+
+                    <div class="souvenir-ligne">
+                        <label for="souvenir5">On passe un merveilleux week-end au Breuil avec toute ta famille (date du début)</label>
+                        <select id="souvenir5">
+                            <option value="">Choisir une date...</option>
+                            <option value="30-05">30/05/2026</option>
+                            <option value="16-10">16/10/2026</option>
+                            <option value="21-05">21/05/2026</option>
+                            <option value="12-12">12/12/2025</option>
+                            <option value="13-02">13/02/2026</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="verifier2" class="bouton-principal">Vérifier mes associations</button>
+                <button class="bouton-indice" data-hint="2">Besoin d'un indice ?</button>
+                <p id="indice2" class="indice" hidden></p>
+                <p id="message2" class="message" aria-live="polite"></p>
+
+                <div id="suite2" class="suite" hidden>
+                    <p>
+                        Tous ces souvenirs sont à leur place ! ♡
+                    </p>
+                    <p>
+                        Mais regarde attentivement les dates…
+                        Certains mois reviennent plus souvent que d'autres.
+                        C'est peut-être un indice pour la suite.
+                    </p>
+                    <button id="continuer2" class="bouton-principal">Continuer</button>
+                </div>
+            </section>
+
+            <!-- ÉNIGME 3 -->
+            <section id="enigme3" class="panneau enigme" hidden>
+                <p class="etiquette">TROISIÈME ÉNIGME</p>
+                <h2>Les équations du Père Noël</h2>
+                <p>
+                    Chaque symbole représente un nombre.
+                    Résous les équations pour retrouver le code.
+                </p>
+
+                <div class="equations">
+                    <p>🎁 + 🎁 + 🎁 = 21</p>
+                    <p>🎄 + 🎁 = 13</p>
+                    <p>⭐ + 🎄 + 🎁 = 18</p>
+                    <p>❄ + ⭐ = 11</p>
+                </div>
+
+                <div class="champs-symboles">
+                    <label>🎁 <input id="cadeau" type="number" placeholder="?" inputmode="numeric"></label>
+                    <label>🎄 <input id="arbre" type="number" placeholder="?" inputmode="numeric"></label>
+                    <label>⭐ <input id="etoile" type="number" placeholder="?" inputmode="numeric"></label>
+                    <label>❄ <input id="flocon" type="number" placeholder="?" inputmode="numeric"></label>
+                </div>
+
+                <button id="verifier3" class="bouton-principal">Vérifier les valeurs</button>
+                <button class="bouton-indice" data-hint="3">Besoin d'un indice ?</button>
+                <p id="indice3" class="indice" hidden></p>
+                <p id="message3" class="message" aria-live="polite"></p>
+
+                <div id="suite3" class="suite" hidden>
+                    <p>Tu as trouvé toutes les valeurs !</p>
+                    <p>
+                        Le code est formé par les symboles dans cet ordre :
+                        ❄ 🎄 ⭐.
+                    </p>
+                    <p class="code-decouvert">665</p>
+                    <button id="continuer3" class="bouton-principal">Continuer</button>
+                </div>
+            </section>
+
+            <!-- ÉNIGME 4 -->
+            <section id="enigme4" class="panneau enigme" hidden>
+                <p class="etiquette">DERNIÈRE ÉNIGME</p>
+                <h2>Le dernier verrou</h2>
+                <p>
+                    Le coffre est juste devant toi. Mais son code
+                    ne s'obtient pas aussi facilement…
+                </p>
+
+                <div class="lettre">
+                    « Tu as déjà tout ce qu'il te faut depuis le début
+                    de ton aventure.
+
+                    <br><br>
+                    Le premier chiffre correspond au nombre de lettres
+                    du plus grand mot trouvé dans la première énigme.
+
+                    <br><br>
+                    Le deuxième chiffre correspond au mois qui compte
+                    le plus de souvenirs que tu as correctement associés.
+
+                    <br><br>
+                    Pour trouver le dernier chiffre, prends le premier
+                    chiffre du code des symboles. Soustrais-lui le deuxième
+                    chiffre, puis ajoute le troisième. »
+                </div>
+
+                <div class="cadenas">
+                    <span>🔒</span>
+                    <p>Entre le code à trois chiffres</p>
+                    <input id="codeFinal" type="text" maxlength="3"
+                           inputmode="numeric" placeholder="000"
+                           autocomplete="off">
+                </div>
+
+                <button id="verifier4" class="bouton-principal">Ouvrir le coffre</button>
+                <button class="bouton-indice" data-hint="4">Besoin d'un indice ?</button>
+                <p id="indice4" class="indice" hidden></p>
+                <p id="message4" class="message" aria-live="polite"></p>
+            </section>
+
+            <!-- RÉCOMPENSE -->
+            <section id="recompense" class="panneau recompense" hidden>
+                <p class="etiquette">MISSION ACCOMPLIE</p>
+                <h2>Tu as retrouvé ton cadeau ! ♡</h2>
+
+                <div id="coffre" class="coffre">
+                    <div class="coffre-couvercle"></div>
+                    <div class="coffre-corps">🎁</div>
+                    <div class="lueur"></div>
+                </div>
+
+                <p id="texte-ouverture" class="texte-ouverture">
+                    Le coffre s'ouvre doucement...
+                </p>
+
+                <div id="photo-finale" class="photo-finale" hidden>
+                    <img src="images/photo-case12.jpg"
+                         alt="Un joli souvenir de nous deux">
+
+                    <h3>Notre plus beau cadeau ♡</h3>
+
+                    <p>
+                        Finalement, le plus beau des cadeaux n'était
+                        pas vraiment caché dans un coffre…
+
+                        C'était simplement un petit souvenir de nous,
+                        parce que je suis tellement heureuse de partager
+                        tous ces moments avec toi.
+
+                        Je t'aime. ♡
+                    </p>
+                </div>
+            </section>
+        </section>
+
+        <footer>Fait avec amour ♡</footer>
+    </main>
+
+    <script src="jeu-case12.js"></script>
+</body>
+</html>

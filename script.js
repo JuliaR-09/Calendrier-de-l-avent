@@ -1216,6 +1216,24 @@ if (pageGauche && pageDroite) {
 
                 <p>Amuse-toi bien à décorer ton petit univers, je t'aime fort fort fort mon amoureuse ♥</p>
             `;
+        
+        } else if (jour === 12) {
+            titreCadeau.textContent = "Le cadeau a disparu... 🎁";
+
+            contenuCadeau.innerHTML = `
+                <p>Oh non ! Ton cadeau de Noël a disparu...</p>
+
+                <p>
+                    Une mystérieuse lettre a été laissée à sa place.
+                    Quatre énigmes t'attendent pour retrouver ton cadeau.
+                </p>
+
+                <p>Es-tu prête à mener l'enquête ? ♡</p>
+
+                <a href="jeu-case12.html" class="bouton-principal">
+                    Commencer l'escape game
+                </a>
+            `;
            
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;

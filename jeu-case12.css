@@ -1,0 +1,454 @@
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px 14px;
+    font-family: Georgia, serif;
+    color: #40503e;
+    background:
+        radial-gradient(circle at 15% 15%, #ffffffa8, transparent 25%),
+        linear-gradient(145deg, #e8e4d7, #f7f0e3 50%, #e4e6d9);
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+.jeu {
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+}
+
+.jeu-entete {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.retour {
+    display: inline-block;
+    color: #52664e;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+.surtitre,
+.etiquette {
+    color: #a17d43;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.jeu-entete h1 {
+    font-size: clamp(30px, 7vw, 48px);
+    margin: 10px 0;
+}
+
+.jeu-entete h1 span {
+    color: #b98c65;
+}
+
+.sous-titre {
+    color: #777566;
+    font-style: italic;
+}
+
+.decorations {
+    text-align: center;
+    color: #b99a65;
+    letter-spacing: 14px;
+    margin: 18px 0;
+}
+
+.panneau {
+    background: rgba(255, 252, 244, 0.94);
+    border: 1px solid #e4d9c5;
+    border-radius: 18px;
+    padding: clamp(20px, 5vw, 38px);
+    box-shadow: 0 12px 35px #51462b18;
+    text-align: center;
+}
+
+.panneau h2 {
+    font-size: clamp(23px, 5vw, 32px);
+    margin: 10px 0 18px;
+}
+
+.panneau p {
+    line-height: 1.7;
+}
+
+.illustration-salon {
+    font-size: 75px;
+    margin: 5px 0 15px;
+}
+
+blockquote,
+.lettre {
+    white-space: pre-line;
+    background: #f3ead9;
+    border: 1px solid #e3d4b8;
+    border-radius: 12px;
+    padding: 20px;
+    line-height: 1.8;
+    margin: 22px 0;
+    color: #58503e;
+}
+
+blockquote span {
+    display: block;
+    margin-top: 15px;
+    text-align: right;
+    font-style: italic;
+    color: #92754a;
+}
+
+.bouton-principal,
+.bouton-indice,
+.objet-cache {
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.bouton-principal {
+    display: inline-block;
+    padding: 13px 23px;
+    background: #49624a;
+    color: white;
+    margin: 12px 5px;
+}
+
+.bouton-principal:hover {
+    background: #354d38;
+    transform: translateY(-2px);
+}
+
+.bouton-indice {
+    display: block;
+    margin: 12px auto;
+    padding: 10px 15px;
+    background: #eee5d5;
+    color: #6b604c;
+}
+
+.bouton-indice:hover {
+    background: #e4d8c3;
+}
+
+.progression {
+    margin-bottom: 18px;
+}
+
+.progression-texte {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.progression-fond {
+    height: 7px;
+    border-radius: 20px;
+    background: #dcd7c9;
+    overflow: hidden;
+}
+
+#progression-barre {
+    width: 0;
+    height: 100%;
+    background: #71866a;
+    transition: width 0.4s;
+}
+
+.lettres-code {
+    font-size: clamp(16px, 4vw, 22px);
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #52664e;
+    overflow-wrap: anywhere;
+}
+
+.consigne {
+    margin-top: 25px;
+}
+
+.champs-mots,
+.champs-symboles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.champs-mots input,
+.champs-symboles input,
+.souvenir-ligne select,
+#codeFinal {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #d9cbb4;
+    border-radius: 9px;
+    background: #fffdf8;
+    padding: 12px;
+    color: #40503e;
+    text-align: center;
+}
+
+.champs-mots input:focus,
+.champs-symboles input:focus,
+.souvenir-ligne select:focus,
+#codeFinal:focus {
+    outline: 2px solid #9aab8c;
+}
+
+.objet-cache {
+    display: block;
+    margin: 18px auto 0;
+    padding: 12px 25px;
+    background: #e8eddf;
+    color: #40503e;
+    font-size: 48px;
+}
+
+.objet-cache span {
+    display: block;
+    font-size: 13px;
+}
+
+.objet-cache:hover {
+    transform: scale(1.05);
+}
+
+.souvenirs {
+    display: grid;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.souvenir-ligne {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #f4eee2;
+    text-align: left;
+}
+
+.souvenir-ligne label {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.souvenir-ligne select {
+    text-align: left;
+    font-size: 13px;
+}
+
+.equations {
+    background: #f3ead9;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 22px 0;
+}
+
+.equations p {
+    font-size: clamp(20px, 5vw, 27px);
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.champs-symboles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.champs-symboles label {
+    display: grid;
+    gap: 8px;
+    font-size: 25px;
+}
+
+.champs-symboles input {
+    font-size: 17px;
+}
+
+.code-decouvert {
+    font-size: 36px;
+    font-weight: bold;
+    letter-spacing: 10px;
+    color: #a17d43;
+}
+
+.indice {
+    padding: 12px;
+    background: #edf0e7;
+    border-radius: 10px;
+    color: #52664e;
+}
+
+.message {
+    min-height: 24px;
+    font-weight: bold;
+    color: #9a5d4e;
+}
+
+.message.succes {
+    color: #55744f;
+}
+
+.suite {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #e5dac8;
+    animation: apparition 0.5s ease;
+}
+
+.cadenas {
+    margin: 25px auto;
+}
+
+.cadenas span {
+    display: block;
+    font-size: 65px;
+}
+
+#codeFinal {
+    max-width: 200px;
+    font-size: 30px;
+    letter-spacing: 12px;
+    font-weight: bold;
+}
+
+.coffre {
+    position: relative;
+    width: 180px;
+    height: 140px;
+    margin: 35px auto 20px;
+    perspective: 500px;
+}
+
+.coffre-corps {
+    position: absolute;
+    bottom: 0;
+    width: 180px;
+    height: 90px;
+    display: grid;
+    place-items: center;
+    background: #805338;
+    border: 5px solid #c29a52;
+    border-radius: 12px;
+    font-size: 48px;
+    z-index: 1;
+}
+
+.coffre-couvercle {
+    position: absolute;
+    top: 10px;
+    width: 180px;
+    height: 55px;
+    background: #986a43;
+    border: 5px solid #c29a52;
+    border-radius: 18px 18px 5px 5px;
+    transform-origin: bottom;
+    z-index: 2;
+}
+
+.coffre.ouvert .coffre-couvercle {
+    animation: ouvrirCoffre 1.2s forwards;
+}
+
+.lueur {
+    position: absolute;
+    inset: -35px;
+    background: radial-gradient(circle, #f9d77c88, transparent 65%);
+    opacity: 0;
+}
+
+.coffre.ouvert .lueur {
+    animation: briller 1.5s forwards;
+}
+
+.photo-finale {
+    animation: apparition 1.2s ease both;
+}
+
+.photo-finale img {
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    max-height: 520px;
+    object-fit: contain;
+    margin: 25px auto;
+    border: 9px solid white;
+    box-shadow: 0 5px 20px #00000020;
+    border-radius: 4px;
+}
+
+.photo-finale h3 {
+    font-size: 25px;
+    color: #52664e;
+}
+
+.texte-ouverture {
+    color: #92754a;
+    font-style: italic;
+}
+
+footer {
+    text-align: center;
+    padding: 28px;
+    color: #777566;
+    font-size: 13px;
+}
+
+@keyframes apparition {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ouvrirCoffre {
+    to { transform: rotateX(115deg) translateY(-10px); }
+}
+
+@keyframes briller {
+    30% { opacity: 1; transform: scale(1.15); }
+    100% { opacity: 0.65; transform: scale(1.3); }
+}
+
+@media (max-width: 560px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .champs-mots {
+        grid-template-columns: 1fr;
+    }
+
+    .souvenir-ligne {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .champs-symboles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bouton-principal {
+        width: 100%;
+        margin: 8px 0;
+    }
+}
