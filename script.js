@@ -1090,21 +1090,6 @@ if (pageGauche && pageDroite) {
 
                 afficherTicketDevoile();
 
-            } else if (jour === 11) {
-                titreCadeau.textContent = "Les personnalisations sont débloquées !";
-
-                contenuCadeau.innerHTML = `
-                    <p>Une nouvelle surprise t'attend ! ♡</p>
-
-                    <p>
-                        Bravo mon amour, tu viens de débloquer la personnalisation de ton beau calendrier de l'avent !
-                        Tu peux maintenant utiliser tes flocons pour choisir de nouveaux
-                        fonds et ajouter des petits autocollants sur les pages du calendrier eheh
-                        Je compte sur toi pour gagner tous les mini-jeux maintenant 😉
-                    </p>
-
-                    <p>Amuse-toi bien à décorer ton petit univers, je t'aime fort fort fort mon amoureuse ♥</p>
-                `;
 
             } else {
 
@@ -1215,6 +1200,22 @@ if (pageGauche && pageDroite) {
                 });
             }
 
+        } else if (jour === 11) {
+            titreCadeau.textContent = "Les personnalisations sont débloquées !";
+
+            contenuCadeau.innerHTML = `
+                <p>Une nouvelle surprise t'attend ! ♡</p>
+
+                <p>
+                    Bravo mon amour, tu viens de débloquer la personnalisation de ton beau calendrier de l'avent !
+                    Tu peux maintenant utiliser tes flocons pour choisir de nouveaux
+                    fonds et ajouter des petits autocollants sur les pages du calendrier eheh
+                </p><p>
+                    Je compte sur toi pour gagner tous les mini-jeux maintenant 😉
+                </p>
+
+                <p>Amuse-toi bien à décorer ton petit univers, je t'aime fort fort fort mon amoureuse ♥</p>
+            `;
            
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;

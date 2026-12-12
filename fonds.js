@@ -215,7 +215,6 @@ function initialiserBoutiqueFonds() {
             } else {
                 const apercu = document.createElement("div");
                 apercu.className = "image-apercu-fond apercu-fond-original";
-                apercu.textContent = "Notre petit album ♡";
                 carte.appendChild(apercu);
             }
 
