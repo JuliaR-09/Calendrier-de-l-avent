@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouala, notre petit phoque ♡</title>
+    <link rel="stylesheet" href="case13.css">
+</head>
+
+<body>
+    <main class="jeu">
+        <a href="calendrier.html" class="retour">← Retour au calendrier</a>
+
+        <header class="entete">
+            <p class="petit-titre">TON PETIT COMPAGNON</p>
+            <h1>Bienvenue chez Nouala ♡</h1>
+            <p class="introduction">
+                Un petit phoque t'attend sur sa banquise.
+                Prends soin de lui et découvrez votre petit monde ensemble.
+            </p>
+        </header>
+
+        <section class="carte-nouala">
+            <div class="decor decor-gauche">❄</div>
+            <div class="decor decor-droite">✦</div>
+
+            <div class="etiquette">Chez elle, sur la banquise</div>
+
+            <div class="banquise">
+                <div class="nuage nuage-un">☁</div>
+                <div class="nuage nuage-deux">☁</div>
+
+                <div class="phoque" id="phoque" aria-label="Nouala, le petit phoque">
+                    <div class="coeur-flottant" id="coeur-flottant">♡</div>
+                    <div class="corps-phoque">
+                        <div class="nageoire nageoire-gauche"></div>
+                        <div class="nageoire nageoire-droite"></div>
+                        <div class="tete-phoque">
+                            <div class="oreille oreille-gauche"></div>
+                            <div class="oreille oreille-droite"></div>
+                            <div class="yeux">
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="joues">
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="museau">
+                                <div class="nez"></div>
+                                <div class="bouche"></div>
+                            </div>
+                        </div>
+                        <div class="ventre"></div>
+                    </div>
+                </div>
+
+                <div class="ombre-phoque"></div>
+                <div class="petit-poisson poisson-un">🐟</div>
+                <div class="petit-poisson poisson-deux">🐠</div>
+                <div class="glace"></div>
+            </div>
+
+            <div class="nom-nouala">
+                <h2>Nouala</h2>
+                <span>Ton petit phoque préféré</span>
+            </div>
+
+            <div class="bulle" id="bulle-nouala" aria-live="polite">
+                Coucou ! Tu es venue me voir ? ♡
+            </div>
+        </section>
+
+        <section class="statistiques">
+            <h2>Comment va Nouala ?</h2>
+            <p class="sous-titre">Elle se porte plutôt bien !</p>
+
+            <div class="stat">
+                <div class="stat-entete">
+                    <span>🐟 Faim</span>
+                    <strong id="texte-faim">65 %</strong>
+                </div>
+                <div class="jauge">
+                    <div class="remplissage faim" id="jauge-faim"></div>
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-entete">
+                    <span>♡ Bonheur</span>
+                    <strong id="texte-bonheur">70 %</strong>
+                </div>
+                <div class="jauge">
+                    <div class="remplissage bonheur" id="jauge-bonheur"></div>
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-entete">
+                    <span>🌙 Énergie</span>
+                    <strong id="texte-energie">70 %</strong>
+                </div>
+                <div class="jauge">
+                    <div class="remplissage energie" id="jauge-energie"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="actions">
+            <h2>Que veux-tu faire ?</h2>
+            <p class="sous-titre">Nouala attend que tu t'occupes d'elle.</p>
+
+            <div class="grille-actions">
+                <button class="action" id="nourrir">
+                    <span class="emoji-action">🐟</span>
+                    <strong>La nourrir</strong>
+                    <small>Elle a peut-être faim !</small>
+                </button>
+
+                <button class="action" id="jouer">
+                    <span class="emoji-action">🫧</span>
+                    <strong>Jouer avec elle</strong>
+                    <small>Un peu d'amusement !</small>
+                </button>
+
+                <button class="action" id="caliner">
+                    <span class="emoji-action">♡</span>
+                    <strong>La câliner</strong>
+                    <small>Un peu de tendresse.</small>
+                </button>
+
+                <button class="action" id="dormir">
+                    <span class="emoji-action">🌙</span>
+                    <strong>La coucher</strong>
+                    <small>Elle a besoin de repos.</small>
+                </button>
+            </div>
+        </section>
+
+        <section class="progression">
+            <div class="progression-entete">
+                <div>
+                    <h2>Votre petite histoire</h2>
+                    <p class="sous-titre">Chaque moment compte ♡</p>
+                </div>
+                <div class="compteur" id="compteur-moments">0 moments</div>
+            </div>
+
+            <div class="barre-progression">
+                <div id="progression-affection"></div>
+            </div>
+
+            <p class="progression-texte" id="texte-progression">
+                Prends soin de Nouala pour créer de jolis souvenirs.
+            </p>
+
+            <div class="souvenirs" id="souvenirs">
+                <div class="souvenir verrouille" id="souvenir1">
+                    <span>🐟</span>
+                    <small>Premier repas</small>
+                </div>
+                <div class="souvenir verrouille" id="souvenir2">
+                    <span>🫧</span>
+                    <small>Premier jeu</small>
+                </div>
+                <div class="souvenir verrouille" id="souvenir3">
+                    <span>♡</span>
+                    <small>Premier câlin</small>
+                </div>
+                <div class="souvenir verrouille" id="souvenir4">
+                    <span>🌙</span>
+                    <small>Première nuit</small>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Un petit phoque, beaucoup d'amour. ♡</p>
+            <span>Fait avec tendresse pour mon p'tit Koala et Nouala</span>
+        </footer>
+    </main>
+
+    <script src="case13.js"></script>
+</body>
+</html>

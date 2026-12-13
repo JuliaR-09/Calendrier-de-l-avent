@@ -1,0 +1,690 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --vert: #405d4c;
+    --vert-clair: #718b78;
+    --creme: #faf7ef;
+    --papier: #fffdf8;
+    --texte: #46564a;
+    --rose: #d99b9d;
+    --bleu: #dcecf0;
+    --or: #c6a66b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #edf2e8 0%, transparent 55%),
+        var(--creme);
+    color: var(--texte);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button {
+    font: inherit;
+}
+
+.jeu {
+    width: min(100% - 32px, 760px);
+    margin: auto;
+    padding: 28px 0 35px;
+}
+
+.retour {
+    display: inline-block;
+    color: var(--vert);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.retour:hover {
+    text-decoration: underline;
+}
+
+.entete {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.petit-titre {
+    color: var(--or);
+    letter-spacing: 3px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--vert);
+}
+
+h1 {
+    font-size: clamp(2rem, 7vw, 2.8rem);
+    margin: 0 0 10px;
+}
+
+.introduction {
+    max-width: 470px;
+    margin: auto;
+    color: #788276;
+    line-height: 1.7;
+    font-size: 0.94rem;
+}
+
+.carte-nouala {
+    position: relative;
+    overflow: hidden;
+    background: var(--papier);
+    border: 1px solid #e8e4d8;
+    border-radius: 25px;
+    padding: 18px 18px 22px;
+    box-shadow: 0 12px 35px #405d4c0c;
+    text-align: center;
+}
+
+.etiquette {
+    display: inline-block;
+    background: #edf2e9;
+    color: var(--vert);
+    border-radius: 30px;
+    padding: 7px 15px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+}
+
+.decor {
+    position: absolute;
+    color: #d6c49c;
+    font-size: 1.5rem;
+}
+
+.decor-gauche {
+    top: 24px;
+    left: 20px;
+}
+
+.decor-droite {
+    top: 60px;
+    right: 25px;
+}
+
+.banquise {
+    height: 245px;
+    margin: 8px -18px 0;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #eaf3f1 0%, #dcebed 72%, #d2e4e6 100%);
+}
+
+.banquise::before,
+.banquise::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 90px;
+    background: #f9fcf8;
+    border-radius: 50%;
+    bottom: -50px;
+}
+
+.banquise::before {
+    left: -40px;
+}
+
+.banquise::after {
+    right: -40px;
+}
+
+.nuage {
+    position: absolute;
+    color: #ffffffb8;
+    font-size: 3rem;
+}
+
+.nuage-un {
+    top: 17px;
+    left: 12%;
+}
+
+.nuage-deux {
+    top: 43px;
+    right: 12%;
+    font-size: 2.2rem;
+}
+
+.glace {
+    position: absolute;
+    bottom: 20px;
+    left: 8%;
+    width: 84%;
+    height: 35px;
+    background: #f8ffff;
+    border-radius: 50%;
+    box-shadow: 0 8px 0 #c6dfe2;
+}
+
+.phoque {
+    position: absolute;
+    z-index: 2;
+    width: 190px;
+    height: 190px;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    animation: respirer 3s ease-in-out infinite;
+}
+
+.corps-phoque {
+    position: absolute;
+    width: 150px;
+    height: 105px;
+    left: 20px;
+    bottom: 5px;
+    background: #a9b8b8;
+    border-radius: 55% 55% 48% 48%;
+    box-shadow: inset -8px -7px 0 #8fa3a4;
+}
+
+.tete-phoque {
+    position: absolute;
+    width: 126px;
+    height: 112px;
+    left: 12px;
+    top: -57px;
+    background: #b9c7c5;
+    border-radius: 50% 50% 46% 46%;
+    box-shadow: inset -5px -5px 0 #a2b4b2;
+    z-index: 3;
+}
+
+.oreille {
+    position: absolute;
+    top: 17px;
+    width: 20px;
+    height: 20px;
+    background: #aabbb9;
+    border-radius: 50%;
+}
+
+.oreille-gauche {
+    left: 2px;
+}
+
+.oreille-droite {
+    right: 2px;
+}
+
+.yeux {
+    position: absolute;
+    top: 42px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 38px;
+}
+
+.yeux span {
+    display: block;
+    width: 8px;
+    height: 11px;
+    background: #34443e;
+    border-radius: 50%;
+}
+
+.joues {
+    position: absolute;
+    top: 59px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 57px;
+}
+
+.joues span {
+    width: 16px;
+    height: 9px;
+    background: #d99b9d;
+    opacity: 0.65;
+    border-radius: 50%;
+}
+
+.museau {
+    position: absolute;
+    width: 36px;
+    height: 25px;
+    background: #e4e5dc;
+    border-radius: 50%;
+    left: 45px;
+    top: 62px;
+}
+
+.nez {
+    position: absolute;
+    width: 10px;
+    height: 7px;
+    background: #49534d;
+    border-radius: 50%;
+    top: 5px;
+    left: 13px;
+}
+
+.bouche {
+    position: absolute;
+    width: 11px;
+    height: 6px;
+    border-bottom: 1.5px solid #59645d;
+    border-radius: 50%;
+    left: 13px;
+    top: 10px;
+}
+
+.ventre {
+    position: absolute;
+    width: 78px;
+    height: 56px;
+    background: #e8e9df;
+    border-radius: 50%;
+    left: 36px;
+    bottom: 5px;
+}
+
+.nageoire {
+    position: absolute;
+    z-index: 4;
+    width: 48px;
+    height: 25px;
+    background: #92a7a5;
+    border-radius: 50%;
+    bottom: 15px;
+}
+
+.nageoire-gauche {
+    left: -16px;
+    transform: rotate(25deg);
+}
+
+.nageoire-droite {
+    right: -16px;
+    transform: rotate(-25deg);
+}
+
+.ombre-phoque {
+    position: absolute;
+    z-index: 1;
+    width: 130px;
+    height: 17px;
+    border-radius: 50%;
+    background: #9ebfc4;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.petit-poisson {
+    position: absolute;
+    z-index: 3;
+    font-size: 1.3rem;
+    animation: poisson 3s ease-in-out infinite;
+}
+
+.poisson-un {
+    left: 17%;
+    bottom: 48px;
+}
+
+.poisson-deux {
+    right: 16%;
+    bottom: 66px;
+    animation-delay: 0.7s;
+}
+
+.coeur-flottant {
+    position: absolute;
+    z-index: 5;
+    top: -14px;
+    right: 17px;
+    color: #d98e9a;
+    font-size: 1.6rem;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.phoque.heureux .coeur-flottant {
+    animation: coeur 1s ease-out;
+}
+
+.phoque.dodo .yeux span {
+    height: 2px;
+    border-radius: 0;
+    transform: translateY(5px);
+}
+
+.phoque.dodo {
+    animation: dormir 3s ease-in-out infinite;
+}
+
+.phoque.content .bouche {
+    height: 8px;
+    border-bottom-width: 2px;
+}
+
+.nom-nouala {
+    margin-top: 12px;
+}
+
+.nom-nouala h2 {
+    font-size: 1.65rem;
+    margin: 0;
+}
+
+.nom-nouala span {
+    color: #92978d;
+    font-size: 0.8rem;
+}
+
+.bulle {
+    display: inline-block;
+    max-width: 90%;
+    margin-top: 15px;
+    padding: 11px 17px;
+    background: #f1f3eb;
+    color: var(--vert);
+    border-radius: 18px 18px 18px 5px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.statistiques,
+.actions,
+.progression {
+    margin-top: 22px;
+    padding: 23px;
+    background: var(--papier);
+    border: 1px solid #e8e4d8;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px #405d4c08;
+}
+
+.statistiques h2,
+.actions h2,
+.progression h2 {
+    margin: 0;
+    font-size: 1.35rem;
+}
+
+.sous-titre {
+    color: #92978d;
+    font-size: 0.83rem;
+    margin: 5px 0 20px;
+}
+
+.stat {
+    margin-top: 16px;
+}
+
+.stat-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+    font-size: 0.87rem;
+}
+
+.stat-entete strong {
+    color: var(--vert);
+    font-size: 0.8rem;
+}
+
+.jauge {
+    height: 10px;
+    background: #eeeee7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.remplissage {
+    width: 50%;
+    height: 100%;
+    border-radius: inherit;
+    transition: width 0.45s ease;
+}
+
+.remplissage.faim {
+    background: #d6b66e;
+}
+
+.remplissage.bonheur {
+    background: #d99b9d;
+}
+
+.remplissage.energie {
+    background: #9bb9bd;
+}
+
+.grille-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.action {
+    min-height: 125px;
+    border: 1px solid #e9e7dc;
+    border-radius: 17px;
+    padding: 15px 10px;
+    background: #faf9f3;
+    color: var(--vert);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: transform 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.action:hover {
+    transform: translateY(-3px);
+    background: #f0f3eb;
+    border-color: #cbd6c7;
+}
+
+.action:active {
+    transform: scale(0.97);
+}
+
+.action:focus-visible {
+    outline: 3px solid #9db8a1;
+    outline-offset: 3px;
+}
+
+.emoji-action {
+    font-size: 1.8rem;
+    margin-bottom: 3px;
+}
+
+.action strong {
+    font-size: 0.9rem;
+}
+
+.action small {
+    color: #93988e;
+    font-size: 0.73rem;
+}
+
+.progression-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.compteur {
+    flex-shrink: 0;
+    color: var(--vert);
+    background: #edf2e9;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.barre-progression {
+    height: 9px;
+    background: #eeeee7;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+#progression-affection {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #8ca98d, #d6b77c);
+    border-radius: inherit;
+    transition: width 0.4s ease;
+}
+
+.progression-texte {
+    color: #818a7e;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin: 12px 0 18px;
+}
+
+.souvenirs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.souvenir {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 12px 4px;
+    background: #f2f4ed;
+    border-radius: 13px;
+    color: var(--vert);
+}
+
+.souvenir span {
+    font-size: 1.5rem;
+}
+
+.souvenir small {
+    text-align: center;
+    font-size: 0.64rem;
+    line-height: 1.3;
+}
+
+.souvenir.verrouille {
+    opacity: 0.38;
+    filter: grayscale(1);
+}
+
+footer {
+    text-align: center;
+    padding: 28px 0 10px;
+    color: #879084;
+}
+
+footer p {
+    color: var(--vert);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.1rem;
+    margin: 0 0 6px;
+}
+
+footer span {
+    font-size: 0.72rem;
+}
+
+@keyframes respirer {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-5px); }
+}
+
+@keyframes dormir {
+    0%, 100% { transform: translateX(-50%) translateY(2px) scale(0.98); }
+    50% { transform: translateX(-50%) translateY(5px) scale(0.98); }
+}
+
+@keyframes poisson {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-8px) rotate(5deg); }
+}
+
+@keyframes coeur {
+    0% { opacity: 0; transform: translateY(10px) scale(0.6); }
+    35% { opacity: 1; transform: translateY(-8px) scale(1.2); }
+    100% { opacity: 0; transform: translateY(-28px) scale(1); }
+}
+
+@media (max-width: 480px) {
+    .jeu {
+        width: min(100% - 22px, 760px);
+        padding-top: 18px;
+    }
+
+    .carte-nouala {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .banquise {
+        margin-left: -12px;
+        margin-right: -12px;
+    }
+
+    .statistiques,
+    .actions,
+    .progression {
+        padding: 18px 15px;
+    }
+
+    .souvenirs {
+        gap: 5px;
+    }
+
+    .souvenir {
+        padding: 10px 2px;
+    }
+
+    .souvenir small {
+        font-size: 0.58rem;
+    }
+
+    .progression-entete {
+        align-items: flex-start;
+    }
+
+    .compteur {
+        font-size: 0.66rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

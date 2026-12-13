@@ -1234,6 +1234,19 @@ if (pageGauche && pageDroite) {
                     Commencer l'escape game
                 </a>
             `;
+
+        } else if (jour === 13) {
+            titreCadeau.textContent = "Un nouveau petit compagnon ! 🦭";
+
+            contenuCadeau.innerHTML = `
+                <p>Une grosse boule de poils t'attend quelque part...</p>
+                <p>Elle s'appelle Nouala et elle a très envie de te rencontrer ! ♡</p>
+                <p>Prête à adopter ton p'tit bébé ?</p>
+
+                <a href="case13.html" class="bouton-principal">
+                    Rencontrer Nouala 🦭
+                </a>
+            `;
            
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;
