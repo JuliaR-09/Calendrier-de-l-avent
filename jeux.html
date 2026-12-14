@@ -241,6 +241,78 @@
         }
 
         /* =========================================
+           COLLECTE DE FLOCONS : JEU SANS DÉFAITE
+        ========================================= */
+
+        .collecte-container {
+            max-width: 520px;
+            margin: 25px auto;
+            padding: 25px 20px;
+            background: #fffaf0;
+            border: 1px solid #d5c6aa;
+            border-radius: 15px;
+            text-align: center;
+            color: #52664e;
+        }
+
+        .collecte-nuage {
+            font-size: 64px;
+            margin: 8px 0 15px;
+            animation: nuage-flotte 3s ease-in-out infinite;
+        }
+
+        @keyframes nuage-flotte {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .collecte-progression {
+            height: 13px;
+            max-width: 330px;
+            margin: 18px auto;
+            overflow: hidden;
+            background: #e9e2d2;
+            border-radius: 20px;
+        }
+
+        .collecte-progression-remplie {
+            width: 0%;
+            height: 100%;
+            background: #8a9a7b;
+            border-radius: inherit;
+            transition: width 0.3s ease;
+        }
+
+        .collecte-bouton {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 24px;
+            background: #52664e;
+            color: white;
+            font-family: Georgia, serif;
+            font-size: 15px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .collecte-bouton:hover:not(:disabled) {
+            background: #657b60;
+            transform: translateY(-2px);
+        }
+
+        .collecte-bouton:disabled {
+            opacity: 0.65;
+            cursor: default;
+        }
+
+        .collecte-message {
+            min-height: 48px;
+            margin-top: 17px;
+            line-height: 1.6;
+            color: #786f60;
+        }
+
+        /* =========================================
            DÉMINEUR
         ========================================= */
 
@@ -262,21 +334,133 @@
             cursor: default;
         }
 
+
+
         /* =========================================
-           MOTS MÊLÉS
+           MEMORY DE NOËL
         ========================================= */
 
-        .mots-page {
-            max-width: 600px;
+        .memory-container {
+            max-width: 560px;
             margin: 25px auto;
-        }
-
-        .mots-page #contenu-cadeau {
-            padding: 15px;
+            padding: 22px 18px;
             background: #fffaf0;
             border: 1px solid #d5c6aa;
             border-radius: 15px;
+            text-align: center;
+            color: #52664e;
         }
+
+        .memory-infos {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin: 16px 0;
+        }
+
+        .memory-info strong {
+            display: block;
+            font-size: 22px;
+        }
+
+        .memory-grille {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 9px;
+            width: 100%;
+            max-width: 560px;
+            margin: 20px auto;
+        }
+
+        .memory-carte {
+            position: relative;
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            min-width: 0;
+            overflow: hidden;
+            padding: 0;
+            border: 1px solid #c9b797;
+            border-radius: 10px;
+            background: #e9e2d2;
+            color: #52664e;
+            font-size: clamp(23px, 6vw, 34px);
+            cursor: pointer;
+            transition: transform 0.18s, background 0.18s;
+        }
+
+        .memory-dos {
+            display: grid;
+            width: 100%;
+            height: 100%;
+            place-items: center;
+        }
+
+        .memory-carte img {
+            display: none;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Photos révélées */
+
+        .memory-carte.memory-retournee img,
+        .memory-carte.memory-trouvee img {
+            display: block;
+        }
+
+        .memory-carte.memory-retournee .memory-dos,
+        .memory-carte.memory-trouvee .memory-dos {
+            display: none;
+        }
+
+        .memory-carte:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .memory-carte.memory-retournee,
+        .memory-carte.memory-trouvee {
+            background: #fffdf7;
+            border-color: #9eaa8e;
+        }
+
+        .memory-carte.memory-trouvee {
+            background: #e7eadf;
+            cursor: default;
+        }
+
+        .memory-carte:disabled {
+            cursor: default;
+        }
+
+        .memory-message {
+            min-height: 48px;
+            margin: 14px 0;
+            line-height: 1.6;
+            color: #786f60;
+        }
+
+        .memory-bouton {
+            padding: 11px 22px;
+            border: none;
+            border-radius: 22px;
+            background: #52664e;
+            color: white;
+            cursor: pointer;
+        }
+
+        @media (max-width: 420px) {
+            .memory-container {
+                padding: 18px 10px;
+            }
+
+            .memory-grille {
+                gap: 5px;
+            }
+        }
+
+
     </style>
 </head>
 
@@ -320,12 +504,20 @@
                     <h2>Les mini-jeux ♡</h2>
 
                     <p>
-                        Choisis ton jeu préféré et tente de gagner
+                        Choisis ton jeu préféré et amuse-toi pour gagner
                         quelques flocons !
                     </p>
                 </div>
 
                 <div class="cartes-jeux">
+
+
+                    <button class="carte-jeu" id="ouvrir-memory">
+                        <span class="icone-jeu">🎄</span>
+                        <h3>Memory de Noël</h3>
+                        <p>Retrouve les 6 paires cachées. Prends ton temps, tu peux toujours finir !</p>
+                        <span class="statut-jeu" id="statut-memory">Sans défaite ♡</span>
+                    </button>
 
                     <button class="carte-jeu" id="ouvrir-snake">
                         <span class="icone-jeu">🐍</span>
@@ -338,6 +530,19 @@
                         </p>
 
                         <span class="statut-jeu">Disponible</span>
+                    </button>
+
+                    <button class="carte-jeu" id="ouvrir-collecte">
+                        <span class="icone-jeu">❄️</span>
+
+                        <h3>La récolte de flocons</h3>
+
+                        <p>
+                            Ramasse quelques flocons tranquillement.
+                            Ici, impossible de perdre !
+                        </p>
+
+                        <span class="statut-jeu" id="statut-collecte">Toujours gagnant ♡</span>
                     </button>
 
                     <button class="carte-jeu" id="ouvrir-demineur">
@@ -353,19 +558,6 @@
                         <span class="statut-jeu">Disponible</span>
                     </button>
 
-                    <button class="carte-jeu" id="ouvrir-mots">
-                        <span class="icone-jeu">♡</span>
-
-                        <h3>Mots mêlés</h3>
-
-                        <p>
-                            Retrouve tous les mots cachés dans la grille.
-                        </p>
-
-                        <span class="statut-jeu" id="statut-mots">
-                            Verrouillé
-                        </span>
-                    </button>
 
                 </div>
 
@@ -373,6 +565,43 @@
                     Chaque mini-jeu est jouable une seule fois par jour. ❄
                 </p>
 
+            </section>
+
+
+            <!-- =====================================
+                 PAGE MEMORY DE NOËL
+            ====================================== -->
+
+            <section id="page-memory" class="jeu-page">
+                <div class="arcade-intro">
+                    <p class="arcade-surtitre">PETITE SALLE D'ARCADE</p>
+                    <h2>Un petit memory de moi ♡</h2>
+                    <p>Retrouve les cinq paires de photos du jour 9. Plus tu les retrouves rapidement, plus tu gagnes de flocons !</p>
+                </div>
+
+                <div class="memory-container">
+                    <p>Retourne deux cartes pour retrouver les photos identiques. Pas de chrono : seul le nombre de coups compte.</p>
+
+                    <div class="memory-infos">
+                        <div class="memory-info">
+                            <span>PAIRES TROUVÉES</span>
+                            <strong id="memory-paires">0 / 5</strong>
+                        </div>
+                        <div class="memory-info">
+                            <span>COUPS JOUÉS</span>
+                            <strong id="memory-coups">0</strong>
+                        </div>
+                    </div>
+
+                    <div id="memory-grille" class="memory-grille"></div>
+
+                    <p id="memory-message" class="memory-message">À toi de jouer ! Trouve les cinq paires. ♡</p>
+                    <button id="memory-recommencer" class="memory-bouton">Mélanger les cartes ↻</button>
+                </div>
+
+                <button class="bouton-retour-menu" data-retour-menu>
+                    ← Retour aux mini-jeux
+                </button>
             </section>
 
             <!-- =====================================
@@ -461,6 +690,44 @@
             </section>
 
             <!-- =====================================
+                 PAGE RÉCOLTE DE FLOCONS
+            ====================================== -->
+
+            <section id="page-collecte" class="jeu-page">
+
+                <div class="arcade-intro">
+                    <p class="arcade-surtitre">PETITE SALLE D'ARCADE</p>
+                    <h2>La récolte de flocons ❄</h2>
+                    <p>Un petit jeu tout doux, sans piège et sans défaite.</p>
+                </div>
+
+                <div class="collecte-container">
+                    <div class="collecte-nuage">☁️</div>
+                    <h3>Une pluie de flocons !</h3>
+                    <p>Ramasse simplement 5 flocons pour compléter ta petite collection.</p>
+
+                    <div class="collecte-progression" role="progressbar" aria-label="Progression de la collecte" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+                        <div class="collecte-progression-remplie" id="collecte-barre"></div>
+                    </div>
+
+                    <p id="collecte-compteur">0 / 5 flocons ramassés</p>
+
+                    <button id="collecte-ramasser" class="collecte-bouton">
+                        Ramasser un flocon ❄
+                    </button>
+
+                    <p id="collecte-message" class="collecte-message">
+                        Prends ton temps, tu ne peux pas perdre ♡
+                    </p>
+                </div>
+
+                <button class="bouton-retour-menu" data-retour-menu>
+                    ← Retour aux mini-jeux
+                </button>
+
+            </section>
+
+            <!-- =====================================
                  PAGE DÉMINEUR
             ====================================== -->
 
@@ -472,8 +739,8 @@
                     <h2>Le démineur ♡</h2>
 
                     <p>
-                        Quelques mines se sont cachées dans la grille...
-                        À toi de retrouver toutes les cases sans exploser !
+                        Quelques petites mines se sont cachées dans la grille.
+                        Tu as maintenant des aides à chaque niveau pour t'accompagner !
                     </p>
                 </div>
 
@@ -486,17 +753,17 @@
 
                             <button class="bouton-difficulte actif" data-difficulte="facile">
                                 Facile
-                                <small>+3 ❄</small>
+                                <small>7 aides · +3 ❄</small>
                             </button>
 
                             <button class="bouton-difficulte" data-difficulte="normal">
                                 Normal
-                                <small>+4 ❄</small>
+                                <small>6 aides · +4 ❄</small>
                             </button>
 
                             <button class="bouton-difficulte" data-difficulte="difficile">
                                 Difficile
-                                <small>+5 ❄</small>
+                                <small>5 aides · +5 ❄</small>
                             </button>
 
                         </div>
@@ -523,7 +790,7 @@
                         </button>
 
                         <button id="aide-demineur" class="bouton-aide">
-                            ✦ Utiliser une aide (3 restantes)
+                            ✦ Utiliser une aide
                         </button>
 
                         <button id="nouvelle-partie" class="bouton-recommencer">
@@ -559,35 +826,11 @@
                     </p>
 
                     <p>
-                        <strong>4.</strong> Découvre toutes les cases sans mine
-                        pour remporter tes flocons !
+                        <strong>4.</strong> Tu peux utiliser tes aides à tout moment :
+                        elles révèlent automatiquement une case sûre. ♡
                     </p>
 
                 </section>
-
-                <button class="bouton-retour-menu" data-retour-menu>
-                    ← Retour aux mini-jeux
-                </button>
-
-            </section>
-
-            <!-- =====================================
-                 PAGE MOTS MÊLÉS
-            ====================================== -->
-
-            <section id="page-mots" class="jeu-page mots-page">
-
-                <div class="arcade-intro">
-                    <p class="arcade-surtitre">PETITE SALLE D'ARCADE</p>
-
-                    <h2>Tout ce qui te représente ♡</h2>
-
-                    <p>
-                        Retrouve les mots cachés dans la grille !
-                    </p>
-                </div>
-
-                <div id="contenu-cadeau"></div>
 
                 <button class="bouton-retour-menu" data-retour-menu>
                     ← Retour aux mini-jeux
@@ -606,6 +849,7 @@
     <script src="script.js"></script>
 
     <script>
+        (()=>{
         /* =========================================
            DÉBLOCAGES
         ========================================= */
@@ -615,7 +859,6 @@
         );
 
         const arcadeDebloquee = sauvegardeCalendrier.includes(5);
-        const motsDebloques = sauvegardeCalendrier.includes(2);
 
         const arcadePrincipale = document.getElementById("arcade-principale");
         const accesVerrouille = document.getElementById("acces-verrouille");
@@ -625,19 +868,6 @@
             accesVerrouille.style.display = "block";
         }
 
-        const boutonMots = document.getElementById("ouvrir-mots");
-        const statutMots = document.getElementById("statut-mots");
-
-        if (motsDebloques) {
-            boutonMots.disabled = false;
-            statutMots.textContent = "Disponible";
-            statutMots.classList.remove("verrouille");
-        } else {
-            boutonMots.disabled = true;
-            statutMots.textContent = "Ouvre la case 2";
-            statutMots.classList.add("verrouille");
-        }
-
         /* =========================================
            NAVIGATION ENTRE LES JEUX
         ========================================= */
@@ -645,9 +875,10 @@
         const menuArcade = document.getElementById("menu-arcade");
 
         const pagesJeux = {
+            memory: document.getElementById("page-memory"),
             snake: document.getElementById("page-snake"),
-            demineur: document.getElementById("page-demineur"),
-            mots: document.getElementById("page-mots")
+            collecte: document.getElementById("page-collecte"),
+            demineur: document.getElementById("page-demineur")
         };
 
         function afficherPageJeu(nom) {
@@ -668,6 +899,10 @@
             menuArcade.classList.remove("cache");
         }
 
+        document.getElementById("ouvrir-memory").addEventListener("click", () => {
+            afficherPageJeu("memory");
+        });
+
         document.getElementById("ouvrir-snake").addEventListener("click", () => {
             afficherPageJeu("snake");
         });
@@ -676,12 +911,8 @@
             afficherPageJeu("demineur");
         });
 
-        boutonMots.addEventListener("click", () => {
-            if (!motsDebloques) return;
-
-            afficherPageJeu("mots");
-
-            lancerMotsMeles();
+        document.getElementById("ouvrir-collecte").addEventListener("click", () => {
+            afficherPageJeu("collecte");
         });
 
         document.querySelectorAll("[data-retour-menu]").forEach(bouton => {
@@ -715,6 +946,307 @@
 
             return `${annee}-${mois}-${jour}`;
         }
+
+        /* =========================================
+           JEU SANS DÉFAITE : RÉCOLTE DE FLOCONS
+        ========================================= */
+
+        const cleCollecte = "jeuCollecteFlocons2026";
+        const objectifCollecte = 5;
+        const recompenseCollecte = 3;
+
+        const boutonCollecte = document.getElementById("collecte-ramasser");
+        const compteurCollecte = document.getElementById("collecte-compteur");
+        const barreCollecte = document.getElementById("collecte-barre");
+        const messageCollecte = document.getElementById("collecte-message");
+        const progressionCollecte = document.querySelector(".collecte-progression");
+        const statutCollecte = document.getElementById("statut-collecte");
+
+        function lireProgressionCollecte() {
+            try {
+                const sauvegarde = JSON.parse(localStorage.getItem(cleCollecte) || "null");
+                if (sauvegarde && sauvegarde.date === dateAujourdhui()) {
+                    return sauvegarde;
+                }
+            } catch (erreur) {
+                console.warn("Sauvegarde de la collecte illisible.", erreur);
+            }
+            return { date: dateAujourdhui(), progression: 0, recompenseRecue: false };
+        }
+
+        let progressionDuJour = lireProgressionCollecte();
+
+        function afficherCollecte() {
+            const nombre = progressionDuJour.progression;
+            compteurCollecte.textContent = `${nombre} / ${objectifCollecte} flocons ramassés`;
+            barreCollecte.style.width = `${(nombre / objectifCollecte) * 100}%`;
+            progressionCollecte.setAttribute("aria-valuenow", nombre);
+
+            if (progressionDuJour.recompenseRecue) {
+                boutonCollecte.disabled = true;
+                boutonCollecte.textContent = "Collection terminée ♡";
+                messageCollecte.innerHTML = `Bravo ! Tu as gagné <strong>${recompenseCollecte} flocons</strong>.<br>Ton solde : ${lireFlocons()} ❄`;
+                statutCollecte.textContent = "Déjà gagné aujourd'hui";
+            } else {
+                boutonCollecte.disabled = false;
+                boutonCollecte.textContent = "Ramasser un flocon ❄";
+                messageCollecte.textContent = nombre === 0
+                    ? "Prends ton temps, tu ne peux pas perdre ♡"
+                    : "Encore un petit effort, tu avances très bien ! ♡";
+                statutCollecte.textContent = "Toujours gagnant ♡";
+            }
+        }
+
+        boutonCollecte.addEventListener("click", () => {
+            if (progressionDuJour.recompenseRecue) return;
+
+            progressionDuJour.progression = Math.min(
+                objectifCollecte,
+                progressionDuJour.progression + 1
+            );
+
+            if (progressionDuJour.progression >= objectifCollecte) {
+                progressionDuJour.recompenseRecue = true;
+                const total = ajouterFlocons(recompenseCollecte);
+                messageCollecte.innerHTML = `Tu as tout ramassé ! <strong>+${recompenseCollecte} flocons</strong> pour toi !<br>Ton solde : ${total} ❄`;
+            }
+
+            localStorage.setItem(cleCollecte, JSON.stringify(progressionDuJour));
+            afficherCollecte();
+        });
+
+        afficherCollecte();
+
+
+        /* =========================================
+           MEMORY : REPRISE DU JOUR 9
+        ========================================= */
+
+        const cleDateMemory = "memoryNoelDate2026";
+
+        const imagesMemory = [
+            "oeil_1",
+            "oeil_2",
+            "muscle_1",
+            "muscle_2",
+            "pied_1",
+            "pied_2",
+            "q_1",
+            "q_2",
+            "doigt_1",
+            "doigt_2"
+        ];
+
+        const grilleMemory = document.getElementById("memory-grille");
+        const pairesMemory = document.getElementById("memory-paires");
+        const coupsMemory = document.getElementById("memory-coups");
+        const messageMemory = document.getElementById("memory-message");
+        const boutonMelangerMemory = document.getElementById("memory-recommencer");
+        const statutMemory = document.getElementById("statut-memory");
+
+        let cartesMemory = [];
+        let premiereCarte = null;
+        let deuxiemeCarte = null;
+        let verrouillageMemory = false;
+        let pairesTrouvees = 0;
+        let coupsJouesMemory = 0;
+        let memoryTermine = false;
+
+        function memoryDejaJoue() {
+            return localStorage.getItem(cleDateMemory) === dateAujourdhui();
+        }
+
+        function melangerMemory(tableau) {
+            for (let i = tableau.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [tableau[i], tableau[j]] = [tableau[j], tableau[i]];
+            }
+
+            return tableau;
+        }
+
+        function creerMemory() {
+            cartesMemory = melangerMemory(
+                imagesMemory.map((image, index) => ({
+                    image: image,
+                    paire: image.split("_")[0],
+                    id: index,
+                    retournee: false,
+                    trouvee: false
+                }))
+            );
+
+            grilleMemory.innerHTML = "";
+
+            cartesMemory.forEach((carte, index) => {
+                const bouton = document.createElement("button");
+                bouton.type = "button";
+                bouton.className = "memory-carte";
+                bouton.setAttribute("aria-label", "Carte cachée");
+
+                bouton.innerHTML = `
+                    <span class="memory-dos">♡</span>
+                    <img src="images/${carte.image}.jpg" alt="Carte memory">
+                `;
+
+                bouton.addEventListener("click", () => retournerCarte(index));
+
+                grilleMemory.appendChild(bouton);
+            });
+        }
+
+        function actualiserCompteursMemory() {
+            pairesMemory.textContent = `${pairesTrouvees} / 5`;
+            coupsMemory.textContent = coupsJouesMemory;
+        }
+
+        function retournerCarte(index) {
+            if (verrouillageMemory || memoryTermine) return;
+
+            const carte = cartesMemory[index];
+
+            if (carte.retournee || carte.trouvee) return;
+
+            carte.retournee = true;
+
+            const element = grilleMemory.children[index];
+            element.classList.add("memory-retournee");
+
+            if (premiereCarte === null) {
+                premiereCarte = index;
+                messageMemory.textContent = "Choisis une deuxième carte !";
+                return;
+            }
+
+            deuxiemeCarte = index;
+            verrouillageMemory = true;
+            coupsJouesMemory++;
+
+            actualiserCompteursMemory();
+
+            const premiere = cartesMemory[premiereCarte];
+            const deuxieme = cartesMemory[deuxiemeCarte];
+
+            if (premiere.paire === deuxieme.paire) {
+                premiere.trouvee = true;
+                deuxieme.trouvee = true;
+
+                grilleMemory.children[premiereCarte].classList.add("memory-trouvee");
+                grilleMemory.children[deuxiemeCarte].classList.add("memory-trouvee");
+
+                pairesTrouvees++;
+
+                premiereCarte = null;
+                deuxiemeCarte = null;
+                verrouillageMemory = false;
+
+                actualiserCompteursMemory();
+
+                messageMemory.textContent = "Bien joué ! Tu as trouvé une paire ♡";
+
+                if (pairesTrouvees === 5) {
+                    terminerMemory();
+                }
+
+            } else {
+                messageMemory.textContent = "Ce n'est pas la bonne paire... Réessaie !";
+
+                setTimeout(() => {
+                    premiere.retournee = false;
+                    deuxieme.retournee = false;
+
+                    grilleMemory.children[premiereCarte].classList.remove("memory-retournee");
+                    grilleMemory.children[deuxiemeCarte].classList.remove("memory-retournee");
+
+                    premiereCarte = null;
+                    deuxiemeCarte = null;
+                    verrouillageMemory = false;
+
+                    messageMemory.textContent = "Retourne deux cartes pour trouver les paires.";
+                }, 900);
+            }
+        }
+
+        function calculerRecompenseMemory(coups) {
+            if (coups <= 7) return 12;
+            if (coups <= 10) return 10;
+            if (coups <= 13) return 8;
+            if (coups <= 17) return 6;
+            return 4;
+        }
+
+        function terminerMemory() {
+            if (memoryTermine) return;
+
+            memoryTermine = true;
+            localStorage.setItem(cleDateMemory, dateAujourdhui());
+
+            const recompense = calculerRecompenseMemory(coupsJouesMemory);
+            const total = ajouterFlocons(recompense);
+
+            let felicitation = "Bravo, tu as tout retrouvé ! ♡";
+
+            if (coupsJouesMemory <= 7) {
+                felicitation = "Incroyable, quelle mémoire ! Tu as été trop forte ! ✨";
+            } else if (coupsJouesMemory <= 10) {
+                felicitation = "Très belle partie, tu as une excellente mémoire ! ♡";
+            } else if (coupsJouesMemory <= 13) {
+                felicitation = "Bien joué, toutes les paires sont retrouvées ! ♡";
+            } else if (coupsJouesMemory <= 17) {
+                felicitation = "Tu as réussi, et c'est le principal ! ♡";
+            }
+
+            messageMemory.innerHTML = `
+                <strong>${felicitation}</strong><br>
+                Tu as terminé en <strong>${coupsJouesMemory} coups</strong>.<br>
+                Tu remportes <strong>+${recompense} flocons</strong> !<br>
+                Ton solde : ${total} ❄
+            `;
+
+            statutMemory.textContent = `+${recompense} flocons gagnés`;
+
+            boutonMelangerMemory.disabled = true;
+            boutonMelangerMemory.textContent = "Bravo ! ♡";
+        }
+
+        function demarrerMemory() {
+            premiereCarte = null;
+            deuxiemeCarte = null;
+            verrouillageMemory = false;
+            pairesTrouvees = 0;
+            coupsJouesMemory = 0;
+            memoryTermine = false;
+
+            if (memoryDejaJoue()) {
+                memoryTermine = true;
+
+                messageMemory.textContent =
+                    "Tu as déjà remporté tes flocons aujourd'hui. Reviens demain ! ♡";
+
+                boutonMelangerMemory.disabled = true;
+                boutonMelangerMemory.textContent = "Reviens demain ♡";
+                statutMemory.textContent = "Déjà gagné aujourd'hui";
+
+            } else {
+                messageMemory.textContent =
+                    "À toi de jouer ! Trouve les cinq paires. ♡";
+
+                boutonMelangerMemory.disabled = false;
+                boutonMelangerMemory.textContent = "Mélanger les cartes ↻";
+                statutMemory.textContent = "À toi de jouer ♡";
+            }
+
+            creerMemory();
+            actualiserCompteursMemory();
+        }
+
+        boutonMelangerMemory.addEventListener("click", () => {
+            if (!memoryDejaJoue()) {
+                demarrerMemory();
+            }
+        });
+
+        demarrerMemory();
 
         /* =========================================
            CONFIGURATION DU SNAKE
@@ -1047,7 +1579,7 @@
 
             initialiserSnake();
 
-            intervalleSnake = setInterval(deplacerSnake, 140);
+            intervalleSnake = setInterval(deplacerSnake, 200);
 
         }
 
@@ -1119,23 +1651,26 @@
         const niveauxDemineur = {
 
             facile: {
-                lignes: 8,
-                colonnes: 8,
-                mines: 10,
+                lignes: 7,
+                colonnes: 7,
+                mines: 4,
+                aides: 7,
                 recompense: 3
             },
 
             normal: {
-                lignes: 12,
-                colonnes: 12,
-                mines: 25,
+                lignes: 8,
+                colonnes: 8,
+                mines: 8,
+                aides: 6,
                 recompense: 4
             },
 
             difficile: {
-                lignes: 16,
-                colonnes: 16,
-                mines: 40,
+                lignes: 9,
+                colonnes: 9,
+                mines: 13,
+                aides: 5,
                 recompense: 5
             }
 
@@ -1254,14 +1789,12 @@
             nombreDrapeaux = 0;
 
             temps = 0;
-            aidesRestantes = 3;
+            aidesRestantes = niveau.aides;
 
             boutonAide.textContent =
-                "✦ Utiliser une aide (3 restantes)";
+                `✦ Utiliser une aide (${aidesRestantes} restantes)`;
 
-            boutonAide.style.display =
-                difficulteActuelle === "facile" ? "block" : "none";
-
+            boutonAide.style.display = "block";
             boutonAide.disabled = false;
 
             boutonNouvellePartie.disabled = false;
@@ -1364,9 +1897,11 @@
                 const ligne = Math.floor(Math.random() * niveau.lignes);
                 const colonne = Math.floor(Math.random() * niveau.colonnes);
 
+                // La première case et ses voisines sont toujours sans mine.
+                // Cela évite de commencer sur une zone immédiatement piégeuse.
                 if (
-                    ligne === ligneSecurisee &&
-                    colonne === colonneSecurisee
+                    Math.abs(ligne - ligneSecurisee) <= 1 &&
+                    Math.abs(colonne - colonneSecurisee) <= 1
                 ) {
                     continue;
                 }
@@ -1561,23 +2096,19 @@
         }
 
         /* =========================================
-           AIDES DU MODE FACILE
+           AIDES DISPONIBLES À TOUS LES NIVEAUX
         ========================================= */
 
         function utiliserAide() {
 
-            if (
-                partieTerminee ||
-                difficulteActuelle !== "facile" ||
-                aidesRestantes <= 0
-            ) {
-                return;
-            }
+            if (partieTerminee || aidesRestantes <= 0) return;
+
+            const niveau = niveauxDemineur[difficulteActuelle];
 
             if (premiereCase) {
 
-                const ligne = Math.floor(Math.random() * 8);
-                const colonne = Math.floor(Math.random() * 8);
+                const ligne = Math.floor(Math.random() * niveau.lignes);
+                const colonne = Math.floor(Math.random() * niveau.colonnes);
 
                 if (!commencerDemineur()) return;
 
@@ -1590,9 +2121,9 @@
 
             const casesPossibles = [];
 
-            for (let ligne = 0; ligne < 8; ligne++) {
+            for (let ligne = 0; ligne < niveau.lignes; ligne++) {
 
-                for (let colonne = 0; colonne < 8; colonne++) {
+                for (let colonne = 0; colonne < niveau.colonnes; colonne++) {
 
                     const cellule = plateau[ligne][colonne];
 
@@ -1624,7 +2155,7 @@
             }
 
             message.textContent =
-                "Petit coup de pouce... cette case est sûre !";
+                "Petit coup de pouce... cette case est sûre ! ♡";
 
             decouvrirCase(choix.ligne, choix.colonne);
 
@@ -1816,6 +2347,7 @@
 
         nouvellePartie();
 
+    })();
     </script>
 
     <script src="fonds.js"></script>
