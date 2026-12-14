@@ -1247,6 +1247,20 @@ if (pageGauche && pageDroite) {
                     Rencontrer Nouala 🦭
                 </a>
             `;
+        
+
+        } else if (jour === 14) {
+            titreCadeau.textContent = "Un petit bon cadeau pour toi ✨";
+
+            contenuCadeau.innerHTML = `
+                <p>J'ai un petit cadeau à te proposer...</p>
+                <p>Cette fois, on va créer quelque chose ensemble. ♡</p>
+
+                <a href="case14.html" class="bouton-principal">
+                    Découvrir mon cadeau ✨
+                </a>
+            `;
+
            
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;
