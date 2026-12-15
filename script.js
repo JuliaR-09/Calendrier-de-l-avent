@@ -1261,6 +1261,15 @@ if (pageGauche && pageDroite) {
                 </a>
             `;
 
+        } else if (jour === 15) {
+            titreCadeau.textContent = "Un petit mot pour chaque humeur ♡";
+            contenuCadeau.innerHTML = `
+                <p>J'ai préparé quelques petits messages pour toi...</p>
+                <p>À ouvrir selon ce que tu ressens ou ce dont tu as besoin. ♡</p>
+                <a href="case15.html" class="bouton-principal">
+                    Découvrir tes petits mots 💌
+                </a>
+            `;
            
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;

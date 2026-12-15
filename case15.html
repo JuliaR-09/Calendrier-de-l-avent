@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#263d32">
+  <title>Les petites pensées pour ma femme ♡</title>
+  <link rel="stylesheet" href="case15.css">
+</head>
+<body>
+  <main class="page">
+    <a class="retour" href="calendrier.html">← Retour au calendrier</a>
+
+    <header class="intro">
+      <div class="petit-label">UNE PETITE ATTENTION POUR TOI</div>
+      <div class="coeur">♡</div>
+      <h1>Les petites pensées<br><em>pour ma femme</em></h1>
+      <p class="sous-titre">Choisis ce dont tu as besoin, je t'ai préparé quelques mots. ♡</p>
+      <div class="ligne-deco"><span></span> ✦ <span></span></div>
+    </header>
+
+    <section class="jukebox" aria-label="Choisis un message">
+      <div class="instruction">À lire avec les yeux… et écouter avec le cœur.</div>
+      <div class="boutons">
+        <button class="choix" data-message="manque" type="button">
+          <span class="choix-icone">☾</span>
+          <span class="choix-texte"><strong>Quand je te manque</strong><small>Un petit bout de moi près de toi</small></span>
+          <span class="fleche">↗</span>
+        </button>
+        <button class="choix" data-message="doutes" type="button">
+          <span class="choix-icone">✿</span>
+          <span class="choix-texte"><strong>Quand tu doutes de toi</strong><small>Pour te rappeler qui tu es</small></span>
+          <span class="fleche">↗</span>
+        </button>
+        <button class="choix" data-message="rire" type="button">
+          <span class="choix-icone">☻</span>
+          <span class="choix-texte"><strong>Quand tu as besoin de rire</strong><small>Une petit échantillon de mon humour</small></span>
+          <span class="fleche">↗</span>
+        </button>
+        <button class="choix" data-message="amour" type="button">
+          <span class="choix-icone">♡</span>
+          <span class="choix-texte"><strong>Quand tu veux un peu d'amour</strong><small>Ça tombe bien, j'en ai à revendre</small></span>
+          <span class="fleche">↗</span>
+        </button>
+        <button class="choix" data-message="ennui" type="button">
+          <span class="choix-icone">✧</span>
+          <span class="choix-texte"><strong>Quand tu ne sais pas quoi faire</strong><small>Une petite mission pour toi</small></span>
+          <span class="fleche">↗</span>
+        </button>
+      </div>
+
+      <article class="message" id="message" aria-live="polite" hidden>
+        <div class="message-top"><span id="message-categorie">PETIT MESSAGE</span><span>♡</span></div>
+        <h2 id="message-titre"></h2>
+        <p id="message-texte"></p>
+        <div class="signature">Avec tout mon amour, toujours. ♡</div>
+        <button class="fermer" id="fermer" type="button">Refermer le message</button>
+      </article>
+    </section>
+
+    <footer>Cinq petites raisons de sourire. <span>♡</span></footer>
+  </main>
+  <script src="case15.js"></script>
+</body>
+</html>
