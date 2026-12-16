@@ -1271,6 +1271,16 @@ if (pageGauche && pageDroite) {
                 </a>
             `;
            
+        } else if (jour === 16) {
+            titreCadeau.textContent = "Une petite star à l'honneur 😽";
+            contenuCadeau.innerHTML = `
+                <p>Un certain gros chat de type femelle mérite bien son propre album...</p>
+                <p>30 photos, 30 occasions de fondre devant tant de beauté ♡</p>
+                <a href="case16.html" class="bouton-principal">
+                    Découvrir Roxy 🐾
+                </a>
+            `;
+
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;
 

@@ -1,0 +1,483 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+:root {
+  --creme: #f5f0e6;
+  --papier: #fffdf8;
+  --vert: #526b55;
+  --vert-fonce: #354c3b;
+  --texte: #4b493f;
+  --dore: #b69a69;
+  --rose: #d7aaa2;
+  --ombre: rgba(67, 59, 43, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--creme);
+  background-image:
+    radial-gradient(rgba(139, 120, 83, 0.07) 0.8px, transparent 0.8px);
+  background-size: 8px 8px;
+  color: var(--texte);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+/* =================================
+   PAGE ET COUVERTURE
+================================= */
+
+.album {
+  width: 100%;
+  overflow: hidden;
+}
+
+.retour {
+  display: inline-block;
+  margin: 24px 5%;
+  color: var(--vert-fonce);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.retour:hover {
+  color: var(--dore);
+}
+
+.couverture {
+  width: min(100% - 32px, 620px);
+  margin: 20px auto 100px;
+  padding: 38px 45px 42px;
+  background: var(--papier);
+  text-align: center;
+  box-shadow: 0 12px 35px var(--ombre);
+  border: 1px solid #e8dfd0;
+  position: relative;
+}
+
+.couverture::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #e8dfd0;
+  pointer-events: none;
+}
+
+.couverture-photo {
+  width: min(100%, 310px);
+  aspect-ratio: 1;
+  margin: 0 auto 30px;
+  padding: 9px;
+  background: white;
+  box-shadow: 0 4px 15px var(--ombre);
+  position: relative;
+  transform: rotate(-1deg);
+}
+
+.couverture-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tampon {
+  position: absolute;
+  right: -17px;
+  bottom: 20px;
+  padding: 8px 12px;
+  background: var(--vert);
+  color: white;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  transform: rotate(5deg);
+}
+
+.surtitre {
+  color: var(--dore);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin: 20px 0;
+}
+
+.couverture h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 6vw, 55px);
+  line-height: 1.15;
+  font-weight: 500;
+  color: var(--vert-fonce);
+  margin: 15px 0;
+}
+
+.couverture h1 em {
+  color: var(--rose);
+  font-weight: 500;
+}
+
+.intro {
+  max-width: 390px;
+  margin: 20px auto 28px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #777267;
+}
+
+.bouton-decouvrir {
+  border: none;
+  background: var(--vert);
+  color: white;
+  border-radius: 30px;
+  padding: 13px 25px;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.bouton-decouvrir:hover {
+  background: var(--vert-fonce);
+  transform: translateY(-3px);
+}
+
+/* =================================
+   TITRE DE LA GALERIE
+================================= */
+
+.galerie-section {
+  width: min(100% - 40px, 1250px);
+  margin: 0 auto;
+  padding-bottom: 80px;
+  scroll-margin-top: 30px;
+}
+
+.titre-galerie {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 0 auto 45px;
+}
+
+.titre-galerie p {
+  color: var(--vert-fonce);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.petit-trait {
+  width: 45px;
+  height: 1px;
+  background: var(--dore);
+}
+
+/* =================================
+   MOSAÏQUE PHOTOS
+================================= */
+
+.galerie {
+  column-count: 3;
+  column-gap: 25px;
+  width: 100%;
+}
+
+.carte-photo {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 25px;
+  padding: 12px;
+  background: var(--papier);
+  border: 1px solid #e9e1d4;
+  box-shadow: 0 5px 16px rgba(67, 59, 43, 0.08);
+  break-inside: avoid;
+  vertical-align: top;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.carte-photo:nth-child(odd) {
+  transform: rotate(-0.5deg);
+}
+
+.carte-photo:nth-child(even) {
+  transform: rotate(0.5deg);
+}
+
+.carte-photo:hover {
+  box-shadow: 0 10px 24px rgba(67, 59, 43, 0.16);
+  z-index: 2;
+}
+
+.zone-reveal {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1000px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.carte-photo.portrait .zone-reveal {
+  aspect-ratio: 9 / 16;
+}
+
+.carte-photo.paysage .zone-reveal {
+  aspect-ratio: 16 / 9;
+}
+
+.interieur-carte {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.carte-photo.revelee .interieur-carte {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Face cachée */
+
+.face-avant {
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255,255,255,0.7), transparent 30%),
+    linear-gradient(145deg, #f3eadb, #e9e0d1);
+  border: 1px solid #ded2bd;
+  color: var(--vert-fonce);
+}
+
+.face-avant::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(147, 126, 91, 0.4);
+  pointer-events: none;
+}
+
+.numero-photo {
+  position: absolute;
+  top: 17px;
+  left: 18px;
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  color: #8d826e;
+}
+
+.symbole-photo {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 5vw, 65px);
+  color: var(--rose);
+  transition: transform 0.4s;
+}
+
+.zone-reveal:hover .symbole-photo {
+  transform: scale(1.2) rotate(10deg);
+}
+
+.invitation-photo {
+  max-width: 180px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(13px, 1.4vw, 17px);
+  line-height: 1.5;
+  color: #77705e;
+  text-align: center;
+}
+
+/* Face révélée */
+
+.face-arriere {
+  transform: rotateY(180deg);
+  background: #e9e2d6;
+}
+
+.face-arriere img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #eee8dd;
+}
+
+/* Légende */
+
+.legende-photo {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0 5px;
+  color: #686254;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  transition:
+    max-height 0.4s ease,
+    opacity 0.4s ease,
+    padding 0.4s ease;
+}
+
+.carte-photo.revelee .legende-photo {
+  max-height: 100px;
+  opacity: 1;
+  padding: 13px 5px 4px;
+}
+
+/* =================================
+   FIN DE L'ALBUM
+================================= */
+
+.fin-album {
+  text-align: center;
+  padding: 70px 20px 30px;
+}
+
+.petit-coeur {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  color: var(--rose);
+}
+
+.fin-album h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--vert-fonce);
+}
+
+.fin-album p {
+  font-size: 13px;
+  color: #777267;
+}
+
+.fin-album .signature {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--rose);
+  margin: 25px 0;
+}
+
+.lien-retour {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 22px;
+  border: 1px solid var(--vert);
+  border-radius: 30px;
+  color: var(--vert-fonce);
+  font-size: 12px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.lien-retour:hover {
+  background: var(--vert);
+  color: white;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 850px) {
+  .galerie {
+    column-count: 2;
+    column-gap: 18px;
+  }
+
+  .galerie-section {
+    width: min(100% - 28px, 700px);
+  }
+}
+
+@media (max-width: 520px) {
+  .retour {
+    margin: 18px 20px;
+  }
+
+  .couverture {
+    padding: 25px 22px 30px;
+    margin-bottom: 65px;
+  }
+
+  .couverture-photo {
+    width: min(100%, 260px);
+  }
+
+  .surtitre {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .galerie {
+    column-count: 2;
+    column-gap: 12px;
+  }
+
+  .carte-photo {
+    padding: 7px;
+    margin-bottom: 13px;
+  }
+
+  .titre-galerie {
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+
+  .titre-galerie p {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .petit-trait {
+    width: 22px;
+  }
+
+  .legende-photo {
+    font-size: 12px;
+  }
+
+  .fin-album {
+    padding-top: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

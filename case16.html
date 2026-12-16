@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f0e6">
+  <title>Le petit monde de Roxy ♡</title>
+  <link rel="stylesheet" href="case16.css">
+</head>
+<body>
+  <main class="album">
+    <a class="retour" href="calendrier.html">← Retour au calendrier</a>
+
+    <section class="couverture" aria-labelledby="titre-album">
+      <div class="couverture-photo">
+        <img src="images/Roxy/roxy_pdg.jpg" alt="Roxy, la star de cet album">
+        <span class="tampon">ÉDITION SPÉCIALE</span>
+      </div>
+
+      <p class="surtitre">ALBUM PHOTO — DÉCEMBRE 2026</p>
+      <h1 id="titre-album">Le petit monde<br><em>de Roxy</em> ♡</h1>
+      <p class="intro">
+        30 photos, beaucoup de bêtises et une quantité absolument
+        incroyable de mignonnerie (ou non...)
+      </p>
+
+      <button class="bouton-decouvrir" id="decouvrir" type="button">
+        Découvrir la star ↓
+      </button>
+    </section>
+
+    <section class="galerie-section" id="galerie">
+      <div class="titre-galerie">
+        <span class="petit-trait"></span>
+        <p>LES GRANDES ŒUVRES DE ROXY</p>
+        <span class="petit-trait"></span>
+      </div>
+
+      <div class="galerie" id="galerie-roxy" aria-label="Album photo de Roxy"></div>
+
+      <footer class="fin-album">
+        <span class="petit-coeur">♡</span>
+        <h2>Fin de l'exposition.</h2>
+        <p>Merci d'avoir admiré cette œuvre d'art.</p>
+        <p class="signature">Roxy, star incontestée depuis toujours.</p>
+        <a href="calendrier.html" class="lien-retour">
+          Retourner au calendrier
+        </a>
+      </footer>
+    </section>
+  </main>
+
+  <dialog class="visionneuse" id="visionneuse" aria-label="Photo agrandie">
+    <button class="fermer" id="fermer" type="button" aria-label="Fermer">×</button>
+    <img id="photo-agrandie" src="" alt="">
+    <p id="legende-agrandie"></p>
+    <button class="precedent" id="precedent" type="button" aria-label="Photo précédente">‹</button>
+    <button class="suivant" id="suivant" type="button" aria-label="Photo suivante">›</button>
+  </dialog>
+
+  <script src="case16.js"></script>
+</body>
+</html>
