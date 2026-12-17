@@ -34,6 +34,10 @@ const photosRoxy = [
 
 const galerie = document.getElementById("galerie-roxy");
 const boutonDecouvrir = document.getElementById("decouvrir");
+const visionneuse = document.getElementById("visionneuse");
+const photoVisionneuse = document.getElementById("photo-visionneuse");
+const legendeVisionneuse = document.getElementById("legende-visionneuse");
+const fermerVisionneuse = document.getElementById("fermer-visionneuse");
 
 // Création des cartes photos
 photosRoxy.forEach((photo) => {
@@ -106,9 +110,36 @@ photosRoxy.forEach((photo) => {
 });
 
 // Défilement vers la galerie
-boutonDecouvrir.addEventListener("click", () => {
-  document.getElementById("galerie").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+bouton.addEventListener("click", () => {
+
+  // Si la photo est déjà révélée, on l'ouvre en grand
+  if (carte.classList.contains("revelee")) {
+    photoVisionneuse.src = image.src;
+    photoVisionneuse.alt = image.alt;
+    legendeVisionneuse.textContent = photo.legende;
+
+    visionneuse.showModal();
+    return;
+  }
+
+  // Sinon, on retourne simplement la carte
+  carte.classList.add("revelee");
+  bouton.setAttribute("aria-pressed", "true");
+  bouton.setAttribute(
+    "aria-label",
+    `Ouvrir la photo numéro ${photo.numero} en grand`
+  );
+
+});
+
+// Fermer la photo agrandie
+fermerVisionneuse.addEventListener("click", () => {
+  visionneuse.close();
+});
+
+// Fermer en cliquant à l'extérieur
+visionneuse.addEventListener("click", (event) => {
+  if (event.target === visionneuse) {
+    visionneuse.close();
+  }
 });

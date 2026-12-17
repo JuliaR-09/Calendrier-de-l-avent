@@ -1281,6 +1281,28 @@ if (pageGauche && pageDroite) {
                 </a>
             `;
 
+        } else if (jour === 17) {
+            titreCadeau.textContent = "Encore un bon cadeau pour toi ✨";
+
+            contenuCadeau.innerHTML = `
+                <p>J'ai un petit cadeau à te proposer...</p>
+                <p>Je vais encore une fois crée quelque chose rien que pour toi ♡</p>
+
+                <a href="case17.html" class="bouton-principal">
+                    Découvrir mon cadeau ✨
+                </a>
+            `;
+
+        } else if (jour === 18) {
+            titreCadeau.textContent = "À vos tabliers ! 👩‍🍳";
+            contenuCadeau.innerHTML = `
+                <p>Une petite épreuve t'attend aujourd'hui...</p>
+                <p>Il est temps de vérifier si tu as vraiment l'étoffe d'une cheffe pâtissière. ♡</p>
+                <a href="case18.html" class="bouton-principal">
+                    Entrer dans la pâtisserie 🧁
+                </a>
+            `;
+
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;
 
