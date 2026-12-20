@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f1ed">
+  <title>Jeu des 7 différences ♡</title>
+  <link rel="stylesheet" href="case20.css">
+</head>
+<body>
+  <main class="game">
+    <a class="back-link" href="calendrier.html">← Retour au calendrier</a>
+
+    <header class="header">
+      <span class="eyebrow">UN PETIT DÉFI POUR TOI</span>
+      <h1>Jeu des 7 différences <span>♡</span></h1>
+      <p>Deux images presque identiques… mais 7 petits détails ont changé. À toi de les retrouver !</p>
+    </header>
+
+    <section class="progress-card">
+      <div class="progress-top">
+        <span>Les différences trouvées</span>
+        <strong id="counter">0 / 7</strong>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <section class="images-section">
+      <div class="images-grid">
+        <article class="image-card">
+          <div class="image-label">IMAGE 1</div>
+          <div class="image-wrapper" id="wrapper-1">
+            <img src="images/original.jpg" alt="Première image" draggable="false">
+            <div class="markers" id="markers-1"></div>
+          </div>
+        </article>
+
+        <article class="image-card">
+          <div class="image-label">IMAGE 2</div>
+          <div class="image-wrapper" id="wrapper-2">
+            <img src="images/modifiee.jpg" alt="Deuxième image" draggable="false">
+            <div class="markers" id="markers-2"></div>
+          </div>
+        </article>
+      </div>
+      <p class="image-instruction">Appuie directement sur une différence pour la trouver !</p>
+    </section>
+
+    <section class="controls">
+      <button id="hint-button" class="button button-light" type="button">💡 Un indice</button>
+      <button id="restart-button" class="button button-dark" type="button">↻ Recommencer</button>
+    </section>
+
+    <section class="found-section">
+      <h2>Les différences découvertes</h2>
+      <ul id="diff-list" class="diff-list">
+        <li class="empty-message">Les différences apparaîtront ici au fur et à mesure…</li>
+      </ul>
+    </section>
+
+    <p class="footer-message">Prends ton temps, ma femme. ♡</p>
+  </main>
+
+  <div class="modal" id="victory-modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="victory-icon">♡</div>
+      <span class="eyebrow">BRAVO !</span>
+      <h2>Tu as tout trouvé !</h2>
+      <p>Tu as retrouvé les 7 différences… mais tu restes ma préférée. ♡</p>
+      <button id="close-modal" class="button button-dark" type="button">Continuer ♡</button>
+    </div>
+  </div>
+
+  <script src="case20.js"></script>
+</body>
+</html>
