@@ -1299,7 +1299,17 @@ if (pageGauche && pageDroite) {
                 <p>Une petite épreuve t'attend aujourd'hui...</p>
                 <p>Il est temps de vérifier si tu as vraiment l'étoffe d'une cheffe pâtissière. ♡</p>
                 <a href="case18.html" class="bouton-principal">
-                    Entrer dans la pâtisserie 🧁
+                     Entrer dans la pâtisserie 🧁
+                </a>
+            `;
+
+        } else if (jour === 20) {
+            titreCadeau.textContent = "Prépare bien tes yeux !";
+            contenuCadeau.innerHTML = `
+                <p>Une petite épreuve t'attend aujourd'hui...</p>
+                <p>Il est temps de vérifier si tu as vraiment une bonne vue ! ♡</p>
+                <a href="case18.html" class="bouton-principal">
+                    Entrer dans le jeu des 7 différences 🧐
                 </a>
             `;
 
