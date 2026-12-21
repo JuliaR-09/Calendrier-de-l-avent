@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f0e9">
+  <title>La machine à petits trésors ♡</title>
+  <link rel="stylesheet" href="case21.css">
+</head>
+<body>
+  <main class="page">
+    <a href="calendrier.html" class="back-link">← Retour au calendrier</a>
+
+    <header class="intro">
+      <span class="eyebrow">UN PETIT CADEAU POUR TOI</span>
+      <h1>La machine à<br><span>compliments & photos</span> ♡</h1>
+      <p>Parce que je ne te le dirai jamais assez, j'ai préparé quelques petits trésors rien que pour toi.</p>
+    </header>
+
+    <section class="machine-area">
+      <div class="machine">
+        <div class="machine-top">
+          <div class="machine-name">PETITS TRÉSORS</div>
+          <div class="machine-hearts">♡ ♡ ♡</div>
+        </div>
+
+        <div class="machine-window">
+          <div class="window-decoration decoration-left">✿</div>
+          <div class="window-decoration decoration-right">✿</div>
+
+          <div class="treasure-card" id="treasure-card">
+            <div class="empty-state" id="empty-state">
+              <div class="gift-icon">🎁</div>
+              <p>Un petit trésor<br>t'attend ici…</p>
+              <span>Appuie sur le bouton pour le découvrir</span>
+            </div>
+
+            <div class="result" id="result" hidden>
+              <div class="result-type" id="result-type"></div>
+              <div class="result-content" id="result-content"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="machine-counter">
+          <span>Trésors découverts</span>
+          <strong id="counter">0 / 30</strong>
+        </div>
+
+        <div class="machine-progress">
+          <div id="progress-fill"></div>
+        </div>
+
+        <div class="machine-dispenser">
+          <div class="dispenser-hole"></div>
+          <div class="dispenser-ticket">♡</div>
+        </div>
+
+        <div class="machine-bottom">
+          <button type="button" id="draw-button" class="draw-button">
+            <span class="button-icon">♡</span>
+            <span id="button-label">Découvrir mon trésor</span>
+          </button>
+          <p class="machine-note">Un petit mot ou un souvenir, rien que pour toi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="collection">
+      <div class="collection-heading">
+        <span class="eyebrow">TA PETITE COLLECTION</span>
+        <h2>Déjà découverts ♡</h2>
+      </div>
+      <div class="collection-count" id="collection-count">
+        Tu n'as pas encore ouvert de trésor…
+      </div>
+      <div class="collection-dots" id="collection-dots" aria-label="Progression de la collection"></div>
+    </section>
+
+    <footer>
+      <p>Je pourrais remplir cette machine à l'infini, mais il n'y aurait jamais assez de mots pour te dire combien je t'aime. ♡</p>
+    </footer>
+  </main>
+
+  <script src="case21.js"></script>
+</body>
+</html>

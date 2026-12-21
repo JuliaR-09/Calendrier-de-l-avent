@@ -1313,6 +1313,16 @@ if (pageGauche && pageDroite) {
                 </a>
             `;
 
+        } else if (jour === 21) {
+            titreCadeau.textContent = "Une petite machine rien que pour toi ♡";
+            contenuCadeau.innerHTML = `
+                <p>J'ai fabriqué une petite machine avec quelques surprises...</p>
+                <p>Des mots doux, des souvenirs et beaucoup d'amour. ♡</p>
+                <a href="case21.html" class="bouton-principal">
+                    Découvrir la machine 💌
+                </a>
+            `;
+
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;
 
