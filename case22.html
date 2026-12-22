@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f1e8">
+  <title>Est-ce que tu me connais vraiment bien ? (j'en doute pas une seconde) ♡</title>
+  <link rel="stylesheet" href="case22.css">
+  <script src="case22.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <a class="back-link" href="calendrier.html">← Retour au calendrier</a>
+
+    <header class="header">
+      <span class="eyebrow">DÉCEMBRE 2026 · CASE N°22</span>
+      <h1>Est-ce que tu me<br>connais vraiment ? <span>♡</span></h1>
+      <p class="subtitle">20 petites questions pour voir si tu me connais bien...</p>
+      <div class="decorative-line"><span>✦</span></div>
+    </header>
+
+    <section class="quiz-card" id="quiz">
+      <div class="quiz-top">
+        <span class="question-counter" id="question-counter">QUESTION 1 / 20</span>
+        <span class="points-counter" id="points-counter">0 point</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="question-area">
+        <span class="question-number" id="question-number">01</span>
+        <h2 id="question-text">Chargement de la question...</h2>
+        <p class="instruction">À ton avis, qu'est-ce que je préfère ?</p>
+
+        <div class="choices" id="choices">
+          <!-- Les deux propositions sont ajoutées par JavaScript -->
+        </div>
+      </div>
+
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+
+      <button class="main-button" id="validate-button" disabled>
+        Valider ma réponse
+      </button>
+    </section>
+
+    <section class="result-card hidden" id="results">
+      <span class="result-decoration">✦ ♡ ✦</span>
+      <p class="eyebrow">LE VERDICT FINAL</p>
+      <h2>Alors, verdict ?</h2>
+
+      <div class="score-circle">
+        <strong id="final-score">0</strong>
+        <span>/ 20</span>
+      </div>
+
+      <h3 id="score-message">Résultat</h3>
+      <p class="result-description" id="result-description"></p>
+
+      <div class="review-heading">
+        <h3>Le récapitulatif</h3>
+        <p>Voici mes réponses ♡</p>
+      </div>
+
+      <div class="review-list" id="review-list"></div>
+
+      <button class="main-button restart-button" id="restart-button">
+        Recommencer le quiz ↻
+      </button>
+      <a class="calendar-link" href="calendrier.html">Retourner au calendrier</a>
+    </section>
+
+    <footer>
+      <span>Fait avec amour, rien que pour toi ♡</span>
+    </footer>
+  </main>
+</body>
+</html>

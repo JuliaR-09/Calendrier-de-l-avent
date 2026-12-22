@@ -1323,6 +1323,16 @@ if (pageGauche && pageDroite) {
                 </a>
             `;
 
+        } else if (jour === 22) {
+            titreCadeau.textContent = "Est-ce que tu me connais vraiment bien ? ♡";
+            contenuCadeau.innerHTML = `
+                <p>20 questions, 20 occasions de prouver que tu connais bien ta femme...</p>
+                <p>Alors, combien de bonnes réponses vas-tu donner ? ♡</p>
+                <a href="case22.html" class="bouton-principal">
+                    Commencer le quiz ♡
+                </a>
+            `;
+
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;
 
