@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notre maison de rêve ♡</title>
+  <link rel="stylesheet" href="case23.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="calendrier.html" class="back-link">← Retour au calendrier</a>
+    <span class="top-heart">♡</span>
+  </header>
+
+  <main class="page">
+
+    <section class="intro" id="intro">
+      <span class="eyebrow">UN PETIT PROJET À DEUX</span>
+      <h1>Notre maison<br><em>de rêve</em> ♡</h1>
+      <p>Et si on imaginait notre petit chez-nous ?</p>
+      <p class="intro-detail">Fais tes choix, imagine chaque détail et construis la maison dont on rêve.</p>
+      <button class="primary-button" id="start-button">Commençons à construire ♡</button>
+    </section>
+
+    <section class="builder hidden" id="builder">
+
+      <div class="builder-heading">
+        <span class="eyebrow" id="step-category">NOTRE FUTUR CHEZ-NOUS</span>
+        <h2 id="step-title">Où vivra-t-on ?</h2>
+        <p id="step-description"></p>
+      </div>
+
+      <div class="progress-area">
+        <div class="progress-label">
+          <span id="step-counter">Étape 1 sur 8</span>
+          <span id="progress-percent">13 %</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="choices" id="choices"></div>
+
+      <div class="navigation">
+        <button class="secondary-button" id="previous-button" disabled>← Précédent</button>
+        <button class="primary-button" id="next-button" disabled>Valider mon choix ♡</button>
+      </div>
+
+      <section class="moodboard-preview">
+        <div class="preview-heading">
+          <div>
+            <span class="eyebrow">EN COURS DE CRÉATION</span>
+            <h3>Notre moodboard ♡</h3>
+          </div>
+          <span class="preview-count" id="preview-count">0 / 8</span>
+        </div>
+        <div class="preview-grid" id="preview-grid">
+          <p class="empty-preview">Nos premières inspirations apparaîtront ici…</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="final-screen hidden" id="final-screen">
+      <span class="eyebrow">ET SI C'ÉTAIT CHEZ NOUS ?</span>
+      <h2>Bienvenue à la maison ♡</h2>
+      <p class="final-intro">Voici le petit univers que tu as imaginé pour nous.</p>
+
+      <div class="final-moodboard" id="final-moodboard"></div>
+
+      <div class="final-message">
+        <span>♡</span>
+        <h3>Notre petit chez-nous</h3>
+        <p>Peu importe où il sera, tant qu'on pourra y construire plein de beaux souvenirs ensemble.</p>
+      </div>
+
+      <div class="final-actions">
+        <button class="primary-button" id="restart-button">Recommencer ♡</button>
+        <button class="secondary-button" id="edit-button">Modifier mes choix</button>
+      </div>
+    </section>
+
+    <footer class="footer">Imaginé avec amour ♡</footer>
+  </main>
+
+  <script src="case23.js"></script>
+</body>
+</html>

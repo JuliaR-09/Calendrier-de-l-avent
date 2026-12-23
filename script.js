@@ -1333,6 +1333,16 @@ if (pageGauche && pageDroite) {
                 </a>
             `;
 
+        } else if (jour === 23) {
+            titreCadeau.textContent = "Notre maison de rêve ♡";
+            contenuCadeau.innerHTML = `
+                <p>Et si on imaginait notre petit chez-nous ?</p>
+                <p>Choisis chaque détail et construisons ensemble notre maison idéale. 🏡</p>
+                <a href="case23.html" class="bouton-principal">
+                    Construire notre maison ♡
+                </a>
+            `;
+
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;
 
