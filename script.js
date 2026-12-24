@@ -1347,7 +1347,7 @@ if (pageGauche && pageDroite) {
             titreCadeau.textContent = "Six petites surprises ♡";
             contenuCadeau.innerHTML = `
                 <p>Cette fois, je ne t'ai pas préparé une seule surprise...</p>
-                <p>Il y en aura une nouvelle chaque heure, jusqu'à minuit presque. ♡</p>
+                <p>Il y en aura une nouvelle chaque heure, jusqu'à 23h. ♡</p>
                 <a href="case24.html" class="bouton-principal">
                     Découvrir tes surprises 🎁
                 </a>
