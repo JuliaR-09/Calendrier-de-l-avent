@@ -5,7 +5,19 @@ const surprises = [
   { hour: 20, type: "photo", content: "images/noel3.jpg" },
   { hour: 21, type: "photo", content: "images/noel4.jpg" },
   { hour: 22, type: "photo", content: "images/noel5.jpg" },
-  { hour: 23, type: "text", content: "DECLA" }
+  {
+    hour: 23,
+    type: "text",
+    content: `Coucou mon amoureuseeee,
+
+À l'occasion de la fin de ce magnifique calendrier de l'Avent, je tenais à t'écrire ce petit message.
+
+J'aimerais tout d'abord te rappeler que je t'aime extrêmement fort et que chaque jour passé à tes côtés est plus beau que le précédent. Tu me rends tellement heureuse !
+
+Je voulais aussi te remercier pour ton magnifique calendrier de l'Avent. C'est tellement chou, vraiment, ça me touche que tu aies fait ça pour moi ❤️
+
+Merci de n'avoir jamais cessé de croire en moi, en nous, de n'avoir jamais cessé de m'aimer. Je t'aime tellement fort, mon cœur, et si tu savais comme je suis fière de toi, de la force et du courage que tu as en toi.`
+  }
 ];
 
 const surpriseList = document.getElementById("surprise-list");
