@@ -16,7 +16,15 @@ J'aimerais tout d'abord te rappeler que je t'aime extrêmement fort et que chaqu
 
 Je voulais aussi te remercier pour ton magnifique calendrier de l'Avent. C'est tellement chou, vraiment, ça me touche que tu aies fait ça pour moi ❤️
 
-Merci de n'avoir jamais cessé de croire en moi, en nous, de n'avoir jamais cessé de m'aimer. Je t'aime tellement fort, mon cœur, et si tu savais comme je suis fière de toi, de la force et du courage que tu as en toi.`
+Merci de n'avoir jamais cessé de croire en moi, en nous, de n'avoir jamais cessé de m'aimer. Je t'aime tellement fort, mon cœur, et si tu savais comme je suis fière de toi, de la force et du courage que tu as en toi. J'aimerais tellement que tu puisses te voir à travers mes yeux : tu réaliserais à quel point t'es incroyable (même si ça gonflerait bien ton ego...)
+
+T'es devenue tellement importante pour moi, mon cœur. T'es celle à qui je veux tout raconter dès qu'il m'arrive quelque chose, celle dans les bras de qui je veux dormir, celle à qui je veux me confier.
+
+J'aime tellement tous les moments qu'on passe ensemble, nos discussions random, nos ateliers créatifs, nos sessions Minecraft, l'acrosport, les trickshots... Tout est incroyable avec toi.
+
+J'ai hâte de découvrir avec toi ce que l'avenir nous réserve et de passer plein de Noëls avec toi.
+
+Je t'aime ❤️`
   }
 ];
 
@@ -142,6 +150,9 @@ function openSurprise(index) {
   flipCard.classList.remove("flipped");
   flipCard.classList.remove("letter-mode");
 
+  const backFace = flipCard.querySelector(".card-back");
+  if (backFace) backFace.classList.remove("letter-back");
+
   cardContent.innerHTML = "";
 
   flipHint.textContent =
@@ -169,6 +180,15 @@ function revealSurprise() {
 
   cardContent.innerHTML = "";
   flipCard.classList.remove("letter-mode");
+
+  const backFace = flipCard.querySelector(".card-back");
+
+  if (backFace) {
+    backFace.classList.toggle(
+      "letter-back",
+      currentSurprise.type === "text"
+    );
+  }
 
   // SURPRISE PHOTO
   if (currentSurprise.type === "photo") {
@@ -234,6 +254,9 @@ function closeSurprise() {
 
   flipCard.classList.remove("flipped");
   flipCard.classList.remove("letter-mode");
+
+  const backFace = flipCard.querySelector(".card-back");
+  if (backFace) backFace.classList.remove("letter-back");
 }
 
 // Événements
