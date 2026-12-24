@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Six petites surprises ♡</title>
+  <link rel="stylesheet" href="case24.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="page">
+    <a class="back-link" href="calendrier.html">← Retour au calendrier</a>
+
+    <header class="intro">
+      <span class="eyebrow">24 DÉCEMBRE 2026</span>
+      <h1>Six petites surprises ♡</h1>
+      <p>
+        Ce soir, j'ai prévu quelques petites choses pour toi…
+        Mais il va falloir être patiente. Une surprise à chaque heure. ♡
+      </p>
+    </header>
+
+    <section class="countdown-panel">
+      <span class="countdown-label">PROCHAINE SURPRISE</span>
+      <div id="next-countdown" class="main-countdown">--:--:--</div>
+      <p id="next-message">La première surprise arrive à 18h00 ♡</p>
+    </section>
+
+    <section class="surprises">
+      <div class="section-heading">
+        <h2>Ton petit programme</h2>
+        <span>6 surprises à découvrir</span>
+      </div>
+
+      <div id="surprise-list" class="surprise-list"></div>
+    </section>
+
+    <p class="bottom-note">Prends ton temps, chaque surprise est pour toi. ♡</p>
+  </main>
+
+  <div id="card-overlay" class="overlay" aria-hidden="true">
+    <div class="card-modal">
+      <button id="close-card" class="close-button" aria-label="Fermer">×</button>
+      <p id="modal-time" class="modal-time">18H00</p>
+      <p class="modal-instruction">Une petite surprise t'attend…</p>
+
+      <button id="flip-card" class="flip-card" type="button" aria-label="Retourner la carte">
+        <span class="flip-inner">
+          <span class="card-face card-front">
+            <span class="front-decoration">✦</span>
+            <span class="front-title">Pour toi</span>
+            <span class="front-subtitle">Clique pour découvrir ♡</span>
+            <span class="front-decoration bottom-decoration">✧</span>
+          </span>
+
+          <span class="card-face card-back">
+            <span id="card-content" class="card-content"></span>
+          </span>
+        </span>
+      </button>
+
+      <p id="flip-hint" class="flip-hint">Retourne la carte pour découvrir ta surprise ♡</p>
+    </div>
+  </div>
+
+  <script src="case24.js"></script>
+</body>
+</html>

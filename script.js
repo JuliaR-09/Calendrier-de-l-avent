@@ -1343,6 +1343,16 @@ if (pageGauche && pageDroite) {
                 </a>
             `;
 
+        } else if (jour === 24) {
+            titreCadeau.textContent = "Six petites surprises ♡";
+            contenuCadeau.innerHTML = `
+                <p>Cette fois, je ne t'ai pas préparé une seule surprise...</p>
+                <p>Il y en aura une nouvelle chaque heure, jusqu'à minuit presque. ♡</p>
+                <a href="case24.html" class="bouton-principal">
+                    Découvrir tes surprises 🎁
+                </a>
+            `;
+
         } else {
             titreCadeau.textContent = `Une surprise du ${jour} décembre ♡`;
 

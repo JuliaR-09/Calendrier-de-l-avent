@@ -1,0 +1,173 @@
+
+const surprises = [
+  { hour: 18, type: "photo", content: "images/noel1.jpg" },
+  { hour: 19, type: "photo", content: "images/noel2.jpg" },
+  { hour: 20, type: "photo", content: "images/noel3.jpg" },
+  { hour: 21, type: "photo", content: "images/noel4.jpg" },
+  { hour: 22, type: "photo", content: "images/noel5.jpg" },
+  { hour: 23, type: "text", content: "DECLA" }
+];
+
+const surpriseList = document.getElementById("surprise-list");
+const nextCountdown = document.getElementById("next-countdown");
+const nextMessage = document.getElementById("next-message");
+
+const overlay = document.getElementById("card-overlay");
+const closeCard = document.getElementById("close-card");
+const flipCard = document.getElementById("flip-card");
+const cardContent = document.getElementById("card-content");
+const modalTime = document.getElementById("modal-time");
+const flipHint = document.getElementById("flip-hint");
+
+let currentSurprise = null;
+
+function getTargetDate(hour) {
+  return new Date(2026, 11, 24, hour, 0, 0);
+}
+
+function formatTime(milliseconds) {
+  const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  return [
+    String(hours).padStart(2, "0"),
+    String(minutes).padStart(2, "0"),
+    String(seconds).padStart(2, "0")
+  ].join(":");
+}
+
+function isUnlocked(surprise) {
+  return Date.now() >= getTargetDate(surprise.hour).getTime();
+}
+
+function renderSurprises() {
+  const now = Date.now();
+
+  surpriseList.innerHTML = surprises.map((surprise, index) => {
+    const unlocked = isUnlocked(surprise);
+    const opened = surprise.opened === true;
+
+    let status = "";
+    if (!unlocked) {
+      status = `Disponible dans ${formatTime(getTargetDate(surprise.hour) - now)}`;
+    } else if (opened) {
+      status = "Déjà découverte ♡";
+    } else {
+      status = "Ta surprise est prête !";
+    }
+
+    return `
+      <button
+        class="surprise-button ${unlocked ? "available" : ""} ${opened ? "opened" : ""}"
+        type="button"
+        data-index="${index}"
+        ${unlocked ? "" : "disabled"}
+      >
+        <span class="surprise-time">${surprise.hour}h</span>
+        <span class="surprise-info">
+          <span class="surprise-title">Surprise n°${index + 1}</span>
+          <span class="surprise-status">${status}</span>
+        </span>
+        <span class="surprise-icon">${unlocked ? "♡" : "🔒"}</span>
+      </button>
+    `;
+  }).join("");
+
+  surpriseList.querySelectorAll(".surprise-button").forEach(button => {
+    button.addEventListener("click", () => {
+      const index = Number(button.dataset.index);
+      openSurprise(index);
+    });
+  });
+}
+
+function updateCountdown() {
+  const now = Date.now();
+  const nextSurprise = surprises.find(surprise => !isUnlocked(surprise));
+
+  if (nextSurprise) {
+    const remaining = getTargetDate(nextSurprise.hour).getTime() - now;
+    nextCountdown.textContent = formatTime(remaining);
+    nextMessage.textContent = `La prochaine surprise arrive à ${nextSurprise.hour}h00 ♡`;
+  } else {
+    nextCountdown.textContent = "♡";
+    nextMessage.textContent = "Toutes tes surprises sont disponibles. Profite bien !";
+  }
+
+  renderSurprises();
+}
+
+function openSurprise(index) {
+  const surprise = surprises[index];
+
+  if (!isUnlocked(surprise)) return;
+
+  currentSurprise = surprise;
+  surprise.opened = true;
+
+  modalTime.textContent = `${surprise.hour}H00`;
+  flipCard.classList.remove("flipped");
+  cardContent.innerHTML = "";
+  flipHint.textContent = "Retourne la carte pour découvrir ta surprise ♡";
+
+  overlay.classList.add("visible");
+  overlay.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+
+  renderSurprises();
+}
+
+function revealSurprise() {
+  if (!currentSurprise) return;
+
+  if (flipCard.classList.contains("flipped")) {
+    flipCard.classList.remove("flipped");
+    flipHint.textContent = "Clique pour retourner la carte ♡";
+    return;
+  }
+
+  cardContent.innerHTML = "";
+
+  if (currentSurprise.type === "photo") {
+    const image = document.createElement("img");
+    image.src = currentSurprise.content;
+    image.alt = "Une petite surprise de Noël";
+    image.onerror = () => {
+      cardContent.textContent = "Oups, cette photo n'a pas pu être chargée.";
+    };
+    cardContent.appendChild(image);
+  } else {
+    const declaration = document.createElement("div");
+    declaration.className = "declaration";
+    declaration.textContent = currentSurprise.content;
+    cardContent.appendChild(declaration);
+  }
+
+  flipCard.classList.add("flipped");
+  flipHint.textContent = "Clique à nouveau pour refermer la carte ♡";
+}
+
+function closeSurprise() {
+  overlay.classList.remove("visible");
+  overlay.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  currentSurprise = null;
+}
+
+flipCard.addEventListener("click", revealSurprise);
+closeCard.addEventListener("click", closeSurprise);
+
+overlay.addEventListener("click", event => {
+  if (event.target === overlay) closeSurprise();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && overlay.classList.contains("visible")) {
+    closeSurprise();
+  }
+});
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
