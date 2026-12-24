@@ -33,12 +33,15 @@ const flipHint = document.getElementById("flip-hint");
 
 let currentSurprise = null;
 
+// Date de déblocage de chaque surprise
 function getTargetDate(hour) {
   return new Date(2026, 11, 24, hour, 0, 0);
 }
 
+// Format du compte à rebours
 function formatTime(milliseconds) {
   const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
+
   const hours = Math.floor(totalSeconds / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
@@ -50,10 +53,12 @@ function formatTime(milliseconds) {
   ].join(":");
 }
 
+// Vérifier si une surprise est disponible
 function isUnlocked(surprise) {
   return Date.now() >= getTargetDate(surprise.hour).getTime();
 }
 
+// Afficher les six boutons
 function renderSurprises() {
   const now = Date.now();
 
@@ -62,6 +67,7 @@ function renderSurprises() {
     const opened = surprise.opened === true;
 
     let status = "";
+
     if (!unlocked) {
       status = `Disponible dans ${formatTime(getTargetDate(surprise.hour) - now)}`;
     } else if (opened) {
@@ -78,10 +84,12 @@ function renderSurprises() {
         ${unlocked ? "" : "disabled"}
       >
         <span class="surprise-time">${surprise.hour}h</span>
+
         <span class="surprise-info">
           <span class="surprise-title">Surprise n°${index + 1}</span>
           <span class="surprise-status">${status}</span>
         </span>
+
         <span class="surprise-icon">${unlocked ? "♡" : "🔒"}</span>
       </button>
     `;
@@ -95,22 +103,32 @@ function renderSurprises() {
   });
 }
 
+// Mettre à jour le compte à rebours
 function updateCountdown() {
   const now = Date.now();
-  const nextSurprise = surprises.find(surprise => !isUnlocked(surprise));
+
+  const nextSurprise = surprises.find(
+    surprise => !isUnlocked(surprise)
+  );
 
   if (nextSurprise) {
-    const remaining = getTargetDate(nextSurprise.hour).getTime() - now;
+    const remaining =
+      getTargetDate(nextSurprise.hour).getTime() - now;
+
     nextCountdown.textContent = formatTime(remaining);
-    nextMessage.textContent = `La prochaine surprise arrive à ${nextSurprise.hour}h00 ♡`;
+    nextMessage.textContent =
+      `La prochaine surprise arrive à ${nextSurprise.hour}h00 ♡`;
+
   } else {
     nextCountdown.textContent = "♡";
-    nextMessage.textContent = "Toutes tes surprises sont disponibles. Profite bien !";
+    nextMessage.textContent =
+      "Toutes tes surprises sont disponibles. Profite bien !";
   }
 
   renderSurprises();
 }
 
+// Ouvrir une surprise
 function openSurprise(index) {
   const surprise = surprises[index];
 
@@ -120,66 +138,125 @@ function openSurprise(index) {
   surprise.opened = true;
 
   modalTime.textContent = `${surprise.hour}H00`;
+
   flipCard.classList.remove("flipped");
+  flipCard.classList.remove("letter-mode");
+
   cardContent.innerHTML = "";
-  flipHint.textContent = "Retourne la carte pour découvrir ta surprise ♡";
+
+  flipHint.textContent =
+    "Retourne la carte pour découvrir ta surprise ♡";
 
   overlay.classList.add("visible");
   overlay.setAttribute("aria-hidden", "false");
+
   document.body.style.overflow = "hidden";
 
   renderSurprises();
 }
 
+// Retourner la carte et afficher son contenu
 function revealSurprise() {
   if (!currentSurprise) return;
 
+  // Si la carte est déjà retournée, la refermer
   if (flipCard.classList.contains("flipped")) {
     flipCard.classList.remove("flipped");
+
     flipHint.textContent = "Clique pour retourner la carte ♡";
     return;
   }
 
   cardContent.innerHTML = "";
+  flipCard.classList.remove("letter-mode");
 
+  // SURPRISE PHOTO
   if (currentSurprise.type === "photo") {
     const image = document.createElement("img");
+
     image.src = currentSurprise.content;
     image.alt = "Une petite surprise de Noël";
+
     image.onerror = () => {
-      cardContent.textContent = "Oups, cette photo n'a pas pu être chargée.";
+      cardContent.textContent =
+        "Oups, cette photo n'a pas pu être chargée.";
     };
+
     cardContent.appendChild(image);
+
+  // SURPRISE TEXTE : LETTRE SUR PARCHEMIN
   } else {
-    const declaration = document.createElement("div");
-    declaration.className = "declaration";
-    declaration.textContent = currentSurprise.content;
-    cardContent.appendChild(declaration);
+    flipCard.classList.add("letter-mode");
+
+    const parchment = document.createElement("div");
+    parchment.className = "parchment";
+
+    const header = document.createElement("div");
+    header.className = "parchment-header";
+    header.textContent = "Pour mon amoureuse ♡";
+
+    const decoration = document.createElement("div");
+    decoration.className = "parchment-decoration";
+    decoration.textContent = "✧ ───── ♡ ───── ✧";
+
+    const text = document.createElement("div");
+    text.className = "parchment-text";
+    text.textContent = currentSurprise.content;
+
+    const signature = document.createElement("div");
+    signature.className = "parchment-signature";
+    signature.textContent = "Je t'aime ♡";
+
+    parchment.appendChild(header);
+    parchment.appendChild(decoration);
+    parchment.appendChild(text);
+    parchment.appendChild(signature);
+
+    cardContent.appendChild(parchment);
   }
 
   flipCard.classList.add("flipped");
-  flipHint.textContent = "Clique à nouveau pour refermer la carte ♡";
+
+  flipHint.textContent =
+    currentSurprise.type === "text"
+      ? "Tu peux faire défiler la lettre pour tout lire ♡"
+      : "Clique à nouveau pour refermer la carte ♡";
 }
 
+// Fermer la fenêtre
 function closeSurprise() {
   overlay.classList.remove("visible");
   overlay.setAttribute("aria-hidden", "true");
+
   document.body.style.overflow = "";
+
   currentSurprise = null;
+
+  flipCard.classList.remove("flipped");
+  flipCard.classList.remove("letter-mode");
 }
 
+// Événements
 flipCard.addEventListener("click", revealSurprise);
+
 closeCard.addEventListener("click", closeSurprise);
 
 overlay.addEventListener("click", event => {
-  if (event.target === overlay) closeSurprise();
-});
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && overlay.classList.contains("visible")) {
+  if (event.target === overlay) {
     closeSurprise();
   }
 });
 
+document.addEventListener("keydown", event => {
+  if (
+    event.key === "Escape" &&
+    overlay.classList.contains("visible")
+  ) {
+    closeSurprise();
+  }
+});
+
+// Lancement
 updateCountdown();
+
 setInterval(updateCountdown, 1000);
