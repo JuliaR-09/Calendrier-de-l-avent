@@ -419,3 +419,76 @@ h1 {
     font-size: 1.25rem;
   }
 }
+
+
+/* Lettre parchemin pour la déclaration */
+
+.flip-card.letter-mode {
+  height: min(620px, 76vh);
+  max-width: 390px;
+}
+
+.card-back.letter-back {
+  background:
+    radial-gradient(ellipse at 15% 15%, #fff8df 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 85%, #dfc99e 0%, transparent 50%),
+    linear-gradient(135deg, #f3e5c4, #e8d4a9 55%, #f5e8c9);
+  border: 9px solid #fff9e9;
+  padding: 17px;
+}
+
+.parchment {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 24px 19px;
+  color: #51412e;
+  text-align: left;
+  background: rgba(255, 251, 233, 0.48);
+  border: 1px solid #c5a777;
+  box-shadow: inset 0 0 25px rgba(125, 91, 48, 0.12);
+  scrollbar-width: thin;
+  scrollbar-color: #b49a6c transparent;
+  overscroll-behavior: contain;
+}
+
+.parchment-header {
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-size: 1.35rem;
+  color: #806344;
+  margin-bottom: 20px;
+}
+
+.parchment-decoration {
+  text-align: center;
+  color: #a78b59;
+  font-size: 1.2rem;
+  margin: 12px 0;
+}
+
+.parchment-text {
+  font-family: "Playfair Display", serif;
+  font-size: 1.03rem;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.parchment-signature {
+  text-align: right;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #806344;
+  margin-top: 24px;
+  font-size: 1.05rem;
+}
+
+.parchment::-webkit-scrollbar {
+  width: 5px;
+}
+
+.parchment::-webkit-scrollbar-thumb {
+  background: #b49a6c;
+  border-radius: 10px;
+}
